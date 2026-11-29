@@ -2553,8 +2553,8 @@
       if (filter.severity) this.violationsSeverityFilter = filter.severity;
       if (filter.classSection) this.violationsClassFilter = filter.classSection;
       this.violationsPage = 1;
-      this.renderAllViolationsTable();
       this.showView('violations');
+      this.renderAllViolationsTable();
     }
 
     renderAllViolationsTable() {
@@ -2809,23 +2809,26 @@
       this._gearSurgeTimer = setTimeout(() => {
         if (box4) box4.classList.remove('is-surging');
         if (vHeader) vHeader.classList.remove('is-surging');
-      }, 1500);
+      }, 2000);
 
-      // Smoothly ramp gear playbackRate from 8.5x down to 1.0x (gradual deceleration, zero snap)
+      // Wait one frame so visible views have active CSS animations, then ramp 32x -> 1x
       if (this._gearRampRaf) cancelAnimationFrame(this._gearRampRaf);
-      const rotors = document.querySelectorAll('.v-box-4 .gear-rotor, .violations-page-header .gear-rotor');
-      const anims = [];
-      rotors.forEach(r => {
-        if (typeof r.getAnimations === 'function') {
-          r.getAnimations().forEach(a => anims.push(a));
-        }
-      });
-      if (anims.length > 0) {
+      this._gearRampRaf = requestAnimationFrame(() => {
+        const rotors = document.querySelectorAll('.v-box-4 .gear-rotor, .violations-page-header .gear-rotor');
+        const anims = [];
+        rotors.forEach(r => {
+          if (typeof r.getAnimations === 'function') {
+            r.getAnimations().forEach(a => anims.push(a));
+          }
+        });
+        if (anims.length === 0) return;
+
         const startTime = performance.now();
-        const duration = 2200;
+        const duration = 2800;
         const step = (now) => {
           const t = Math.min(1, (now - startTime) / duration);
-          const rate = 1 + 7.5 * Math.pow(1 - t, 3);
+          // Super fast 32x burst that gradually decelerates smoothly to 1x
+          const rate = 1 + 31 * Math.pow(1 - t, 2.6);
           for (let i = 0; i < anims.length; i++) {
             try { anims[i].playbackRate = rate; } catch (_) {}
           }
@@ -2836,7 +2839,7 @@
           }
         };
         this._gearRampRaf = requestAnimationFrame(step);
-      }
+      });
     }
 
     buildDonutSvg(segments, centerValue, centerLabel) {
