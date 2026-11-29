@@ -5360,3 +5360,278 @@ img, svg {
     font-size: 0.94rem;
   }
 }
+
+/* ==========================================================================
+   21. Violations Command 3-Column Layout & 6 Analytics Widgets
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .main-wrapper:has(#violations-page-view.active) {
+    max-width: 1640px;
+    width: calc(100% - 28px);
+  }
+}
+
+.violations-command-layout {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr) 272px;
+  gap: 16px;
+  align-items: start;
+}
+
+.v-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v-center-col {
+  min-width: 0;
+}
+
+/* Box 1 & Box 4: Top Rectangular Banners matching Red Header height/polish */
+.v-widget-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 92px;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.v-box-1 {
+  background:
+    radial-gradient(120% 85% at 15% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 60%),
+    linear-gradient(145deg, #0F294A 0%, #1E3A8A 55%, #172554 100%);
+}
+
+.v-box1-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #FFFFFF;
+  padding: 2px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.v-box1-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.v-box1-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(224, 242, 254, 0.82);
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Box 4: Animated Gears Command Box */
+.v-box-4 {
+  background:
+    radial-gradient(120% 85% at 85% 20%, rgba(45, 212, 191, 0.26) 0%, transparent 60%),
+    linear-gradient(145deg, #0F4C5C 0%, #025F68 55%, #013F4A 100%);
+  justify-content: flex-end;
+}
+
+.v-box4-gears {
+  position: absolute;
+  inset: 0;
+  color: rgba(153, 246, 228, 0.45);
+  pointer-events: none;
+}
+
+.v-box4-label {
+  position: relative;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+/* Widget Cards (Boxes 2, 3, 5, 6) */
+.v-widget-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.v-widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.v-widget-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.v-widget-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.v-tag-crimson { background: #FEE2E2; color: #991B1B; }
+.v-tag-purple { background: #F3E8FF; color: #581C87; }
+.v-tag-teal { background: #CCFBF1; color: #0F766E; }
+.v-tag-up { background: #FEE2E2; color: #B91C1C; }
+.v-tag-down { background: #DCFCE7; color: #15803D; }
+
+[data-theme="dark"] .v-tag-crimson { background: rgba(220, 38, 38, 0.25); color: #FCA5A5; }
+[data-theme="dark"] .v-tag-purple { background: rgba(126, 34, 206, 0.32); color: #E9D5FF; }
+[data-theme="dark"] .v-tag-teal { background: rgba(13, 148, 136, 0.28); color: #5EEAD4; }
+
+.v-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.v-ring-svg-box {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+
+.v-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  pointer-events: none;
+}
+
+.v-ring-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.v-ring-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 769px) {
+  .violations-list-backdrop .data-table th,
+  .violations-list-backdrop .data-table td {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+.v-legend-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  gap: 8px;
+}
+
+.v-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.v-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.v-legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v-legend-num {
+  font-weight: 800;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* Tablet & Mobile Responsive Stacking for 3-Column Command Layout */
+@media (max-width: 1279px) {
+  .violations-command-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v-center-col {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .v-side-left {
+    order: 2;
+  }
+  .v-side-right {
+    order: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .violations-command-layout {
+    grid-template-columns: 1fr;
+  }
+  .v-center-col {
+    order: 1;
+  }
+  .v-side-left {
+    order: 2;
+  }
+  .v-side-right {
+    order: 3;
+  }
+}

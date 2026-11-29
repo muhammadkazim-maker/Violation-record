@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v65classbox">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v67command">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v45-classbox') caches.delete(k);
+          if (k !== 'discipline-tracker-v47-command') caches.delete(k);
         });
       });
     }
@@ -518,6 +518,39 @@
          VIEW 1: ALL VIOLATIONS RECORD (Full-Page In-App Window)
          ====================================================================== -->
     <section id="violations-page-view" class="app-view" aria-label="Disciplinary Violations Log">
+      <div class="violations-command-layout">
+        <!-- LEFT RAIL: Box 1 (Brand), Box 2 (Violation Class Ring), Box 3 (Violation Rank Ring) -->
+        <aside class="v-side-col v-side-left" aria-label="Class & Rank Analytics">
+          <!-- Box 1: Hadi Education Management System -->
+          <div class="v-widget-banner v-box-1">
+            <img src="assets/images/hadi-education-logo.jpg" alt="Hadi Logo" class="v-box1-logo">
+            <div class="v-box1-text">
+              <div class="v-box1-title">Hadi Education Management System</div>
+              <div class="v-box1-sub">Discipline Command</div>
+            </div>
+          </div>
+
+          <!-- Box 2: Violation Class Circular Progress Ring -->
+          <div class="v-widget-card v-box-2">
+            <div class="v-widget-head">
+              <span class="v-widget-title">Violation Class</span>
+              <span class="v-widget-tag v-tag-crimson">Most Violent</span>
+            </div>
+            <div id="v-widget-class-ring" class="v-widget-body"></div>
+          </div>
+
+          <!-- Box 3: Violation Rank Ring Graph -->
+          <div class="v-widget-card v-box-3">
+            <div class="v-widget-head">
+              <span class="v-widget-title">Violation Rank</span>
+              <span class="v-widget-tag v-tag-purple">Distribution</span>
+            </div>
+            <div id="v-widget-rank-ring" class="v-widget-body"></div>
+          </div>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Violations Log -->
+        <div class="v-center-col">
       <div class="app-page-header violations-page-header">
         <svg class="card-bg-waves" viewBox="0 0 1387 104" preserveAspectRatio="none" aria-hidden="true">
           <path d="M-20 88 C320 20 680 78 1407 8 L1407 114 L-20 114 Z" fill="rgba(255, 180, 190, 0.08)"/>
@@ -634,6 +667,63 @@
 
         <!-- Solid Student Boxes Grid (Colored by Total Violation %, Ordered Most Violent -> Least) -->
         <div id="violations-student-boxes-grid" class="student-boxes-grid"></div>
+      </div>
+        </div>
+
+        <!-- RIGHT RAIL: Box 4 (Gears UI), Box 5 (Violation Trend Graph), Box 6 (Most Violent Student Ring) -->
+        <aside class="v-side-col v-side-right" aria-label="Trend & Top Student Analytics">
+          <!-- Box 4: Professional Animated Gears Box -->
+          <div class="v-widget-banner v-box-4" aria-hidden="true">
+            <div class="v-box4-gears">
+              <div class="gear-slot" style="left: 8%; top: 18%; width: 52px; --gear-period: 18s; --gear-direction: normal;">
+                <svg class="gear-rotor" viewBox="-26 -26 52 52" focusable="false">
+                  <g transform="rotate(8.16)">
+                    <path d="M 18.53 -3.17 L 22.88 -2.31 L 22.88 2.31 L 18.53 3.17 L 16.86 8.32 L 19.87 11.58 L 17.16 15.32 L 13.13 13.46 L 8.74 16.64 L 9.27 21.05 L 4.88 22.48 L 2.71 18.60 L -2.71 18.60 L -4.88 22.48 L -9.27 21.05 L -8.74 16.64 L -13.13 13.46 L -17.16 15.32 L -19.87 11.58 L -16.86 8.32 L -18.53 3.17 L -22.88 2.31 L -22.88 -2.31 L -18.53 -3.17 L -16.86 -8.32 L -19.87 -11.58 L -17.16 -15.32 L -13.13 -13.46 L -8.74 -16.64 L -9.27 -21.05 L -4.88 -22.48 L -2.71 -18.60 L 2.71 -18.60 L 4.88 -22.48 L 9.27 -21.05 L 8.74 -16.64 L 13.13 -13.46 L 17.16 -15.32 L 19.87 -11.58 L 16.86 -8.32 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0" r="13.54" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
+                    <circle cx="0" cy="0" r="6.39" fill="none" stroke="currentColor" stroke-width="1.15"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="gear-slot" style="left: 34%; top: 2%; width: 76px; --gear-period: 26s; --gear-direction: reverse;">
+                <svg class="gear-rotor" viewBox="-52 -52 104 104" focusable="false">
+                  <g transform="rotate(0)">
+                    <path d="M 41.45 -3.52 L 47.94 -2.41 L 47.94 2.41 L 41.45 3.52 L 40.51 9.46 L 46.34 12.52 L 44.85 17.11 L 38.33 16.16 L 35.61 21.51 L 40.20 26.23 L 37.37 30.13 L 31.46 27.22 L 27.22 31.46 L 30.13 37.37 L 26.23 40.20 L 21.51 35.61 L 16.16 38.33 L 17.11 44.85 L 12.52 46.34 L 9.46 40.51 L 3.52 41.45 L 2.41 47.94 L -2.41 47.94 L -3.52 41.45 L -9.46 40.51 L -12.52 46.34 L -17.11 44.85 L -16.16 38.33 L -21.51 35.61 L -26.23 40.20 L -30.13 37.37 L -27.22 31.46 L -31.46 27.22 L -37.37 30.13 L -40.20 26.23 L -35.61 21.51 L -38.33 16.16 L -44.85 17.11 L -46.34 12.52 L -40.51 9.46 L -41.45 3.52 L -47.94 2.41 L -47.94 -2.41 L -41.45 -3.52 L -40.51 -9.46 L -46.34 -12.52 L -44.85 -17.11 L -38.33 -16.16 L -35.61 -21.51 L -40.20 -26.23 L -37.37 -30.13 L -31.46 -27.22 L -27.22 -31.46 L -30.13 -37.37 L -26.23 -40.20 L -21.51 -35.61 L -16.16 -38.33 L -17.11 -44.85 L -12.52 -46.34 L -9.46 -40.51 L -3.52 -41.45 L -2.41 -47.94 L 2.41 -47.94 L 3.52 -41.45 L 9.46 -40.51 L 12.52 -46.34 L 17.11 -44.85 L 16.16 -38.33 L 21.51 -35.61 L 26.23 -40.20 L 30.13 -37.37 L 27.22 -31.46 L 31.46 -27.22 L 37.37 -30.13 L 40.20 -26.23 L 35.61 -21.51 L 38.33 -16.16 L 44.85 -17.11 L 46.34 -12.52 L 40.51 -9.46 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0" r="29.95" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.2"/>
+                    <circle cx="0" cy="0" r="14.14" fill="none" stroke="currentColor" stroke-width="1.25"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="gear-slot" style="left: 69%; top: 22%; width: 58px; --gear-period: 20s; --gear-direction: normal;">
+                <svg class="gear-rotor" viewBox="-30 -30 60 60" focusable="false">
+                  <g transform="rotate(26.57)">
+                    <path d="M 22.57 -3.21 L 26.91 -2.26 L 26.91 2.26 L 22.57 3.21 L 21.15 8.50 L 24.43 11.50 L 22.17 15.41 L 17.94 14.07 L 14.07 17.94 L 15.41 22.17 L 11.50 24.43 L 8.50 21.15 L 3.21 22.57 L 2.26 26.91 L -2.26 26.91 L -3.21 22.57 L -8.50 21.15 L -11.50 24.43 L -15.41 22.17 L -14.07 17.94 L -17.94 14.07 L -22.17 15.41 L -24.43 11.50 L -21.15 8.50 L -22.57 3.21 L -26.91 2.26 L -26.91 -2.26 L -22.57 -3.21 L -21.15 -8.50 L -24.43 -11.50 L -22.17 -15.41 L -17.94 -14.07 L -14.07 -17.94 L -15.41 -22.17 L -11.50 -24.43 L -8.50 -21.15 L -3.21 -22.57 L -2.26 -26.91 L 2.26 -26.91 L 3.21 -22.57 L 8.50 -21.15 L 11.50 -24.43 L 15.41 -22.17 L 14.07 -17.94 L 17.94 -14.07 L 22.17 -15.41 L 24.43 -11.50 L 21.15 -8.50 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0" r="16.42" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
+                    <circle cx="0" cy="0" r="7.75" fill="none" stroke="currentColor" stroke-width="1.15"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="v-box4-label">SYSTEM ENGINE</div>
+          </div>
+
+          <!-- Box 5: Violation Trend (Increasing / Decreasing) -->
+          <div class="v-widget-card v-box-5">
+            <div class="v-widget-head">
+              <span class="v-widget-title">Violation Trend</span>
+              <span id="v-trend-badge" class="v-widget-tag v-tag-teal">Live</span>
+            </div>
+            <div id="v-widget-trend-chart" class="v-widget-body"></div>
+          </div>
+
+          <!-- Box 6: Most Violent Student Ring Graph -->
+          <div class="v-widget-card v-box-6">
+            <div class="v-widget-head">
+              <span class="v-widget-title">Top Violator Profile</span>
+              <span class="v-widget-tag v-tag-purple">Most Violent</span>
+            </div>
+            <div id="v-widget-top-student-ring" class="v-widget-body"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -1653,7 +1743,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v65classbox"></script>
+  <script src="assets/js/discipline-app.js?v=v67command"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>

@@ -2567,6 +2567,8 @@
       const students = store.getStudents();
       const user = window.authManager.getCurrentUser();
 
+      this.renderViolationsAnalytics(allViolations, students);
+
       // Collect sorted classes from students (natural grade sort)
       const classes = new Set();
       for (const s of students) {
@@ -2791,6 +2793,235 @@
           </table>
         </div>
       `;
+    }
+
+    buildDonutSvg(segments, centerValue, centerLabel) {
+      const r = 48;
+      const circ = 2 * Math.PI * r;
+      const total = segments.reduce((sum, s) => sum + s.value, 0);
+      let offset = 0;
+      const arcs = total > 0 ? segments.filter(s => s.value > 0).map(s => {
+        const len = (s.value / total) * circ;
+        const arc = `<circle cx="66" cy="66" r="${r}" fill="none" stroke="${s.color}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 66 66)" stroke-linecap="butt"></circle>`;
+        offset += len;
+        return arc;
+      }).join('') : '';
+
+      return `
+        <div class="v-ring-svg-box">
+          <svg viewBox="0 0 132 132" width="132" height="132" aria-hidden="true">
+            <circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--border-color)" stroke-width="15" opacity="0.45"></circle>
+            ${arcs}
+          </svg>
+          <div class="v-ring-center">
+            <div class="v-ring-val">${escapeHtml(String(centerValue))}</div>
+            <div class="v-ring-lbl" title="${escapeHtml(String(centerLabel))}">${escapeHtml(String(centerLabel))}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    renderViolationsAnalytics(allViolations, students) {
+      const dateViolations = this.filterViolationsByDate(allViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
+
+      // --- BOX 2: Violation Class (Most Violent Class Circular Progress Ring) ---
+      const classRingEl = document.getElementById('v-widget-class-ring');
+      if (classRingEl) {
+        const clsMap = new Map();
+        for (const v of dateViolations) {
+          const s = store.getStudent(v.studentId);
+          const cls = (v.classSection || s?.classSection || 'Other').trim();
+          const pts = (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+          if (!clsMap.has(cls)) clsMap.set(cls, { cls, pts: 0, count: 0 });
+          const entry = clsMap.get(cls);
+          entry.pts += pts;
+          entry.count += 1;
+        }
+        const clsSorted = Array.from(clsMap.values()).sort((a, b) => b.pts - a.pts || b.count - a.count);
+        const palette = ['#DC2626', '#EA580C', '#581C87', '#2563EB', '#0D9488'];
+        const topCls = clsSorted[0];
+        const totalPtsAll = clsSorted.reduce((sum, c) => sum + c.pts, 0) || 1;
+        const segments = clsSorted.slice(0, 5).map((c, idx) => ({
+          label: c.cls,
+          value: c.pts,
+          count: c.count,
+          color: palette[idx % palette.length]
+        }));
+        const topPct = topCls ? Math.round((topCls.pts / totalPtsAll) * 100) : 0;
+        const legendHtml = segments.slice(0, 4).map(s => `
+          <div class="v-legend-item">
+            <span class="v-legend-left"><span class="v-legend-dot" style="background:${s.color};"></span><span class="v-legend-name">${escapeHtml(s.label)}</span></span>
+            <span class="v-legend-num">${s.count} (${Math.round((s.value / totalPtsAll) * 100)}%)</span>
+          </div>
+        `).join('');
+        classRingEl.innerHTML = `
+          <div class="v-ring-wrap">
+            ${this.buildDonutSvg(segments, topCls ? `${topPct}%` : '0%', topCls ? topCls.cls : 'Clean')}
+            <div class="v-legend-list">${legendHtml || '<div style="text-align:center;font-size:0.78rem;color:var(--text-muted);">No class violations</div>'}</div>
+          </div>
+        `;
+      }
+
+      // --- BOX 3: Violation Rank (Most Common Severity Rank Ring) ---
+      const rankRingEl = document.getElementById('v-widget-rank-ring');
+      if (rankRingEl) {
+        const rankOrder = [
+          { key: 'Ultra', color: '#581C87' },
+          { key: 'Extreme', color: '#DC2626' },
+          { key: 'High', color: '#EA580C' },
+          { key: 'Medium', color: '#D97706' },
+          { key: 'Low', color: '#65A30D' }
+        ];
+        const counts = { Ultra: 0, Extreme: 0, High: 0, Medium: 0, Low: 0 };
+        for (const v of dateViolations) {
+          if (counts[v.severity] !== undefined) counts[v.severity]++;
+        }
+        const segments = rankOrder.map(r => ({ label: r.key, value: counts[r.key], color: r.color }));
+        const topRank = [...segments].sort((a, b) => b.value - a.value)[0];
+        const totalV = dateViolations.length;
+        const legendHtml = segments.map(s => `
+          <div class="v-legend-item">
+            <span class="v-legend-left"><span class="v-legend-dot" style="background:${s.color};"></span><span class="v-legend-name">${escapeHtml(s.label)}</span></span>
+            <span class="v-legend-num">${s.value}</span>
+          </div>
+        `).join('');
+        rankRingEl.innerHTML = `
+          <div class="v-ring-wrap">
+            ${this.buildDonutSvg(segments, topRank && totalV > 0 ? topRank.value : 0, topRank && totalV > 0 ? `Most: ${topRank.label}` : 'No Data')}
+            <div class="v-legend-list">${legendHtml}</div>
+          </div>
+        `;
+      }
+
+      // --- BOX 5: Violation Trend (Increasing / Decreasing Line & Area Chart) ---
+      const trendEl = document.getElementById('v-widget-trend-chart');
+      const trendBadge = document.getElementById('v-trend-badge');
+      if (trendEl) {
+        const dayMap = new Map();
+        for (const v of dateViolations) {
+          const d = new Date(v.timestamp);
+          if (isNaN(d.getTime())) continue;
+          const key = d.toISOString().slice(0, 10);
+          dayMap.set(key, (dayMap.get(key) || 0) + 1);
+        }
+        const days = Array.from(dayMap.keys()).sort().slice(-7);
+        const vals = days.map(k => dayMap.get(k));
+
+        let trendLabel = 'Steady';
+        let trendClass = 'v-tag-teal';
+        let lineColor = '#0D9488';
+        if (vals.length >= 2) {
+          const mid = Math.floor(vals.length / 2);
+          const firstAvg = vals.slice(0, mid).reduce((a, b) => a + b, 0) / mid;
+          const secondAvg = vals.slice(mid).reduce((a, b) => a + b, 0) / (vals.length - mid);
+          if (secondAvg > firstAvg * 1.05) {
+            trendLabel = 'Increasing ▲';
+            trendClass = 'v-tag-up';
+            lineColor = '#DC2626';
+          } else if (secondAvg < firstAvg * 0.95) {
+            trendLabel = 'Decreasing ▼';
+            trendClass = 'v-tag-down';
+            lineColor = '#16A34A';
+          }
+        }
+        if (trendBadge) {
+          trendBadge.textContent = trendLabel;
+          trendBadge.className = `v-widget-tag ${trendClass}`;
+        }
+
+        if (vals.length === 0) {
+          trendEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-muted);padding:1.5rem 0;">No violation trend data</div>`;
+        } else {
+          const w = 236, h = 110, padX = 16, padY = 18;
+          const maxV = Math.max(...vals, 1);
+          const pts = vals.map((val, idx) => {
+            const x = vals.length === 1 ? w / 2 : padX + (idx * (w - padX * 2)) / (vals.length - 1);
+            const y = h - padY - ((val / maxV) * (h - padY * 2));
+            return { x, y, val, day: days[idx].slice(5) };
+          });
+          const polyPts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          const areaPts = `${pts[0].x.toFixed(1)},${h - padY} ${polyPts} ${pts[pts.length - 1].x.toFixed(1)},${h - padY}`;
+          const dotsSvg = pts.map(p => `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="${lineColor}" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-primary)">${p.val}</text>
+            <text x="${p.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="8" font-weight="600" fill="var(--text-muted)">${p.day}</text>
+          `).join('');
+          trendEl.innerHTML = `
+            <svg viewBox="0 0 ${w} ${h}" width="100%" height="115" style="overflow: visible;">
+              <defs>
+                <linearGradient id="vTrendGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="${lineColor}" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--border-color)" stroke-width="1"/>
+              ${pts.length > 1 ? `<polygon points="${areaPts}" fill="url(#vTrendGrad)"/>` : ''}
+              ${pts.length > 1 ? `<polyline points="${polyPts}" fill="none" stroke="${lineColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+              ${dotsSvg}
+            </svg>
+          `;
+        }
+      }
+
+      // --- BOX 6: Most Violent Student Ring Graph ---
+      const topStdEl = document.getElementById('v-widget-top-student-ring');
+      if (topStdEl) {
+        const stdStats = new Map();
+        for (const v of dateViolations) {
+          if (!stdStats.has(v.studentId)) {
+            const s = store.getStudent(v.studentId);
+            stdStats.set(v.studentId, {
+              id: v.studentId,
+              name: v.studentName || s?.name || 'Student',
+              cls: v.classSection || s?.classSection || '',
+              pts: 0,
+              list: []
+            });
+          }
+          const st = stdStats.get(v.studentId);
+          st.pts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+          st.list.push(v);
+        }
+        const topStd = Array.from(stdStats.values()).sort((a, b) => b.pts - a.pts || b.list.length - a.list.length)[0];
+        if (!topStd) {
+          topStdEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-muted);padding:1.5rem 0;">No student violations yet</div>`;
+        } else {
+          // Extract [Tag] categories if present, otherwise use severity labels
+          const typeCounts = new Map();
+          for (const v of topStd.list) {
+            const tags = (v.details || '').match(/\[([^\]]+)\]/g);
+            if (tags && tags.length > 0) {
+              for (const t of tags) {
+                const clean = t.replace(/[\[\]]/g, '').trim();
+                typeCounts.set(clean, (typeCounts.get(clean) || 0) + 1);
+              }
+            } else {
+              const sev = v.severity || 'Violation';
+              typeCounts.set(sev, (typeCounts.get(sev) || 0) + 1);
+            }
+          }
+          const catColors = ['#581C87', '#DC2626', '#EA580C', '#2563EB', '#0D9488', '#D97706'];
+          const segments = Array.from(typeCounts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5)
+            .map(([label, value], idx) => ({ label, value, color: catColors[idx % catColors.length] }));
+          const pct = Math.min(100, Math.round(topStd.pts));
+          const legendHtml = segments.map(s => `
+            <div class="v-legend-item">
+              <span class="v-legend-left"><span class="v-legend-dot" style="background:${s.color};"></span><span class="v-legend-name">${escapeHtml(s.label)}</span></span>
+              <span class="v-legend-num">${s.value}</span>
+            </div>
+          `).join('');
+          topStdEl.innerHTML = `
+            <div class="v-ring-wrap" style="cursor:pointer;" onclick="window.appController.openStudentProfile('${topStd.id}', true)" title="Click to open ${escapeHtml(topStd.name)}'s dossier">
+              ${this.buildDonutSvg(segments, `${pct}%`, 'Score')}
+              <div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);text-align:center;line-height:1.25;">${escapeHtml(topStd.name)}</div>
+              <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);margin-top:-6px;">Class ${escapeHtml(topStd.cls)} · ${topStd.list.length} violation${topStd.list.length !== 1 ? 's' : ''}</div>
+              <div class="v-legend-list">${legendHtml}</div>
+            </div>
+          `;
+        }
+      }
     }
 
     goToViolationsPage(page) {
