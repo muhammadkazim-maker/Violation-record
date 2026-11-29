@@ -2368,9 +2368,9 @@
       } else if (scorePct >= 12) {
         status = 'Medium'; levelClass = 'level-medium'; color = '#D97706';
       } else if (scorePct >= 5) {
-        status = 'Low'; levelClass = 'level-low'; color = '#16A34A';
+        status = 'Low'; levelClass = 'level-low'; color = '#65A30D';
       } else {
-        status = 'Safe'; levelClass = 'level-clean'; color = '#475569';
+        status = 'Safe'; levelClass = 'level-clean'; color = '#16A34A';
       }
       return { status, levelClass, color };
     }
@@ -2493,16 +2493,14 @@
       }
 
       grid.innerHTML = entries.map(entry => {
-        const { student: s, lvl, scorePct, totalIncidents } = entry;
+        const { student: s, lvl } = entry;
         return `
           <div class="student-solid-box ${lvl.levelClass}"
                onclick="window.appController.openStudentProfile('${s.id}', true)"
                title="Click to view ${escapeHtml(s.name)}'s dossier (date-filtered)"
                role="button" tabindex="0"
                onkeydown="if(event.key==='Enter'||event.key===' ')window.appController.openStudentProfile('${s.id}', true)">
-            <div style="font-size: 1rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.25; overflow-wrap: break-word; word-break: normal;">${escapeHtml(s.name)}</div>
-            <div style="font-size: 0.75rem; opacity: 0.85; margin-top: 3px;">${escapeHtml(s.classSection)} · Roll: ${escapeHtml(s.rollNo || 'N/A')}</div>
-            <div style="font-size: 0.72rem; opacity: 0.75; margin-top: 2px;">${totalIncidents} incident${totalIncidents !== 1 ? 's' : ''} · ${scorePct}% severity</div>
+            <div style="font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; overflow-wrap: break-word; word-break: normal;">${escapeHtml(s.name)}</div>
           </div>
         `;
       }).join('');

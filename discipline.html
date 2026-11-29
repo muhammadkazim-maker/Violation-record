@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v56boxes">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v58boxes">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v36-boxes') caches.delete(k);
+          if (k !== 'discipline-tracker-v38-boxes') caches.delete(k);
         });
       });
     }
@@ -577,11 +577,8 @@
           </div>
         </div>
         <div class="app-page-header-actions">
-          <button id="open-create-report-btn" class="app-page-btn-secondary" type="button" onclick="window.appController.openCreateReportModal()" title="Generate PDF Report">
+          <button id="open-create-report-btn" class="app-page-btn-primary" type="button" onclick="window.appController.openCreateReportModal()" title="Generate PDF Report">
             Create Report
-          </button>
-          <button id="export-violations-csv-btn" class="app-page-btn-secondary" type="button" title="Export to CSV file">
-            Export CSV
           </button>
           <button id="violations-add-btn" class="app-page-btn-primary" type="button" onclick="window.appController.openAddViolationModal();">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -591,40 +588,12 @@
       </div>
 
       <div class="app-page-card">
-        <!-- Severity Quick Summary Chips / Counter Row -->
-        <div class="violations-summary-chips" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <button type="button" class="violation-filter-chip active" data-severity="all" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border-color); background: var(--bg-surface-alt); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 0.35rem;">
-            <span>All Incidents</span>
-            <span id="v-count-all" class="count-badge count-badge-blue" style="margin-left: 2px;">8</span>
-          </button>
-          <button type="button" class="violation-filter-chip" data-severity="Low" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #A7F3D0; background: #ECFDF5; color: #065F46; cursor: pointer;">
-            <span>Low (+5)</span>
-            <span id="v-count-low" style="font-weight: 800; margin-left: 3px;">0</span>
-          </button>
-          <button type="button" class="violation-filter-chip" data-severity="Medium" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #FDE68A; background: #FFFBEB; color: #92400E; cursor: pointer;">
-            <span>Medium (+12)</span>
-            <span id="v-count-medium" style="font-weight: 800; margin-left: 3px;">0</span>
-          </button>
-          <button type="button" class="violation-filter-chip" data-severity="High" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #FED7AA; background: #FFF7ED; color: #9A3412; cursor: pointer;">
-            <span>High (+25)</span>
-            <span id="v-count-high" style="font-weight: 800; margin-left: 3px;">0</span>
-          </button>
-          <button type="button" class="violation-filter-chip" data-severity="Extreme" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #FECDD3; background: #FFF1F2; color: #9F1239; cursor: pointer;">
-            <span>Extreme (+45)</span>
-            <span id="v-count-extreme" style="font-weight: 800; margin-left: 3px;">0</span>
-          </button>
-          <button type="button" class="violation-filter-chip" data-severity="Ultra" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #7E22CE; background: #581C87; color: #F3E8FF; cursor: pointer;">
-            <span>Ultra (+75)</span>
-            <span id="v-count-ultra" style="font-weight: 800; margin-left: 3px;">0</span>
-          </button>
-        </div>
-
         <!-- Toolbar: Search, Class Dropdown, Order Dropdown, Rank Dropdown, Date Range Dropdown -->
         <div class="violations-toolbar-grid">
           <div class="violations-controls-row">
-            <div class="issue-search-wrap" style="min-width: 210px; flex: 1; max-width: 300px;">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="violations-search-input" class="issue-search-box" placeholder="Search student name, roll, or class..." aria-label="Search student" style="font-size: 0.85rem;">
+            <div class="issue-search-wrap" style="min-width: 170px; flex: 0 1 220px; max-width: 220px;">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="violations-search-input" class="issue-search-box" placeholder="Search student..." aria-label="Search student" style="height: 34px; font-size: 0.8rem;">
             </div>
             <select id="violations-class-filter" class="violations-rect-select" aria-label="Select Class">
               <option value="all">All Classes</option>
@@ -1663,7 +1632,7 @@
   <!-- Scripts: Firebase Config, Auth System & Collaborative Application -->
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v56boxes"></script>
+  <script src="assets/js/discipline-app.js?v=v58boxes"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
