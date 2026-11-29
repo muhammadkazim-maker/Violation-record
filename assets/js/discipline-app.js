@@ -11,10 +11,10 @@
   'use strict';
 
   // --- Constants & Storage Keys (v4 Engine) ---
-  const STORAGE_KEY = 'hes_discipline_tracker_v5_schooliee';
-  const DB_NAME = 'HES_Discipline_DB_v5_schooliee';
+  const STORAGE_KEY = 'hes_discipline_tracker_v6_schooliee';
+  const DB_NAME = 'HES_Discipline_DB_v6_schooliee';
   const DB_VERSION = 1;
-  const SYNC_CHANNEL_NAME = 'hes_discipline_live_sync_v5';
+  const SYNC_CHANNEL_NAME = 'hes_discipline_live_sync_v6';
 
   // Multi-tab & multi-window instant synchronization
   const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
@@ -166,7 +166,23 @@
       {"id": "std-133", "name": "Syed Sabih ul Hassan Sherazi", "fatherName": "Syed Shakeel Abbas Shah", "classSection": "12th A", "rollNo": "135", "guardianPhone": "03018501484", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
       {"id": "std-134", "name": "Tasveer Abbas Shah", "fatherName": "Zakir Hussain Shah", "classSection": "12th A", "rollNo": "131", "guardianPhone": "03445628405", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"}
     ],
-    violations: [],
+    violations: [
+      { id: 'v-t1', studentId: 'std-1', studentName: 'Abid Abdullah', classSection: '6th A', details: 'Fighting in playground during break.', severity: 'High', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T10:15:00.000Z' },
+      { id: 'v-t2', studentId: 'std-2', studentName: 'Adnan Haider', classSection: '6th A', details: 'Arrived 20 minutes late without parent note.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-27T08:25:00.000Z' },
+      { id: 'v-t3', studentId: 'std-11', studentName: 'Asad Abbas', classSection: '7th A', details: 'Repeated classroom disruption and arguing with teacher.', severity: 'Extreme', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-28T09:40:00.000Z' },
+      { id: 'v-t4', studentId: 'std-12', studentName: 'Ayan Haider', classSection: '7th A', details: 'Incomplete homework for 3 consecutive days.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-24T11:00:00.000Z' },
+      { id: 'v-t5', studentId: 'std-30', studentName: 'Ali Basil', classSection: '8th A', details: 'Damaging school furniture and physical altercation.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-29T05:30:00.000Z' },
+      { id: 'v-t6', studentId: 'std-31', studentName: 'Ali Hassan', classSection: '8th A', details: 'Leaving classroom without hall pass.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-22T10:10:00.000Z' },
+      { id: 'v-t7', studentId: 'std-55', studentName: 'Tawasal Ali Raza', classSection: '9th Computer B', details: 'Using smartphone inside computer lab despite explicit ban.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-27T11:30:00.000Z' },
+      { id: 'v-t8', studentId: 'std-56', studentName: 'Ali Abbas', classSection: '9th Bio A', details: 'Disrespectful language directed at lab assistant.', severity: 'High', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-26T09:00:00.000Z' },
+      { id: 'v-t9', studentId: 'std-57', studentName: 'Ali Haider', classSection: '9th Bio A', details: 'Inappropriate uniform during morning assembly.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-18T08:15:00.000Z' },
+      { id: 'v-t10', studentId: 'std-70', studentName: 'Dabeer Abbas Haider', classSection: '9th Bio B', details: 'Severe misconduct and bullying junior student.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T12:00:00.000Z' },
+      { id: 'v-t11', studentId: 'std-87', studentName: 'Rameez UL Hassan', classSection: '9th Computer A', details: 'Tampering with lab workstation settings.', severity: 'Medium', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-25T10:45:00.000Z' },
+      { id: 'v-t12', studentId: 'std-88', studentName: 'Abuzar Ali', classSection: '10th A', details: 'Skipping afternoon lecture without permission.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T13:10:00.000Z' },
+      { id: 'v-t13', studentId: 'std-89', studentName: 'Adan Raza', classSection: '10th A', details: 'Talking loudly during exam prep.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-10T09:20:00.000Z' },
+      { id: 'v-t14', studentId: 'std-115', studentName: 'Ali Hasnain', classSection: '11TH A', details: 'Refusal to follow discipline instructions.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-26T11:50:00.000Z' },
+      { id: 'v-t15', studentId: 'std-124', studentName: 'Farrukh Raza', classSection: '12th A', details: 'Defacing notice board in senior wing.', severity: 'Medium', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-23T10:05:00.000Z' }
+    ],
     issues: [
       {
         id: 'iss-1',
@@ -421,6 +437,7 @@
     loadFromStorage() {
       try {
         localStorage.removeItem('hes_discipline_tracker_v4');
+        localStorage.removeItem('hes_discipline_tracker_v5_schooliee');
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
@@ -2501,125 +2518,231 @@
     }
 
     renderAllViolationsTable() {
-      // ---- NEW: Student Boxes Rendering ----
-      const grid = document.getElementById('violations-student-boxes-grid');
+      const container = document.getElementById('violations-student-boxes-grid');
       const countHeader = document.getElementById('violations-header-count-text');
       const footerCount = document.getElementById('violations-footer-count');
-      if (!grid) return;
+      if (!container) return;
 
       const allViolations = store.getViolations();
       const students = store.getStudents();
+      const user = window.authManager.getCurrentUser();
 
-      // Update severity chips counts (based on all-time violations, filtered by current class & severity)
-      const counts = { all: 0, Low: 0, Medium: 0, High: 0, Extreme: 0, Ultra: 0 };
-      for (let i = 0; i < allViolations.length; i++) {
-        const v = allViolations[i];
-        const s = store.getStudent(v.studentId);
-        const vClass = (v.classSection || s?.classSection || '').toLowerCase();
-        if (this.violationsClassFilter !== 'all' && vClass !== this.violationsClassFilter.toLowerCase()) continue;
-        counts.all++;
-        if (counts[v.severity] !== undefined) counts[v.severity]++;
-      }
-      const sevKeys = ['all', 'low', 'medium', 'high', 'extreme', 'ultra'];
-      for (let k = 0; k < sevKeys.length; k++) {
-        const key = sevKeys[k];
-        const el = document.getElementById(`v-count-${key}`);
-        if (el) {
-          const countVal = key === 'all' ? counts.all : (counts[key.charAt(0).toUpperCase() + key.slice(1)] || 0);
-          el.textContent = countVal;
-        }
-      }
-
-      // Populate class dropdown dynamically from students
+      // Populate class dropdown dynamically from students (natural grade sort)
       const classSelect = document.getElementById('violations-class-filter');
       if (classSelect) {
         const classes = new Set();
         for (const s of students) {
           if (s.classSection) classes.add(s.classSection.trim());
         }
-        const sortedClasses = Array.from(classes).sort();
-        const currentVal = classSelect.value;
+        const sortedClasses = Array.from(classes).sort((a, b) => {
+          const na = parseInt(a, 10) || 999;
+          const nb = parseInt(b, 10) || 999;
+          return na !== nb ? na - nb : a.localeCompare(b);
+        });
+        const currentVal = this.violationsClassFilter || 'all';
         classSelect.innerHTML = '<option value="all">All Classes</option>' +
           sortedClasses.map(c => `<option value="${escapeHtml(c)}" ${currentVal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
-        if (this.violationsClassFilter && this.violationsClassFilter !== 'all') {
-          classSelect.value = this.violationsClassFilter;
+        classSelect.value = currentVal;
+      }
+
+      const isSpecificClass = this.violationsClassFilter && this.violationsClassFilter !== 'all';
+
+      // MODE 1: Specific Class selected -> Show ALL students of that class as crystal-clear colored boxes
+      if (isSpecificClass) {
+        container.className = 'student-boxes-backdrop';
+        const studentMap = new Map();
+        for (const s of students) {
+          const sClass = (s.classSection || '').toLowerCase();
+          if (sClass !== this.violationsClassFilter.toLowerCase()) continue;
+          if (this.violationsSearchTerm) {
+            const q = this.violationsSearchTerm.toLowerCase();
+            if (!s.name.toLowerCase().includes(q) && !sClass.includes(q) && !(s.rollNo || '').toLowerCase().includes(q)) continue;
+          }
+          const studentViolations = store.getStudentViolations(s.id);
+          const dateFiltered = this.filterViolationsByDate(studentViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
+          let totalPts = 0;
+          for (const v of dateFiltered) {
+            totalPts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+          }
+          const scorePct = Math.min(100, Math.round(totalPts));
+          const lvl = this.getLevelFromScore(scorePct);
+          if (this.violationsRankFilter !== 'all' && lvl.status !== this.violationsRankFilter) continue;
+
+          studentMap.set(s.id, {
+            student: s,
+            scorePct,
+            lvl,
+            totalIncidents: dateFiltered.length
+          });
         }
-      }
 
-      // Build per-student aggregate metrics using the selected date range
-      const studentMap = new Map();
-      for (const s of students) {
-        const sClass = (s.classSection || '').toLowerCase();
-        if (this.violationsClassFilter !== 'all' && sClass !== this.violationsClassFilter.toLowerCase()) continue;
-        // Search filter
-        if (this.violationsSearchTerm) {
-          const q = this.violationsSearchTerm.toLowerCase();
-          if (!s.name.toLowerCase().includes(q) && !sClass.includes(q) && !(s.rollNo || '').toLowerCase().includes(q)) continue;
-        }
-        const studentViolations = store.getStudentViolations(s.id);
-        const dateFiltered = this.filterViolationsByDate(studentViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
-
-        // Apply severity chip filter
-        let visibleViolations = dateFiltered;
-        if (this.violationsSeverityFilter !== 'all') {
-          visibleViolations = dateFiltered.filter(v => v.severity === this.violationsSeverityFilter);
+        let entries = Array.from(studentMap.values());
+        if (this.violationsSortBy === 'most-violent' || this.violationsSortBy === 'newest') {
+          entries.sort((a, b) => b.scorePct - a.scorePct || b.totalIncidents - a.totalIncidents || a.student.name.localeCompare(b.student.name));
+        } else if (this.violationsSortBy === 'least-violent' || this.violationsSortBy === 'oldest') {
+          entries.sort((a, b) => a.scorePct - b.scorePct || a.totalIncidents - b.totalIncidents || a.student.name.localeCompare(b.student.name));
+        } else if (this.violationsSortBy === 'most-incidents') {
+          entries.sort((a, b) => b.totalIncidents - a.totalIncidents || b.scorePct - a.scorePct || a.student.name.localeCompare(b.student.name));
+        } else if (this.violationsSortBy === 'name-asc') {
+          entries.sort((a, b) => a.student.name.localeCompare(b.student.name));
         }
 
-        let totalPts = 0;
-        for (const v of visibleViolations) {
-          totalPts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+        if (countHeader) {
+          countHeader.textContent = `${escapeHtml(this.violationsClassFilter)} · ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
         }
-        const scorePct = Math.min(100, Math.round(totalPts));
-        const lvl = this.getLevelFromScore(scorePct);
+        if (footerCount) {
+          footerCount.textContent = `Showing ${entries.length} student${entries.length !== 1 ? 's' : ''} in ${this.violationsClassFilter}`;
+        }
 
-        // Rank filter
-        if (this.violationsRankFilter !== 'all' && lvl.status !== this.violationsRankFilter) continue;
+        if (entries.length === 0) {
+          container.innerHTML = `<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">No students in ${escapeHtml(this.violationsClassFilter)} match the selected filters.</div>`;
+          return;
+        }
 
-        studentMap.set(s.id, {
-          student: s,
-          violations: visibleViolations,
-          scorePct,
-          lvl,
-          totalIncidents: visibleViolations.length
-        });
-      }
-
-      // Sort
-      let entries = Array.from(studentMap.values());
-      if (this.violationsSortBy === 'most-violent' || this.violationsSortBy === 'newest') {
-        entries.sort((a, b) => b.scorePct - a.scorePct || b.totalIncidents - a.totalIncidents);
-      } else if (this.violationsSortBy === 'least-violent' || this.violationsSortBy === 'oldest') {
-        entries.sort((a, b) => a.scorePct - b.scorePct || a.totalIncidents - b.totalIncidents);
-      } else if (this.violationsSortBy === 'most-incidents') {
-        entries.sort((a, b) => b.totalIncidents - a.totalIncidents || b.scorePct - a.scorePct);
-      } else if (this.violationsSortBy === 'name-asc') {
-        entries.sort((a, b) => a.student.name.localeCompare(b.student.name));
-      }
-
-      if (countHeader) {
-        countHeader.textContent = `${entries.length} student${entries.length !== 1 ? 's' : ''} · ${allViolations.length} total recorded citations`;
-      }
-      if (footerCount) {
-        footerCount.textContent = `Showing ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
-      }
-
-      if (entries.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">No students match the selected filters.</div>`;
+        container.innerHTML = `<div class="student-boxes-grid">${entries.map(entry => {
+          const { student: s, lvl } = entry;
+          return `
+            <div class="student-solid-box ${lvl.levelClass}"
+                 onclick="window.appController.openStudentProfile('${s.id}', true)"
+                 title="Click to view ${escapeHtml(s.name)}'s dossier"
+                 role="button" tabindex="0"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')window.appController.openStudentProfile('${s.id}', true)">
+              <div style="font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; overflow-wrap: break-word; word-break: normal;">${escapeHtml(s.name)}</div>
+            </div>
+          `;
+        }).join('')}</div>`;
         return;
       }
 
-      grid.innerHTML = entries.map(entry => {
-        const { student: s, lvl } = entry;
+      // MODE 2: All Classes -> Previous List Pattern (ONLY students with violations)
+      container.className = 'violations-list-backdrop';
+      const dateFiltered = this.filterViolationsByDate(allViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
+      const sevOrder = { Ultra: 5, Extreme: 4, High: 3, Medium: 2, Low: 1 };
+
+      let filtered = [];
+      for (let i = 0; i < dateFiltered.length; i++) {
+        const v = dateFiltered[i];
+        const s = store.getStudent(v.studentId);
+        if (this.violationsRankFilter !== 'all') {
+          if (this.violationsRankFilter === 'Safe') continue;
+          if (v.severity !== this.violationsRankFilter) continue;
+        }
+        if (this.violationsSearchTerm) {
+          const q = this.violationsSearchTerm.toLowerCase();
+          const studentName = (v.studentName || s?.name || '').toLowerCase();
+          const fatherName = (s?.fatherName || '').toLowerCase();
+          const rollNo = (s?.rollNo || '').toLowerCase();
+          const vClass = (v.classSection || s?.classSection || '').toLowerCase();
+          const details = (v.details || '').toLowerCase();
+          const member = (v.memberName || '').toLowerCase();
+          if (!studentName.includes(q) && !fatherName.includes(q) && !rollNo.includes(q) && !vClass.includes(q) && !details.includes(q) && !member.includes(q)) {
+            continue;
+          }
+        }
+        const metrics = store.getStudentMetrics(v.studentId);
+        filtered.push({ v, s, metrics });
+      }
+
+      if (this.violationsSortBy === 'most-violent') {
+        filtered.sort((a, b) => (sevOrder[b.v.severity] || 0) - (sevOrder[a.v.severity] || 0) || b.metrics.scorePercentage - a.metrics.scorePercentage || new Date(b.v.timestamp) - new Date(a.v.timestamp));
+      } else if (this.violationsSortBy === 'least-violent') {
+        filtered.sort((a, b) => (sevOrder[a.v.severity] || 0) - (sevOrder[b.v.severity] || 0) || a.metrics.scorePercentage - b.metrics.scorePercentage || new Date(b.v.timestamp) - new Date(a.v.timestamp));
+      } else if (this.violationsSortBy === 'most-incidents') {
+        filtered.sort((a, b) => b.metrics.totalViolations - a.metrics.totalViolations || new Date(b.v.timestamp) - new Date(a.v.timestamp));
+      } else if (this.violationsSortBy === 'name-asc') {
+        filtered.sort((a, b) => (a.v.studentName || a.s?.name || '').localeCompare(b.v.studentName || b.s?.name || ''));
+      } else {
+        filtered.sort((a, b) => new Date(b.v.timestamp) - new Date(a.v.timestamp));
+      }
+
+      if (countHeader) {
+        countHeader.textContent = `${filtered.length} of ${allViolations.length} recorded violations`;
+      }
+      if (footerCount) {
+        footerCount.textContent = `Showing ${filtered.length} violation${filtered.length !== 1 ? 's' : ''}`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 0.92rem;">No violation records match the selected filters.</div>`;
+        return;
+      }
+
+      const rowsHtml = filtered.map(item => {
+        const { v, s } = item;
+        const canDelete = user && user.role === 'Admin';
+        const studentName = v.studentName || s?.name || 'Unknown Student';
+        const fatherName = s?.fatherName ? `S/O ${s.fatherName}` : '';
+        const rollNo = s?.rollNo ? `Roll: ${s.rollNo}` : '';
+        const subMeta = [fatherName, rollNo].filter(Boolean).join(' · ');
+        const classSec = v.classSection || s?.classSection || '-';
+        const sevLower = (v.severity || 'medium').toLowerCase();
+
         return `
-          <div class="student-solid-box ${lvl.levelClass}"
-               onclick="window.appController.openStudentProfile('${s.id}', true)"
-               title="Click to view ${escapeHtml(s.name)}'s dossier (date-filtered)"
-               role="button" tabindex="0"
-               onkeydown="if(event.key==='Enter'||event.key===' ')window.appController.openStudentProfile('${s.id}', true)">
-            <div style="font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; overflow-wrap: break-word; word-break: normal;">${escapeHtml(s.name)}</div>
-          </div>
+          <tr onclick="window.appController.openViolationDetail('${v.id}')" style="cursor: pointer;" title="Click to view full violation details">
+            <td>
+              <div style="font-weight: 700; color: var(--text-primary);" onclick="event.stopPropagation(); window.appController.openStudentProfile('${v.studentId}', true)" title="Click to view student dossier">
+                ${escapeHtml(studentName)}
+              </div>
+              ${subMeta ? `<div style="font-size: 0.77rem; color: var(--text-muted); margin-top: 1px;">${escapeHtml(subMeta)}</div>` : ''}
+            </td>
+            <td>
+              <span class="role-badge role-badge-member" style="font-size: 0.76rem; padding: 2px 7px;">${escapeHtml(classSec)}</span>
+            </td>
+            <td>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">
+                ${formatDateTime(v.timestamp)}
+              </div>
+            </td>
+            <td>
+              <div style="font-size: 0.86rem; color: var(--text-primary); line-height: 1.45; word-break: break-word; max-width: 320px;" dir="auto">
+                ${escapeHtml(v.details)}
+              </div>
+            </td>
+            <td>
+              <span class="meter-status-pill sev-${sevLower}-badge" style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase;">
+                ${escapeHtml(v.severity)}
+              </span>
+            </td>
+            <td>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">
+                ${escapeHtml(v.memberName || 'Staff')}
+              </div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); opacity: 0.8;">
+                (${escapeHtml(v.memberRole || 'Member')})
+              </div>
+            </td>
+            <td style="text-align: right; white-space: nowrap;" onclick="event.stopPropagation();">
+              <button type="button" class="btn btn-secondary btn-xs" onclick="window.appController.openStudentProfile('${v.studentId}', true)" title="View Dossier" style="padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; margin-right: 4px; cursor: pointer;">
+                Dossier
+              </button>
+              ${canDelete ? `
+                <button type="button" class="btn btn-outline-danger btn-xs" onclick="window.appController.handleDeleteViolation('${v.id}')" title="Admin delete record" style="padding: 3px 7px; font-size: 0.75rem; border-radius: 4px; border: 1px solid #FCA5A5; color: #DC2626; background: #FEF2F2; cursor: pointer;">
+                  Delete
+                </button>
+              ` : ''}
+            </td>
+          </tr>
         `;
       }).join('');
+
+      container.innerHTML = `
+        <div class="table-responsive" style="background: var(--bg-surface); border-radius: 12px; border: 1px solid var(--border-color); overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student &amp; Father Name</th>
+                <th>Class</th>
+                <th>Incident Date &amp; Time</th>
+                <th>Violation Incident Details</th>
+                <th>Severity Level</th>
+                <th>Logged By</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
     }
 
     goToViolationsPage(page) {
