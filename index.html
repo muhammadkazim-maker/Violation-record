@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v67command">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v69command">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v47-command') caches.delete(k);
+          if (k !== 'discipline-tracker-v49-command') caches.delete(k);
         });
       });
     }
@@ -654,7 +654,6 @@
               <option value="custom">Custom Date Range</option>
             </select>
           </div>
-          <span id="violations-footer-count" style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Showing students</span>
         </div>
 
         <!-- Custom Date Range Picker Row -->
@@ -675,7 +674,7 @@
           <!-- Box 4: Professional Animated Gears Box -->
           <div class="v-widget-banner v-box-4" aria-hidden="true">
             <div class="v-box4-gears">
-              <div class="gear-slot" style="left: 8%; top: 18%; width: 52px; --gear-period: 18s; --gear-direction: normal;">
+              <div class="gear-slot" style="left: 14%; top: 52%; width: 52px; --gear-period: 14s; --gear-direction: normal;">
                 <svg class="gear-rotor" viewBox="-26 -26 52 52" focusable="false">
                   <g transform="rotate(8.16)">
                     <path d="M 18.53 -3.17 L 22.88 -2.31 L 22.88 2.31 L 18.53 3.17 L 16.86 8.32 L 19.87 11.58 L 17.16 15.32 L 13.13 13.46 L 8.74 16.64 L 9.27 21.05 L 4.88 22.48 L 2.71 18.60 L -2.71 18.60 L -4.88 22.48 L -9.27 21.05 L -8.74 16.64 L -13.13 13.46 L -17.16 15.32 L -19.87 11.58 L -16.86 8.32 L -18.53 3.17 L -22.88 2.31 L -22.88 -2.31 L -18.53 -3.17 L -16.86 -8.32 L -19.87 -11.58 L -17.16 -15.32 L -13.13 -13.46 L -8.74 -16.64 L -9.27 -21.05 L -4.88 -22.48 L -2.71 -18.60 L 2.71 -18.60 L 4.88 -22.48 L 9.27 -21.05 L 8.74 -16.64 L 13.13 -13.46 L 17.16 -15.32 L 19.87 -11.58 L 16.86 -8.32 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
@@ -684,7 +683,7 @@
                   </g>
                 </svg>
               </div>
-              <div class="gear-slot" style="left: 34%; top: 2%; width: 76px; --gear-period: 26s; --gear-direction: reverse;">
+              <div class="gear-slot" style="left: 33%; top: 32%; width: 68px; --gear-period: 20s; --gear-direction: reverse;">
                 <svg class="gear-rotor" viewBox="-52 -52 104 104" focusable="false">
                   <g transform="rotate(0)">
                     <path d="M 41.45 -3.52 L 47.94 -2.41 L 47.94 2.41 L 41.45 3.52 L 40.51 9.46 L 46.34 12.52 L 44.85 17.11 L 38.33 16.16 L 35.61 21.51 L 40.20 26.23 L 37.37 30.13 L 31.46 27.22 L 27.22 31.46 L 30.13 37.37 L 26.23 40.20 L 21.51 35.61 L 16.16 38.33 L 17.11 44.85 L 12.52 46.34 L 9.46 40.51 L 3.52 41.45 L 2.41 47.94 L -2.41 47.94 L -3.52 41.45 L -9.46 40.51 L -12.52 46.34 L -17.11 44.85 L -16.16 38.33 L -21.51 35.61 L -26.23 40.20 L -30.13 37.37 L -27.22 31.46 L -31.46 27.22 L -37.37 30.13 L -40.20 26.23 L -35.61 21.51 L -38.33 16.16 L -44.85 17.11 L -46.34 12.52 L -40.51 9.46 L -41.45 3.52 L -47.94 2.41 L -47.94 -2.41 L -41.45 -3.52 L -40.51 -9.46 L -46.34 -12.52 L -44.85 -17.11 L -38.33 -16.16 L -35.61 -21.51 L -40.20 -26.23 L -37.37 -30.13 L -31.46 -27.22 L -27.22 -31.46 L -30.13 -37.37 L -26.23 -40.20 L -21.51 -35.61 L -16.16 -38.33 L -17.11 -44.85 L -12.52 -46.34 L -9.46 -40.51 L -3.52 -41.45 L -2.41 -47.94 L 2.41 -47.94 L 3.52 -41.45 L 9.46 -40.51 L 12.52 -46.34 L 17.11 -44.85 L 16.16 -38.33 L 21.51 -35.61 L 26.23 -40.20 L 30.13 -37.37 L 27.22 -31.46 L 31.46 -27.22 L 37.37 -30.13 L 40.20 -26.23 L 35.61 -21.51 L 38.33 -16.16 L 44.85 -17.11 L 46.34 -12.52 L 40.51 -9.46 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
@@ -693,7 +692,16 @@
                   </g>
                 </svg>
               </div>
-              <div class="gear-slot" style="left: 69%; top: 22%; width: 58px; --gear-period: 20s; --gear-direction: normal;">
+              <div class="gear-slot" style="left: 52%; top: 72%; width: 46px; --gear-period: 12s; --gear-direction: normal;">
+                <svg class="gear-rotor" viewBox="-26 -26 52 52" focusable="false">
+                  <g transform="rotate(14)">
+                    <path d="M 18.53 -3.17 L 22.88 -2.31 L 22.88 2.31 L 18.53 3.17 L 16.86 8.32 L 19.87 11.58 L 17.16 15.32 L 13.13 13.46 L 8.74 16.64 L 9.27 21.05 L 4.88 22.48 L 2.71 18.60 L -2.71 18.60 L -4.88 22.48 L -9.27 21.05 L -8.74 16.64 L -13.13 13.46 L -17.16 15.32 L -19.87 11.58 L -16.86 8.32 L -18.53 3.17 L -22.88 2.31 L -22.88 -2.31 L -18.53 -3.17 L -16.86 -8.32 L -19.87 -11.58 L -17.16 -15.32 L -13.13 -13.46 L -8.74 -16.64 L -9.27 -21.05 L -4.88 -22.48 L -2.71 -18.60 L 2.71 -18.60 L 4.88 -22.48 L 9.27 -21.05 L 8.74 -16.64 L 13.13 -13.46 L 17.16 -15.32 L 19.87 -11.58 L 16.86 -8.32 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0" r="13.54" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
+                    <circle cx="0" cy="0" r="6.39" fill="none" stroke="currentColor" stroke-width="1.15"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="gear-slot" style="left: 72%; top: 38%; width: 62px; --gear-period: 17s; --gear-direction: reverse;">
                 <svg class="gear-rotor" viewBox="-30 -30 60 60" focusable="false">
                   <g transform="rotate(26.57)">
                     <path d="M 22.57 -3.21 L 26.91 -2.26 L 26.91 2.26 L 22.57 3.21 L 21.15 8.50 L 24.43 11.50 L 22.17 15.41 L 17.94 14.07 L 14.07 17.94 L 15.41 22.17 L 11.50 24.43 L 8.50 21.15 L 3.21 22.57 L 2.26 26.91 L -2.26 26.91 L -3.21 22.57 L -8.50 21.15 L -11.50 24.43 L -15.41 22.17 L -14.07 17.94 L -17.94 14.07 L -22.17 15.41 L -24.43 11.50 L -21.15 8.50 L -22.57 3.21 L -26.91 2.26 L -26.91 -2.26 L -22.57 -3.21 L -21.15 -8.50 L -24.43 -11.50 L -22.17 -15.41 L -17.94 -14.07 L -14.07 -17.94 L -15.41 -22.17 L -11.50 -24.43 L -8.50 -21.15 L -3.21 -22.57 L -2.26 -26.91 L 2.26 -26.91 L 3.21 -22.57 L 8.50 -21.15 L 11.50 -24.43 L 15.41 -22.17 L 14.07 -17.94 L 17.94 -14.07 L 22.17 -15.41 L 24.43 -11.50 L 21.15 -8.50 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
@@ -702,8 +710,17 @@
                   </g>
                 </svg>
               </div>
+              <div class="gear-slot" style="left: 89%; top: 64%; width: 48px; --gear-period: 13s; --gear-direction: normal;">
+                <svg class="gear-rotor" viewBox="-26 -26 52 52" focusable="false">
+                  <g transform="rotate(4)">
+                    <path d="M 18.53 -3.17 L 22.88 -2.31 L 22.88 2.31 L 18.53 3.17 L 16.86 8.32 L 19.87 11.58 L 17.16 15.32 L 13.13 13.46 L 8.74 16.64 L 9.27 21.05 L 4.88 22.48 L 2.71 18.60 L -2.71 18.60 L -4.88 22.48 L -9.27 21.05 L -8.74 16.64 L -13.13 13.46 L -17.16 15.32 L -19.87 11.58 L -16.86 8.32 L -18.53 3.17 L -22.88 2.31 L -22.88 -2.31 L -18.53 -3.17 L -16.86 -8.32 L -19.87 -11.58 L -17.16 -15.32 L -13.13 -13.46 L -8.74 -16.64 L -9.27 -21.05 L -4.88 -22.48 L -2.71 -18.60 L 2.71 -18.60 L 4.88 -22.48 L 9.27 -21.05 L 8.74 -16.64 L 13.13 -13.46 L 17.16 -15.32 L 19.87 -11.58 L 16.86 -8.32 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0" r="13.54" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
+                    <circle cx="0" cy="0" r="6.39" fill="none" stroke="currentColor" stroke-width="1.15"/>
+                  </g>
+                </svg>
+              </div>
             </div>
-            <div class="v-box4-label">SYSTEM ENGINE</div>
+            <div class="v-box4-label">VIOLATION</div>
           </div>
 
           <!-- Box 5: Violation Trend (Increasing / Decreasing) -->
@@ -1743,7 +1760,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v67command"></script>
+  <script src="assets/js/discipline-app.js?v=v69command"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>

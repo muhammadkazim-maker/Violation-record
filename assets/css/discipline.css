@@ -221,7 +221,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-variant-numeric: tabular-nums;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -620,7 +620,7 @@ img, svg {
   padding: 40px 0 36px 0;
   box-sizing: border-box;
   flex: 1;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (max-width: 640px) {
@@ -872,7 +872,8 @@ img, svg {
 }
 
 .school-banner .gear-rotor,
-.app-page-header .gear-rotor {
+.app-page-header .gear-rotor,
+.v-box-4 .gear-rotor {
   width: 100%;
   height: 100%;
   display: block;
@@ -882,7 +883,8 @@ img, svg {
 
 @media (prefers-reduced-motion: no-preference) {
   .school-banner .gear-rotor,
-  .app-page-header .gear-rotor {
+  .app-page-header .gear-rotor,
+  .v-box-4 .gear-rotor {
     animation: hadi-gear-turn var(--gear-period) linear infinite;
     animation-direction: var(--gear-direction, normal);
   }
@@ -5264,9 +5266,9 @@ img, svg {
 }
 
 .violations-search-wrap {
-  min-width: 170px;
-  flex: 0 1 220px;
-  max-width: 220px;
+  min-width: 150px;
+  flex: 1 1 170px;
+  max-width: 205px;
 }
 
 @media (max-width: 768px) {
@@ -5366,14 +5368,47 @@ img, svg {
    ========================================================================== */
 @media (min-width: 1280px) {
   .main-wrapper:has(#violations-page-view.active) {
-    max-width: 1640px;
-    width: calc(100% - 28px);
+    max-width: 1720px;
+    width: calc(100% - 20px);
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .v-side-col {
+    position: sticky;
+    top: 14px;
+  }
+  .v-center-col {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 156px);
+    min-height: 540px;
+  }
+  .v-center-col .app-page-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #violations-student-boxes-grid {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .violations-list-backdrop .table-responsive {
+    overflow: visible !important;
+  }
+  .violations-list-backdrop .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-surface-alt);
   }
 }
 
 .violations-command-layout {
   display: grid;
-  grid-template-columns: 262px minmax(0, 1fr) 272px;
+  grid-template-columns: 288px minmax(0, 1fr) 294px;
   gap: 16px;
   align-items: start;
 }
@@ -5442,28 +5477,29 @@ img, svg {
   background:
     radial-gradient(120% 85% at 85% 20%, rgba(45, 212, 191, 0.26) 0%, transparent 60%),
     linear-gradient(145deg, #0F4C5C 0%, #025F68 55%, #013F4A 100%);
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 .v-box4-gears {
   position: absolute;
   inset: 0;
-  color: rgba(153, 246, 228, 0.45);
+  color: rgba(153, 246, 228, 0.48);
   pointer-events: none;
 }
 
 .v-box4-label {
   position: relative;
   z-index: 2;
-  font-size: 0.7rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 4px 9px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: rgba(1, 45, 54, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(4px);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 /* Widget Cards (Boxes 2, 3, 5, 6) */
@@ -5471,7 +5507,7 @@ img, svg {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 15px 16px;
+  padding: 18px 18px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
 
@@ -5519,8 +5555,43 @@ img, svg {
 
 .v-ring-svg-box {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 142px;
+  height: 142px;
+}
+
+.v-ring-svg-box svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes vRingArcForm {
+  from {
+    stroke-dasharray: 0 320;
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.v-ring-arc {
+  animation: vRingArcForm 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vTrendLineDraw {
+  from {
+    stroke-dashoffset: 600;
+    opacity: 0.3;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.v-trend-line {
+  stroke-dasharray: 600;
+  animation: vTrendLineDraw 0.9s ease-out both;
 }
 
 .v-ring-center {

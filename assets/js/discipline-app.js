@@ -2802,7 +2802,7 @@
       let offset = 0;
       const arcs = total > 0 ? segments.filter(s => s.value > 0).map(s => {
         const len = (s.value / total) * circ;
-        const arc = `<circle cx="66" cy="66" r="${r}" fill="none" stroke="${s.color}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 66 66)" stroke-linecap="butt"></circle>`;
+        const arc = `<circle class="v-ring-arc" cx="66" cy="66" r="${r}" fill="none" stroke="${s.color}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 66 66)" stroke-linecap="butt"></circle>`;
         offset += len;
         return arc;
       }).join('') : '';
@@ -2822,7 +2822,37 @@
     }
 
     renderViolationsAnalytics(allViolations, students) {
-      const dateViolations = this.filterViolationsByDate(allViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
+      let filteredViolations = this.filterViolationsByDate(allViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
+
+      // Apply active class / rank / search filters so graphs always match dropdowns
+      const qTerm = (this.violationsSearchTerm || '').trim().toLowerCase();
+      const classesSet = new Set(students.map(s => (s.classSection || '').trim()).filter(Boolean));
+      const matchedSearchedClass = (!this.violationsClassFilter || this.violationsClassFilter === 'all') && qTerm
+        ? Array.from(classesSet).find(c => c.toLowerCase() === qTerm)
+        : null;
+      const activeClass = (this.violationsClassFilter && this.violationsClassFilter !== 'all')
+        ? this.violationsClassFilter
+        : matchedSearchedClass;
+
+      const dateViolations = filteredViolations.filter(v => {
+        const s = store.getStudent(v.studentId);
+        const vClass = (v.classSection || s?.classSection || '').trim();
+        if (activeClass && vClass.toLowerCase() !== activeClass.toLowerCase()) return false;
+        if (this.violationsRankFilter && this.violationsRankFilter !== 'all') {
+          if (this.violationsRankFilter === 'Safe') return false;
+          if (v.severity !== this.violationsRankFilter) return false;
+        }
+        if (qTerm && !matchedSearchedClass) {
+          const sName = (v.studentName || s?.name || '').toLowerCase();
+          const fName = (s?.fatherName || '').toLowerCase();
+          const roll = (s?.rollNo || '').toLowerCase();
+          const det = (v.details || '').toLowerCase();
+          if (!sName.includes(qTerm) && !fName.includes(qTerm) && !roll.includes(qTerm) && !vClass.toLowerCase().includes(qTerm) && !det.includes(qTerm)) {
+            return false;
+          }
+        }
+        return true;
+      });
 
       // --- BOX 2: Violation Class (Most Violent Class Circular Progress Ring) ---
       const classRingEl = document.getElementById('v-widget-class-ring');
@@ -2956,7 +2986,7 @@
               </defs>
               <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--border-color)" stroke-width="1"/>
               ${pts.length > 1 ? `<polygon points="${areaPts}" fill="url(#vTrendGrad)"/>` : ''}
-              ${pts.length > 1 ? `<polyline points="${polyPts}" fill="none" stroke="${lineColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+              ${pts.length > 1 ? `<polyline class="v-trend-line" points="${polyPts}" fill="none" stroke="${lineColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
               ${dotsSvg}
             </svg>
           `;
