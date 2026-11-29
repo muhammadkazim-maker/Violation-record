@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v62report">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v64mobile">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v42-report') caches.delete(k);
+          if (k !== 'discipline-tracker-v44-mobile') caches.delete(k);
         });
       });
     }
@@ -591,7 +591,7 @@
         <!-- Toolbar: Search, Class Dropdown, Order Dropdown, Rank Dropdown, Date Range Dropdown -->
         <div class="violations-toolbar-grid">
           <div class="violations-controls-row">
-            <div class="issue-search-wrap" style="min-width: 170px; flex: 0 1 220px; max-width: 220px;">
+            <div class="issue-search-wrap violations-search-wrap">
               <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
               <input type="text" id="violations-search-input" class="issue-search-box" placeholder="Search student..." aria-label="Search student" style="height: 34px; font-size: 0.8rem;">
             </div>
@@ -1653,7 +1653,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v62report"></script>
+  <script src="assets/js/discipline-app.js?v=v64mobile"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
