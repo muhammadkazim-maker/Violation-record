@@ -2789,14 +2789,14 @@ img, svg {
 /* Individual Issue Card */
 .issue-card {
   background: var(--bg-surface);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-card);
-  padding: 1.15rem;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 230px;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -3279,21 +3279,30 @@ img, svg {
 
 .data-table th {
   background: var(--bg-surface-alt);
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1.05rem;
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1.5px solid var(--border-color);
   white-space: nowrap;
 }
 
 .data-table td {
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1.05rem;
   border-bottom: 1px solid var(--border-color);
   color: var(--text-primary);
   vertical-align: middle;
+}
+
+#violations-page-view .data-table td:nth-child(2),
+#violations-page-view .data-table td:nth-child(3),
+#records-page-view .data-table td:nth-child(2),
+#records-page-view .data-table td:nth-child(4),
+.role-badge,
+.meter-status-pill {
+  white-space: nowrap;
 }
 
 .data-table tr:last-child td {
@@ -4781,31 +4790,75 @@ img, svg {
 }
 
 .app-page-header {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 1.15rem 1.35rem;
+  padding: 22px 28px;
   border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
-  margin-bottom: 1.1rem;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.app-page-header-left,
+.app-page-header-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.app-page-watermark {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.app-page-watermark-violation {
+  right: 260px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 72px;
+  height: 86px;
+}
+
+.app-page-watermark-issues {
+  right: 170px;
+  bottom: -4px;
+  width: 176px;
+  height: 94px;
+}
+
+.app-page-watermark-records {
+  right: 265px;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 92px;
+  height: 100px;
 }
 
 .violations-page-header {
-  background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%);
-  box-shadow: 0 10px 28px rgba(185, 28, 28, 0.28);
+  background:
+    radial-gradient(120% 85% at 15% 15%, rgba(190, 24, 52, 0.42) 0%, transparent 60%),
+    linear-gradient(150deg, #AF142B 0%, #8E0C22 48%, #71041A 82%, #590213 100%);
+  box-shadow: 0 10px 24px rgba(113, 4, 26, 0.24), 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 .issues-page-header {
-  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.28);
+  background:
+    radial-gradient(120% 80% at 15% 15%, rgba(28, 100, 242, 0.35) 0%, transparent 58%),
+    linear-gradient(145deg, #0047C6 0%, #0037B3 45%, #002FA1 75%, #002793 100%);
+  box-shadow: 0 10px 24px rgba(0, 39, 147, 0.26), 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 .records-page-header {
-  background: linear-gradient(135deg, #065F46 0%, #0D9488 100%);
-  box-shadow: 0 10px 28px rgba(13, 148, 136, 0.28);
+  background:
+    radial-gradient(110% 80% at 92% 95%, rgba(16, 185, 129, 0.38) 0%, rgba(16, 185, 129, 0.15) 45%, transparent 70%),
+    linear-gradient(145deg, #01673E 0%, #015D38 52%, #014F2D 100%);
+  box-shadow: 0 10px 24px rgba(1, 79, 45, 0.26), 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 .app-page-header-left {
@@ -4895,41 +4948,47 @@ img, svg {
 }
 
 .app-page-btn-primary {
-  height: 38px;
-  padding: 0 1.05rem;
-  border-radius: 10px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 11px;
   background: #FFFFFF;
   border: 1px solid #FFFFFF;
-  color: #B91C1C;
-  font-size: 0.86rem;
-  font-weight: 800;
+  color: #0F172A;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  gap: 0.4rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .app-page-btn-primary.issues-add-cta {
-  color: #1D4ED8;
+  color: #002FA1;
 }
 
 .app-page-btn-primary.records-add-cta {
-  color: #0F766E;
+  color: #015D38;
 }
 
 .app-page-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }
 
 .app-page-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: 18px;
-  padding: 1.25rem;
-  box-shadow: var(--shadow-sm, 0 4px 18px rgba(15, 23, 42, 0.05));
+  padding: 24px 28px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+@media (max-width: 1023px) {
+  .app-page-watermark {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
