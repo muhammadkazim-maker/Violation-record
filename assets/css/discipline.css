@@ -5520,11 +5520,6 @@ img, svg {
   filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
 }
 
-.v-box-4.is-surging .gear-rotor,
-.violations-page-header.is-surging .gear-rotor {
-  animation-duration: 0.9s !important;
-}
-
 .v-box-4.is-surging .v-box4-lightning {
   animation: vLightningFlash 1.2s ease-out both;
 }

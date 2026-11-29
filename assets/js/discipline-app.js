@@ -2802,14 +2802,41 @@
       [box4, vHeader].forEach(el => {
         if (!el) return;
         el.classList.remove('is-surging');
-        void el.offsetWidth; // restart CSS animations cleanly
+        void el.offsetWidth; // restart lightning animation cleanly
         el.classList.add('is-surging');
       });
       clearTimeout(this._gearSurgeTimer);
       this._gearSurgeTimer = setTimeout(() => {
         if (box4) box4.classList.remove('is-surging');
         if (vHeader) vHeader.classList.remove('is-surging');
-      }, 1300);
+      }, 1500);
+
+      // Smoothly ramp gear playbackRate from 8.5x down to 1.0x (gradual deceleration, zero snap)
+      if (this._gearRampRaf) cancelAnimationFrame(this._gearRampRaf);
+      const rotors = document.querySelectorAll('.v-box-4 .gear-rotor, .violations-page-header .gear-rotor');
+      const anims = [];
+      rotors.forEach(r => {
+        if (typeof r.getAnimations === 'function') {
+          r.getAnimations().forEach(a => anims.push(a));
+        }
+      });
+      if (anims.length > 0) {
+        const startTime = performance.now();
+        const duration = 2200;
+        const step = (now) => {
+          const t = Math.min(1, (now - startTime) / duration);
+          const rate = 1 + 7.5 * Math.pow(1 - t, 3);
+          for (let i = 0; i < anims.length; i++) {
+            try { anims[i].playbackRate = rate; } catch (_) {}
+          }
+          if (t < 1) {
+            this._gearRampRaf = requestAnimationFrame(step);
+          } else {
+            this._gearRampRaf = null;
+          }
+        };
+        this._gearRampRaf = requestAnimationFrame(step);
+      }
     }
 
     buildDonutSvg(segments, centerValue, centerLabel) {

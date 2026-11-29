@@ -3,7 +3,7 @@
  * High-performance Stale-While-Revalidate caching for 0ms instant launch & offline resilience.
  */
 
-const CACHE_NAME = 'discipline-tracker-v51-nobars';
+const CACHE_NAME = 'discipline-tracker-v52-smoothgear';
 const ASSETS_TO_CACHE = [
   './index.html',
   './discipline.html',
