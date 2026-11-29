@@ -283,17 +283,9 @@ img, svg {
 /* --------------------------------------------------------------------------
    3. Live Sync Status Top Bar
    -------------------------------------------------------------------------- */
-.sync-status-bar {
-  background: #10243D;
-  color: #CBD5E1;
-  font-size: 0.78rem;
-  min-height: 46px;
-  padding: 0.45rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: max(0.45rem, env(safe-area-inset-top));
+.sync-status-bar,
+.app-header {
+  display: none !important;
 }
 
 .sync-status-indicator {
@@ -5380,7 +5372,7 @@ img, svg {
   .v-center-col {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 156px);
+    height: calc(100vh - 36px);
     min-height: 540px;
   }
   .v-center-col .app-page-card {
