@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v54gears">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v56boxes">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v34-gears') caches.delete(k);
+          if (k !== 'discipline-tracker-v36-boxes') caches.delete(k);
         });
       });
     }
@@ -571,20 +571,15 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             <span>Back</span>
           </button>
-          <div class="app-page-icon-wrap violations-icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 60 6 L 108 22 C 110 58 102 90 83 111 C 74 121 64 127 60 130 C 56 127 46 121 37 111 C 18 90 10 58 12 22 Z" fill="rgba(255, 255, 255, 0.14)" stroke="#FFFFFF" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M 55.6 38.5 L 32.8 79.5 C 30.9 82.9 33.4 87 37.2 87 L 82.8 87 C 86.6 87 89.1 82.9 87.2 79.5 L 64.4 38.5 C 62.5 35.1 57.5 35.1 55.6 38.5 Z" fill="#FFFFFF"/>
-              <path d="M 56.6 50.5 C 56.6 48.6 58.1 47 60 47 C 61.9 47 63.4 48.6 63.4 50.5 L 62.3 67.5 C 62.2 69 61.2 70 60 70 C 58.8 70 57.8 69 57.7 67.5 Z" fill="#9E0B13"/>
-              <circle cx="60" cy="77.5" r="3.8" fill="#9E0B13"/>
-            </svg>
-          </div>
           <div class="app-page-title-group">
             <h2 class="app-page-title">Disciplinary Violations Log</h2>
             <p id="violations-header-count-text" class="app-page-subtitle">All recorded infractions and misbehavior citations</p>
           </div>
         </div>
         <div class="app-page-header-actions">
+          <button id="open-create-report-btn" class="app-page-btn-secondary" type="button" onclick="window.appController.openCreateReportModal()" title="Generate PDF Report">
+            Create Report
+          </button>
           <button id="export-violations-csv-btn" class="app-page-btn-secondary" type="button" title="Export to CSV file">
             Export CSV
           </button>
@@ -618,55 +613,58 @@
             <span>Extreme (+45)</span>
             <span id="v-count-extreme" style="font-weight: 800; margin-left: 3px;">0</span>
           </button>
-          <button type="button" class="violation-filter-chip" data-severity="Ultra" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #881337; background: #4C0519; color: #FFE4E6; cursor: pointer;">
+          <button type="button" class="violation-filter-chip" data-severity="Ultra" style="padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #7E22CE; background: #581C87; color: #F3E8FF; cursor: pointer;">
             <span>Ultra (+75)</span>
             <span id="v-count-ultra" style="font-weight: 800; margin-left: 3px;">0</span>
           </button>
         </div>
 
-        <!-- Toolbar: Search, Class Filter, Sort -->
-        <div class="table-toolbar" style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between;">
-          <div class="table-toolbar-left" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; flex: 1;">
-            <div class="issue-search-wrap" style="min-width: 200px; flex: 1; max-width: 340px;">
+        <!-- Toolbar: Search, Class Dropdown, Order Dropdown, Rank Dropdown, Date Range Dropdown -->
+        <div class="violations-toolbar-grid">
+          <div class="violations-controls-row">
+            <div class="issue-search-wrap" style="min-width: 210px; flex: 1; max-width: 300px;">
               <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="violations-search-input" class="issue-search-box" placeholder="Search student, class, or keyword..." aria-label="Search violations" style="font-size: 0.85rem;">
+              <input type="text" id="violations-search-input" class="issue-search-box" placeholder="Search student name, roll, or class..." aria-label="Search student" style="font-size: 0.85rem;">
             </div>
-            <select id="violations-class-filter" class="issue-toolbar-select" style="min-width: 125px; height: 38px; border-radius: var(--radius-control); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem; padding: 0 0.6rem;">
+            <select id="violations-class-filter" class="violations-rect-select" aria-label="Select Class">
               <option value="all">All Classes</option>
-              <option value="10">Class 10</option>
-              <option value="10(arts)">Class 10(arts)</option>
-              <option value="9A">Class 9A</option>
-              <option value="9B">Class 9B</option>
-              <option value="8">Class 8</option>
-              <option value="7">Class 7</option>
             </select>
-            <select id="violations-sort-by" class="issue-toolbar-select" style="min-width: 135px; height: 38px; border-radius: var(--radius-control); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem; padding: 0 0.6rem;">
-              <option value="newest">Newest First</option>
-              <option value="oldest">Oldest First</option>
-              <option value="severity-desc">Highest Severity</option>
+            <select id="violations-sort-by" class="violations-rect-select" aria-label="Order Students">
+              <option value="most-violent">Most Violent First</option>
+              <option value="least-violent">Least Violent First</option>
+              <option value="most-incidents">Most Incidents</option>
+              <option value="name-asc">Name (A–Z)</option>
+            </select>
+            <select id="violations-rank-filter" class="violations-rect-select" aria-label="Filter by Rank">
+              <option value="all">All Ranks</option>
+              <option value="Ultra">Ultra (+75)</option>
+              <option value="Extreme">Extreme (+45)</option>
+              <option value="High">High (+25)</option>
+              <option value="Medium">Medium (+12)</option>
+              <option value="Low">Low (+5)</option>
+              <option value="Safe">Clean (0%)</option>
+            </select>
+            <select id="violations-date-filter" class="violations-rect-select" aria-label="Filter by Date Range">
+              <option value="total">Total (All Time)</option>
+              <option value="3d">Last 3 Days</option>
+              <option value="1w">Last 1 Week</option>
+              <option value="1m">Last 1 Month</option>
+              <option value="custom">Custom Date Range</option>
             </select>
           </div>
-          <span id="violations-footer-count" style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Showing all records</span>
+          <span id="violations-footer-count" style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Showing students</span>
         </div>
 
-        <!-- Table Responsive -->
-        <div class="table-responsive" style="margin-top: 1rem; border-radius: var(--radius-control); border: 1px solid var(--border-color);">
-          <table class="data-table" style="width: 100%; border-collapse: collapse;">
-            <thead>
-              <tr>
-                <th style="min-width: 160px;">Student &amp; Father Name</th>
-                <th style="min-width: 80px;">Class</th>
-                <th style="min-width: 135px;">Incident Date &amp; Time</th>
-                <th style="min-width: 240px;">Violation Incident Details</th>
-                <th style="min-width: 110px;">Severity Level</th>
-                <th style="min-width: 120px;">Logged By</th>
-                <th style="min-width: 110px; text-align: right;">Action</th>
-              </tr>
-            </thead>
-            <tbody id="all-violations-table-body"></tbody>
-          </table>
+        <!-- Custom Date Range Picker Row -->
+        <div id="violations-custom-dates" class="violations-custom-dates">
+          <label for="violations-date-from" style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">From:</label>
+          <input type="date" id="violations-date-from" class="violations-date-input">
+          <label for="violations-date-to" style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">To:</label>
+          <input type="date" id="violations-date-to" class="violations-date-input">
         </div>
-        <div class="pagination-bar" id="all-violations-pagination"></div>
+
+        <!-- Solid Student Boxes Grid (Colored by Total Violation %, Ordered Most Violent -> Least) -->
+        <div id="violations-student-boxes-grid" class="student-boxes-grid"></div>
       </div>
     </section>
 
@@ -1593,13 +1591,79 @@
     </div>
   </div>
 
+  <!-- ==========================================================================
+       MODAL 10: CREATE PDF REPORT
+       ========================================================================== -->
+  <div id="create-report-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Create Disciplinary PDF Report</h3>
+        <button class="modal-close-btn" onclick="closeModal('create-report-modal')" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="report-scope-select" class="form-label">Report Scope</label>
+          <select id="report-scope-select" class="violations-rect-select" style="width: 100%;">
+            <option value="all">All Students</option>
+            <option value="class">Specific Class</option>
+            <option value="student">Specific Student</option>
+          </select>
+        </div>
+        <div id="report-class-group" class="form-group" style="display: none;">
+          <label for="report-class-select" class="form-label">Select Class</label>
+          <select id="report-class-select" class="violations-rect-select" style="width: 100%;"></select>
+        </div>
+        <div id="report-student-group" class="form-group" style="display: none;">
+          <label for="report-student-select" class="form-label">Select Student</label>
+          <select id="report-student-select" class="violations-rect-select" style="width: 100%;"></select>
+        </div>
+        <div class="form-group">
+          <label for="report-date-range" class="form-label">Violation Date Range</label>
+          <select id="report-date-range" class="violations-rect-select" style="width: 100%;">
+            <option value="total">Total (All Time)</option>
+            <option value="3d">Last 3 Days</option>
+            <option value="1w">Last 1 Week</option>
+            <option value="1m">Last 1 Month</option>
+            <option value="custom">Custom Date Range</option>
+          </select>
+        </div>
+        <div id="report-custom-dates" class="violations-custom-dates" style="margin-top: 0; margin-bottom: 1rem;">
+          <label for="report-date-from" style="font-size: 0.82rem; font-weight: 700;">From:</label>
+          <input type="date" id="report-date-from" class="violations-date-input">
+          <label for="report-date-to" style="font-size: 0.82rem; font-weight: 700;">To:</label>
+          <input type="date" id="report-date-to" class="violations-date-input">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('create-report-modal')">Cancel</button>
+        <button type="button" id="generate-pdf-report-btn" class="btn btn-primary" onclick="window.appController.generatePDFReport()">Generate PDF Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 11: VIOLATION FULL DETAILS
+       ========================================================================== -->
+  <div id="violation-detail-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Violation Incident Details</h3>
+        <button class="modal-close-btn" onclick="closeModal('violation-detail-modal')" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="violation-detail-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('violation-detail-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Scripts: Firebase Config, Auth System & Collaborative Application -->
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v54gears"></script>
+  <script src="assets/js/discipline-app.js?v=v56boxes"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>

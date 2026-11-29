@@ -25,7 +25,7 @@
     Medium: { points: 12, color: '#F59E0B', badgeClass: 'sev-medium-badge', label: 'Medium' },
     High: { points: 25, color: '#F97316', badgeClass: 'sev-high-badge', label: 'High' },
     Extreme: { points: 45, color: '#EF4444', badgeClass: 'sev-extreme-badge', label: 'Extreme' },
-    Ultra: { points: 75, color: '#881337', badgeClass: 'sev-ultra-badge', label: 'Ultra' }
+    Ultra: { points: 75, color: '#581C87', badgeClass: 'sev-ultra-badge', label: 'Ultra' }
   };
 
   // Seed Data: 10 Authentic Students, 8 Violations, 4 Collaborative Issues & Efforts
@@ -474,7 +474,7 @@
       if (scorePercentage >= 85) {
         status = 'Ultra';
         statusClass = 'sev-ultra-badge';
-        barColor = '#881337';
+        barColor = '#581C87';
       } else if (scorePercentage >= 55) {
         status = 'Extreme';
         statusClass = 'sev-extreme-badge';
@@ -799,7 +799,7 @@
 
   // --- Severity Meter Helper (Collision-Free Tabular Output with Radiant Gradients) ---
   function getGradientBarColor(status, fallbackColor) {
-    if (status === 'ULTRA') return 'linear-gradient(90deg, #E11D48 0%, #881337 100%)';
+    if (status === 'ULTRA') return 'linear-gradient(90deg, #9333EA 0%, #581C87 100%)';
     if (status === 'EXTREME') return 'linear-gradient(90deg, #F97316 0%, #EF4444 100%)';
     if (status === 'HIGH') return 'linear-gradient(90deg, #F59E0B 0%, #F97316 100%)';
     if (status === 'MEDIUM') return 'linear-gradient(90deg, #10B981 0%, #F59E0B 100%)';
@@ -907,7 +907,11 @@
       this.violationsSearchTerm = '';
       this.violationsSeverityFilter = 'all';
       this.violationsClassFilter = 'all';
-      this.violationsSortBy = 'newest';
+      this.violationsRankFilter = 'all';
+      this.violationsDateFilter = 'total';
+      this.violationsDateFrom = '';
+      this.violationsDateTo = '';
+      this.violationsSortBy = 'most-violent';
       this.violationsPage = 1;
       this.violationsPageSize = 10;
 
@@ -1171,6 +1175,41 @@
       document.getElementById('violations-sort-by')?.addEventListener('change', (e) => {
         this.violationsSortBy = e.target.value;
         this.renderAllViolationsTable();
+      });
+
+      document.getElementById('violations-rank-filter')?.addEventListener('change', (e) => {
+        this.violationsRankFilter = e.target.value;
+        this.renderAllViolationsTable();
+      });
+
+      document.getElementById('violations-date-filter')?.addEventListener('change', (e) => {
+        this.violationsDateFilter = e.target.value;
+        const customBox = document.getElementById('violations-custom-dates');
+        if (customBox) customBox.classList.toggle('active', e.target.value === 'custom');
+        this.renderAllViolationsTable();
+      });
+
+      document.getElementById('violations-date-from')?.addEventListener('change', (e) => {
+        this.violationsDateFrom = e.target.value;
+        this.renderAllViolationsTable();
+      });
+
+      document.getElementById('violations-date-to')?.addEventListener('change', (e) => {
+        this.violationsDateTo = e.target.value;
+        this.renderAllViolationsTable();
+      });
+
+      document.getElementById('report-scope-select')?.addEventListener('change', (e) => {
+        const scope = e.target.value;
+        const clsGrp = document.getElementById('report-class-group');
+        const stdGrp = document.getElementById('report-student-group');
+        if (clsGrp) clsGrp.style.display = scope === 'class' ? 'block' : 'none';
+        if (stdGrp) stdGrp.style.display = scope === 'student' ? 'block' : 'none';
+      });
+
+      document.getElementById('report-date-range')?.addEventListener('change', (e) => {
+        const customBox = document.getElementById('report-custom-dates');
+        if (customBox) customBox.classList.toggle('active', e.target.value === 'custom');
       });
 
       document.getElementById('export-violations-csv-btn')?.addEventListener('click', () => {
@@ -2292,6 +2331,50 @@
       this.renderIssuesHub();
     }
 
+    // --- Helper: Filter violations by date range ---
+    filterViolationsByDate(vList, range, fromStr, toStr) {
+      if (!range || range === 'total') return vList;
+      const now = new Date();
+      let cutoff = null;
+      if (range === '3d') {
+        cutoff = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
+      } else if (range === '1w') {
+        cutoff = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      } else if (range === '1m') {
+        cutoff = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      } else if (range === 'custom') {
+        const from = fromStr ? new Date(fromStr) : null;
+        const to = toStr ? new Date(toStr + 'T23:59:59') : null;
+        return vList.filter(v => {
+          const d = new Date(v.timestamp);
+          if (from && d < from) return false;
+          if (to && d > to) return false;
+          return true;
+        });
+      }
+      if (!cutoff) return vList;
+      return vList.filter(v => new Date(v.timestamp) >= cutoff);
+    }
+
+    // --- Helper: Get severity level from score percentage ---
+    getLevelFromScore(scorePct) {
+      let status, levelClass, color;
+      if (scorePct >= 75) {
+        status = 'Ultra'; levelClass = 'level-ultra'; color = '#581C87';
+      } else if (scorePct >= 45) {
+        status = 'Extreme'; levelClass = 'level-extreme'; color = '#DC2626';
+      } else if (scorePct >= 25) {
+        status = 'High'; levelClass = 'level-high'; color = '#EA580C';
+      } else if (scorePct >= 12) {
+        status = 'Medium'; levelClass = 'level-medium'; color = '#D97706';
+      } else if (scorePct >= 5) {
+        status = 'Low'; levelClass = 'level-low'; color = '#16A34A';
+      } else {
+        status = 'Safe'; levelClass = 'level-clean'; color = '#475569';
+      }
+      return { status, levelClass, color };
+    }
+
     // --- All Violations Log / Records View ---
     openAllViolationsModal(filter = {}) {
       if (filter.severity) this.violationsSeverityFilter = filter.severity;
@@ -2302,19 +2385,23 @@
     }
 
     renderAllViolationsTable() {
-      const tbody = document.getElementById('all-violations-table-body');
+      // ---- NEW: Student Boxes Rendering ----
+      const grid = document.getElementById('violations-student-boxes-grid');
       const countHeader = document.getElementById('violations-header-count-text');
       const footerCount = document.getElementById('violations-footer-count');
-      const paginationEl = document.getElementById('all-violations-pagination');
-      if (!tbody) return;
+      if (!grid) return;
 
-      const violations = store.getViolations();
-      const user = window.authManager.getCurrentUser();
+      const allViolations = store.getViolations();
+      const students = store.getStudents();
 
-      // Update severity summary count chips
-      const counts = { all: violations.length, Low: 0, Medium: 0, High: 0, Extreme: 0, Ultra: 0 };
-      for (let i = 0; i < violations.length; i++) {
-        const v = violations[i];
+      // Update severity chips counts (based on all-time violations, filtered by current class & severity)
+      const counts = { all: 0, Low: 0, Medium: 0, High: 0, Extreme: 0, Ultra: 0 };
+      for (let i = 0; i < allViolations.length; i++) {
+        const v = allViolations[i];
+        const s = store.getStudent(v.studentId);
+        const vClass = (v.classSection || s?.classSection || '').toLowerCase();
+        if (this.violationsClassFilter !== 'all' && vClass !== this.violationsClassFilter.toLowerCase()) continue;
+        counts.all++;
         if (counts[v.severity] !== undefined) counts[v.severity]++;
       }
       const sevKeys = ['all', 'low', 'medium', 'high', 'extreme', 'ultra'];
@@ -2327,136 +2414,98 @@
         }
       }
 
-      // Filter
-      let filtered = [];
-      for (let i = 0; i < violations.length; i++) {
-        const v = violations[i];
-        if (this.violationsSeverityFilter !== 'all' && v.severity !== this.violationsSeverityFilter) {
-          continue;
+      // Populate class dropdown dynamically from students
+      const classSelect = document.getElementById('violations-class-filter');
+      if (classSelect) {
+        const classes = new Set();
+        for (const s of students) {
+          if (s.classSection) classes.add(s.classSection.trim());
         }
-        const s = store.getStudent(v.studentId);
-        const vClass = (v.classSection || s?.classSection || '').toLowerCase();
-        if (this.violationsClassFilter !== 'all' && vClass !== this.violationsClassFilter.toLowerCase()) {
-          continue;
+        const sortedClasses = Array.from(classes).sort();
+        const currentVal = classSelect.value;
+        classSelect.innerHTML = '<option value="all">All Classes</option>' +
+          sortedClasses.map(c => `<option value="${escapeHtml(c)}" ${currentVal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+        if (this.violationsClassFilter && this.violationsClassFilter !== 'all') {
+          classSelect.value = this.violationsClassFilter;
         }
+      }
+
+      // Build per-student aggregate metrics using the selected date range
+      const studentMap = new Map();
+      for (const s of students) {
+        const sClass = (s.classSection || '').toLowerCase();
+        if (this.violationsClassFilter !== 'all' && sClass !== this.violationsClassFilter.toLowerCase()) continue;
+        // Search filter
         if (this.violationsSearchTerm) {
           const q = this.violationsSearchTerm.toLowerCase();
-          const studentName = (v.studentName || s?.name || '').toLowerCase();
-          const fatherName = (s?.fatherName || '').toLowerCase();
-          const rollNo = (s?.rollNo || '').toLowerCase();
-          const details = (v.details || '').toLowerCase();
-          const member = (v.memberName || '').toLowerCase();
-          if (!studentName.includes(q) && !fatherName.includes(q) && !rollNo.includes(q) && !vClass.includes(q) && !details.includes(q) && !member.includes(q)) {
-            continue;
-          }
+          if (!s.name.toLowerCase().includes(q) && !sClass.includes(q) && !(s.rollNo || '').toLowerCase().includes(q)) continue;
         }
-        filtered.push({ v, s });
+        const studentViolations = store.getStudentViolations(s.id);
+        const dateFiltered = this.filterViolationsByDate(studentViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
+
+        // Apply severity chip filter
+        let visibleViolations = dateFiltered;
+        if (this.violationsSeverityFilter !== 'all') {
+          visibleViolations = dateFiltered.filter(v => v.severity === this.violationsSeverityFilter);
+        }
+
+        let totalPts = 0;
+        for (const v of visibleViolations) {
+          totalPts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+        }
+        const scorePct = Math.min(100, Math.round(totalPts));
+        const lvl = this.getLevelFromScore(scorePct);
+
+        // Rank filter
+        if (this.violationsRankFilter !== 'all' && lvl.status !== this.violationsRankFilter) continue;
+
+        studentMap.set(s.id, {
+          student: s,
+          violations: visibleViolations,
+          scorePct,
+          lvl,
+          totalIncidents: visibleViolations.length
+        });
       }
 
       // Sort
-      if (this.violationsSortBy === 'newest') {
-        filtered.sort((a, b) => new Date(b.v.timestamp) - new Date(a.v.timestamp));
-      } else if (this.violationsSortBy === 'oldest') {
-        filtered.sort((a, b) => new Date(a.v.timestamp) - new Date(b.v.timestamp));
-      } else if (this.violationsSortBy === 'severity-desc') {
-        const sevOrder = { Ultra: 5, Extreme: 4, High: 3, Medium: 2, Low: 1 };
-        filtered.sort((a, b) => (sevOrder[b.v.severity] || 0) - (sevOrder[a.v.severity] || 0) || new Date(b.v.timestamp) - new Date(a.v.timestamp));
+      let entries = Array.from(studentMap.values());
+      if (this.violationsSortBy === 'most-violent' || this.violationsSortBy === 'newest') {
+        entries.sort((a, b) => b.scorePct - a.scorePct || b.totalIncidents - a.totalIncidents);
+      } else if (this.violationsSortBy === 'least-violent' || this.violationsSortBy === 'oldest') {
+        entries.sort((a, b) => a.scorePct - b.scorePct || a.totalIncidents - b.totalIncidents);
+      } else if (this.violationsSortBy === 'most-incidents') {
+        entries.sort((a, b) => b.totalIncidents - a.totalIncidents || b.scorePct - a.scorePct);
+      } else if (this.violationsSortBy === 'name-asc') {
+        entries.sort((a, b) => a.student.name.localeCompare(b.student.name));
       }
 
       if (countHeader) {
-        countHeader.textContent = `${filtered.length} of ${violations.length} total recorded citations`;
+        countHeader.textContent = `${entries.length} student${entries.length !== 1 ? 's' : ''} · ${allViolations.length} total recorded citations`;
       }
       if (footerCount) {
-        footerCount.textContent = `Showing ${filtered.length} of ${violations.length} total incidents`;
+        footerCount.textContent = `Showing ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
       }
 
-      // Pagination
-      const totalItems = filtered.length;
-      const totalPages = Math.ceil(totalItems / this.violationsPageSize) || 1;
-      if (this.violationsPage > totalPages) this.violationsPage = totalPages;
-      if (this.violationsPage < 1) this.violationsPage = 1;
-
-      const startIndex = (this.violationsPage - 1) * this.violationsPageSize;
-      const paginated = filtered.slice(startIndex, startIndex + this.violationsPageSize);
-
-      if (paginated.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--text-muted); font-size: 0.9rem;">No violation records match the selected filters.</td></tr>`;
-        if (paginationEl) paginationEl.innerHTML = '';
+      if (entries.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">No students match the selected filters.</div>`;
         return;
       }
 
-      tbody.innerHTML = paginated.map(item => {
-        const v = item.v;
-        const s = item.s;
-        const canDelete = user && user.role === 'Admin';
-        const studentName = v.studentName || s?.name || 'Unknown Student';
-        const fatherName = s?.fatherName ? `S/O ${s.fatherName}` : '';
-        const rollNo = s?.rollNo ? `Roll: ${s.rollNo}` : '';
-        const subMeta = [fatherName, rollNo].filter(Boolean).join(' · ');
-        const classSec = v.classSection || s?.classSection || '-';
-        const sevLower = (v.severity || 'medium').toLowerCase();
-
+      grid.innerHTML = entries.map(entry => {
+        const { student: s, lvl, scorePct, totalIncidents } = entry;
         return `
-          <tr>
-            <td>
-              <div style="font-weight: 700; color: var(--text-primary); cursor: pointer;" onclick="window.appController.openStudentProfile('${v.studentId}')" title="Click to view dossier">
-                ${escapeHtml(studentName)}
-              </div>
-              ${subMeta ? `<div style="font-size: 0.77rem; color: var(--text-muted); margin-top: 1px;">${escapeHtml(subMeta)}</div>` : ''}
-            </td>
-            <td>
-              <span class="role-badge role-badge-member" style="font-size: 0.76rem; padding: 2px 7px;">${escapeHtml(classSec)}</span>
-            </td>
-            <td>
-              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">
-                ${formatDateTime(v.timestamp)}
-              </div>
-            </td>
-            <td>
-              <div style="font-size: 0.86rem; color: var(--text-primary); line-height: 1.45; word-break: break-word; max-width: 320px;" dir="auto">
-                ${escapeHtml(v.details)}
-              </div>
-            </td>
-            <td>
-              <span class="meter-status-pill sev-${sevLower}-badge" style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase;">
-                ${escapeHtml(v.severity)}
-              </span>
-            </td>
-            <td>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">
-                ${escapeHtml(v.memberName || 'Staff')}
-              </div>
-              <div style="font-size: 0.72rem; color: var(--text-muted); opacity: 0.8;">
-                (${escapeHtml(v.memberRole || 'Member')})
-              </div>
-            </td>
-            <td style="text-align: right; white-space: nowrap;">
-              <button type="button" class="btn btn-secondary btn-xs" onclick="window.appController.openStudentProfile('${v.studentId}')" title="View Dossier" style="padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; margin-right: 4px; cursor: pointer;">
-                Dossier
-              </button>
-              ${canDelete ? `
-                <button type="button" class="btn btn-outline-danger btn-xs" onclick="window.appController.handleDeleteViolation('${v.id}')" title="Admin delete record" style="padding: 3px 7px; font-size: 0.75rem; border-radius: 4px; border: 1px solid #FCA5A5; color: #DC2626; background: #FEF2F2; cursor: pointer;">
-                  Delete
-                </button>
-              ` : ''}
-            </td>
-          </tr>
+          <div class="student-solid-box ${lvl.levelClass}"
+               onclick="window.appController.openStudentProfile('${s.id}', true)"
+               title="Click to view ${escapeHtml(s.name)}'s dossier (date-filtered)"
+               role="button" tabindex="0"
+               onkeydown="if(event.key==='Enter'||event.key===' ')window.appController.openStudentProfile('${s.id}', true)">
+            <div style="font-size: 1rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.25; overflow-wrap: break-word; word-break: normal;">${escapeHtml(s.name)}</div>
+            <div style="font-size: 0.75rem; opacity: 0.85; margin-top: 3px;">${escapeHtml(s.classSection)} · Roll: ${escapeHtml(s.rollNo || 'N/A')}</div>
+            <div style="font-size: 0.72rem; opacity: 0.75; margin-top: 2px;">${totalIncidents} incident${totalIncidents !== 1 ? 's' : ''} · ${scorePct}% severity</div>
+          </div>
         `;
       }).join('');
-
-      // Render pagination if totalPages > 1
-      if (paginationEl) {
-        if (totalPages <= 1) {
-          paginationEl.innerHTML = '';
-        } else {
-          let pagesHtml = `<button class="pagination-btn" ${this.violationsPage === 1 ? 'disabled' : ''} onclick="window.appController.goToViolationsPage(${this.violationsPage - 1})">&laquo; Prev</button>`;
-          for (let p = 1; p <= totalPages; p++) {
-            pagesHtml += `<button class="pagination-btn ${p === this.violationsPage ? 'active' : ''}" onclick="window.appController.goToViolationsPage(${p})">${p}</button>`;
-          }
-          pagesHtml += `<button class="pagination-btn ${this.violationsPage === totalPages ? 'disabled' : ''} onclick="window.appController.goToViolationsPage(${this.violationsPage + 1})">Next &raquo;</button>`;
-          paginationEl.innerHTML = pagesHtml;
-        }
-      }
     }
 
     goToViolationsPage(page) {
@@ -2569,18 +2618,29 @@
       this.renderMasterTable();
     }
 
-    openStudentProfile(studentId) {
+    openStudentProfile(studentId, useDateFilter = false) {
       this.currentProfileStudentId = studentId;
-      this.renderStudentProfile(studentId);
+      this.renderStudentProfile(studentId, useDateFilter);
       openModal('student-profile-modal');
     }
 
-    renderStudentProfile(studentId) {
+    renderStudentProfile(studentId, useDateFilter = false) {
       const student = store.getStudent(studentId);
       if (!student) return;
 
-      const metrics = store.getStudentMetrics(studentId);
-      const violations = store.getStudentViolations(studentId);
+      const allViolations = store.getStudentViolations(studentId);
+      const violations = useDateFilter
+        ? this.filterViolationsByDate(allViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo)
+        : allViolations;
+      let totalPts = 0;
+      for (let i = 0; i < violations.length; i++) {
+        totalPts += (SEVERITY_CONFIG[violations[i].severity] || SEVERITY_CONFIG.Medium).points;
+      }
+      const scorePct = Math.min(100, Math.round(totalPts));
+      const lvl = this.getLevelFromScore(scorePct);
+      const metrics = useDateFilter
+        ? { totalViolations: violations.length, scorePercentage: scorePct, status: lvl.status, statusClass: lvl.status === 'Safe' ? 'sev-safe' : `sev-${lvl.status.toLowerCase()}-badge`, barColor: lvl.color }
+        : store.getStudentMetrics(studentId);
       const user = window.authManager.getCurrentUser();
 
       document.getElementById('profile-student-name').textContent = student.name;
@@ -2600,25 +2660,25 @@
         statusBadge.className = `meter-status-pill ${metrics.statusClass}`;
       }
 
-      // Chronological History List
+      // Chronological History List (tap any violation to view full details)
       const historyList = document.getElementById('profile-violations-history');
       if (historyList) {
         if (violations.length === 0) {
-          historyList.innerHTML = `<p style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-style: italic;">No recorded infractions. Student has a completely clean disciplinary record.</p>`;
+          historyList.innerHTML = `<p style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-style: italic;">No recorded infractions in this period.</p>`;
         } else {
           historyList.innerHTML = violations.map(v => {
             const canDelete = user.role === 'Admin';
             return `
-              <div style="background: var(--bg-surface-alt); border: 1px solid var(--border-color); border-radius: var(--radius-control); padding: 0.85rem 1rem; margin-bottom: 0.65rem;">
+              <div class="violation-clickable-card" onclick="window.appController.openViolationDetail('${v.id}')" style="background: var(--bg-surface-alt); border: 1px solid var(--border-color); border-radius: var(--radius-control); padding: 0.85rem 1rem; margin-bottom: 0.65rem;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem;">
                   <div style="display: flex; align-items: center; gap: 0.45rem;">
                     <span class="meter-status-pill sev-${v.severity.toLowerCase()}-badge">${v.severity}</span>
                     <span style="font-size: 0.8rem; color: var(--text-muted);">${formatDateTime(v.timestamp)}</span>
                   </div>
-                  ${canDelete ? `<button type="button" onclick="window.appController.handleDeleteViolation('${v.id}')" title="Admin delete violation" style="color: #EF4444; font-size: 1.1rem; line-height: 1;">&times;</button>` : ''}
+                  ${canDelete ? `<button type="button" onclick="event.stopPropagation(); window.appController.handleDeleteViolation('${v.id}')" title="Admin delete violation" style="color: #EF4444; font-size: 1.1rem; line-height: 1;">&times;</button>` : ''}
                 </div>
                 <div style="font-size: 0.88rem; color: var(--text-primary); line-height: 1.45; overflow-wrap: anywhere;" dir="auto">${escapeHtml(v.details)}</div>
-                <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.35rem;">Recorded by: ${escapeHtml(v.memberName)} (${v.memberRole})</div>
+                <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.35rem;">Recorded by: ${escapeHtml(v.memberName)} (${v.memberRole}) · Tap for full details</div>
               </div>
             `;
           }).join('');
@@ -2658,6 +2718,118 @@
           `).join('')}
         `;
       }
+    }
+
+    openViolationDetail(violationId) {
+      const v = store.getViolations().find(item => item.id === violationId);
+      if (!v) return;
+      const s = store.getStudent(v.studentId);
+      const conf = SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium;
+      const body = document.getElementById('violation-detail-body');
+      if (body) {
+        body.innerHTML = `
+          <div style="display: grid; gap: 12px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color);">
+              <span class="meter-status-pill sev-${v.severity.toLowerCase()}-badge" style="font-size: 0.84rem; padding: 4px 12px;">${escapeHtml(v.severity)} (+${conf.points} pts)</span>
+              <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">${formatDateTime(v.timestamp)}</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 0.88rem;">
+              <div><strong>Student:</strong><br>${escapeHtml(v.studentName || s?.name || 'Unknown')}</div>
+              <div><strong>Father Name:</strong><br>${escapeHtml(s?.fatherName || 'N/A')}</div>
+              <div><strong>Class:</strong><br>${escapeHtml(v.classSection || s?.classSection || 'N/A')}</div>
+              <div><strong>Roll No / Phone:</strong><br>${escapeHtml(s?.rollNo || 'N/A')} · ${escapeHtml(s?.guardianPhone || 'N/A')}</div>
+            </div>
+            <div style="background: var(--bg-surface-alt); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px;">
+              <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase;">Incident Details</div>
+              <div style="font-size: 0.94rem; line-height: 1.5; color: var(--text-primary);" dir="auto">${escapeHtml(v.details)}</div>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">
+              <strong>Logged By:</strong> ${escapeHtml(v.memberName || 'Staff')} (${escapeHtml(v.memberRole || 'Member')})
+            </div>
+          </div>
+        `;
+      }
+      openModal('violation-detail-modal');
+    }
+
+    openCreateReportModal() {
+      const students = store.getStudents();
+      const classes = [...new Set(students.map(s => (s.classSection || '').trim()).filter(Boolean))].sort();
+      const clsSel = document.getElementById('report-class-select');
+      const stdSel = document.getElementById('report-student-select');
+      if (clsSel) clsSel.innerHTML = classes.map(c => `<option value="${escapeHtml(c)}">Class ${escapeHtml(c)}</option>`).join('');
+      if (stdSel) stdSel.innerHTML = students.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (Class ${escapeHtml(s.classSection || '-')})</option>`).join('');
+
+      const rangeSel = document.getElementById('report-date-range');
+      if (rangeSel) {
+        rangeSel.value = this.violationsDateFilter || 'total';
+        const customBox = document.getElementById('report-custom-dates');
+        if (customBox) customBox.classList.toggle('active', rangeSel.value === 'custom');
+      }
+      const fromEl = document.getElementById('report-date-from');
+      const toEl = document.getElementById('report-date-to');
+      if (fromEl) fromEl.value = this.violationsDateFrom || '';
+      if (toEl) toEl.value = this.violationsDateTo || '';
+
+      openModal('create-report-modal');
+    }
+
+    generatePDFReport() {
+      const scope = document.getElementById('report-scope-select')?.value || 'all';
+      const clsVal = document.getElementById('report-class-select')?.value || '';
+      const stdId = document.getElementById('report-student-select')?.value || '';
+      const range = document.getElementById('report-date-range')?.value || 'total';
+      const fromStr = document.getElementById('report-date-from')?.value || '';
+      const toStr = document.getElementById('report-date-to')?.value || '';
+
+      const allStudents = store.getStudents();
+      const dateViolations = this.filterViolationsByDate(store.getViolations(), range, fromStr, toStr);
+      let targetStudents = allStudents;
+      let scopeLabel = 'All Students';
+
+      if (scope === 'class') {
+        targetStudents = allStudents.filter(s => (s.classSection || '').trim() === clsVal);
+        scopeLabel = `Class ${clsVal}`;
+      } else if (scope === 'student') {
+        targetStudents = allStudents.filter(s => s.id === stdId);
+        scopeLabel = targetStudents[0] ? `${targetStudents[0].name} (Class ${targetStudents[0].classSection})` : 'Student';
+      }
+
+      const rangeLabels = { total: 'Total (All Time)', '3d': 'Last 3 Days', '1w': 'Last 1 Week', '1m': 'Last 1 Month', custom: `${fromStr || '...'} to ${toStr || '...'}` };
+      const printEl = document.getElementById('printable-student-report');
+      if (printEl) {
+        const rowsHtml = targetStudents.map(s => {
+          const sv = dateViolations.filter(v => v.studentId === s.id);
+          let pts = 0;
+          sv.forEach(v => { pts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points; });
+          const pct = Math.min(100, Math.round(pts));
+          const lvl = this.getLevelFromScore(pct);
+          return `
+            <div style="margin-bottom: 16px; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px;">
+                <strong>${escapeHtml(s.name)} (Class ${escapeHtml(s.classSection || '-')} · Roll ${escapeHtml(s.rollNo || 'N/A')})</strong>
+                <span style="font-weight: 700; color: ${lvl.color};">${lvl.status} (${pct}% · ${sv.length} violations)</span>
+              </div>
+              ${sv.length === 0 ? '<p style="font-size: 0.85rem; color: #64748B;">No violations in selected period.</p>' : sv.map(v => `
+                <div style="font-size: 0.85rem; margin-bottom: 6px;">
+                  <strong>[${escapeHtml(v.severity)}]</strong> ${formatDateTime(v.timestamp)} — ${escapeHtml(v.details)} <em>(Logged by ${escapeHtml(v.memberName || 'Staff')})</em>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+
+        printEl.innerHTML = `
+          <div class="print-header">
+            <h2>HADI EDUCATION SYSTEM (HES)</h2>
+            <p>Disciplinary Violations PDF Report · Scope: ${escapeHtml(scopeLabel)} · Period: ${escapeHtml(rangeLabels[range] || 'Total')}</p>
+            <p style="font-size: 0.82rem; color: #555;">Generated on ${new Date().toLocaleString('en-US')}</p>
+          </div>
+          ${rowsHtml || '<p>No matching students found.</p>'}
+        `;
+      }
+      closeModal('create-report-modal');
+      window.print();
     }
 
     handleDeleteViolation(violationId) {
