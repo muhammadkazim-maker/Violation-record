@@ -2567,36 +2567,44 @@
       const students = store.getStudents();
       const user = window.authManager.getCurrentUser();
 
-      // Populate class dropdown dynamically from students (natural grade sort)
+      // Collect sorted classes from students (natural grade sort)
+      const classes = new Set();
+      for (const s of students) {
+        if (s.classSection) classes.add(s.classSection.trim());
+      }
+      const sortedClasses = Array.from(classes).sort((a, b) => {
+        const na = parseInt(a, 10) || 999;
+        const nb = parseInt(b, 10) || 999;
+        return na !== nb ? na - nb : a.localeCompare(b);
+      });
+
       const classSelect = document.getElementById('violations-class-filter');
       if (classSelect) {
-        const classes = new Set();
-        for (const s of students) {
-          if (s.classSection) classes.add(s.classSection.trim());
-        }
-        const sortedClasses = Array.from(classes).sort((a, b) => {
-          const na = parseInt(a, 10) || 999;
-          const nb = parseInt(b, 10) || 999;
-          return na !== nb ? na - nb : a.localeCompare(b);
-        });
         const currentVal = this.violationsClassFilter || 'all';
         classSelect.innerHTML = '<option value="all">All Classes</option>' +
           sortedClasses.map(c => `<option value="${escapeHtml(c)}" ${currentVal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
         classSelect.value = currentVal;
       }
 
-      const isSpecificClass = this.violationsClassFilter && this.violationsClassFilter !== 'all';
+      // Activate specific-class student boxes if a class is chosen in dropdown OR typed in search bar
+      const qTerm = (this.violationsSearchTerm || '').trim().toLowerCase();
+      const matchedSearchedClass = (!this.violationsClassFilter || this.violationsClassFilter === 'all') && qTerm
+        ? sortedClasses.find(c => c.toLowerCase() === qTerm)
+        : null;
+      const activeClassFilter = (this.violationsClassFilter && this.violationsClassFilter !== 'all')
+        ? this.violationsClassFilter
+        : matchedSearchedClass;
+      const isSpecificClass = Boolean(activeClassFilter);
 
-      // MODE 1: Specific Class selected -> Show ALL students of that class as crystal-clear colored boxes
+      // MODE 1: Specific Class selected/searched -> Show ALL students of that class as crystal-clear colored boxes
       if (isSpecificClass) {
         container.className = 'student-boxes-backdrop';
         const studentMap = new Map();
         for (const s of students) {
           const sClass = (s.classSection || '').toLowerCase();
-          if (sClass !== this.violationsClassFilter.toLowerCase()) continue;
-          if (this.violationsSearchTerm) {
-            const q = this.violationsSearchTerm.toLowerCase();
-            if (!s.name.toLowerCase().includes(q) && !sClass.includes(q) && !(s.rollNo || '').toLowerCase().includes(q)) continue;
+          if (sClass !== activeClassFilter.toLowerCase()) continue;
+          if (this.violationsSearchTerm && !matchedSearchedClass) {
+            if (!s.name.toLowerCase().includes(qTerm) && !sClass.includes(qTerm) && !(s.rollNo || '').toLowerCase().includes(qTerm)) continue;
           }
           const studentViolations = store.getStudentViolations(s.id);
           const dateFiltered = this.filterViolationsByDate(studentViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
@@ -2628,14 +2636,14 @@
         }
 
         if (countHeader) {
-          countHeader.textContent = `${escapeHtml(this.violationsClassFilter)} · ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
+          countHeader.textContent = `${escapeHtml(activeClassFilter)} · ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
         }
         if (footerCount) {
-          footerCount.textContent = `Showing ${entries.length} student${entries.length !== 1 ? 's' : ''} in ${this.violationsClassFilter}`;
+          footerCount.textContent = `Showing ${entries.length} student${entries.length !== 1 ? 's' : ''} in ${activeClassFilter}`;
         }
 
         if (entries.length === 0) {
-          container.innerHTML = `<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">No students in ${escapeHtml(this.violationsClassFilter)} match the selected filters.</div>`;
+          container.innerHTML = `<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">No students in ${escapeHtml(activeClassFilter)} match the selected filters.</div>`;
           return;
         }
 
