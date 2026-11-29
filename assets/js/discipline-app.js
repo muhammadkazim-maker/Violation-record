@@ -920,6 +920,7 @@
 
       // Draft preservation when adding a student inline
       this.addViolationDraft = null;
+      this.currentView = 'dashboard';
 
       this.init();
     }
@@ -930,12 +931,80 @@
       this.initTextSize();
       this.initAuthUI();
       this.initEventListeners();
+      this.initRouting();
       this.renderAll();
 
       window.authManager.subscribe(() => {
         this.initAuthUI();
         this.renderAll();
       });
+    }
+
+    initRouting() {
+      const applyHash = () => {
+        const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (hash === 'violations') {
+          this.renderAllViolationsTable();
+          this.showView('violations', false);
+        } else if (hash === 'issues') {
+          this.renderIssuesHub();
+          this.showView('issues', false);
+        } else if (hash === 'records') {
+          this.renderMasterTable();
+          this.showView('records', false);
+        } else {
+          this.showView('dashboard', false);
+        }
+      };
+
+      window.addEventListener('popstate', applyHash);
+      window.addEventListener('hashchange', applyHash);
+      if (window.location.hash && window.location.hash !== '#dashboard') {
+        applyHash();
+      }
+    }
+
+    showDashboardView() {
+      this.showView('dashboard', true);
+    }
+
+    showView(viewName, pushHistory = true) {
+      const viewMap = {
+        dashboard: 'dashboard-view',
+        violations: 'violations-page-view',
+        issues: 'issues-page-view',
+        records: 'records-page-view'
+      };
+      const targetId = viewMap[viewName] || 'dashboard-view';
+      this.currentView = viewMap[viewName] ? viewName : 'dashboard';
+
+      // Close any open overlays when switching primary pages
+      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+      document.body.classList.remove('modal-open');
+
+      Object.values(viewMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === targetId);
+      });
+
+      const navMap = {
+        dashboard: 'nav-home',
+        violations: 'nav-home',
+        issues: 'nav-issues',
+        records: 'nav-records'
+      };
+      if (navMap[this.currentView]) {
+        this.setActiveNav(navMap[this.currentView]);
+      }
+
+      if (pushHistory && window.history && window.history.pushState) {
+        const targetHash = this.currentView === 'dashboard' ? '#dashboard' : `#${this.currentView}`;
+        if (window.location.hash !== targetHash) {
+          window.history.pushState({ view: this.currentView }, '', targetHash);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     initStyleMode() {
@@ -1121,7 +1190,7 @@
 
       // 3. Mobile Bottom Navigation
       document.getElementById('nav-home')?.addEventListener('click', () => {
-        this.setActiveNav('nav-home');
+        this.showDashboardView();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       document.getElementById('nav-violation')?.addEventListener('click', () => {
@@ -1510,9 +1579,7 @@
       this.populateStudentSelectDropdowns();
       this.renderIssuesHub();
       this.renderMasterTable();
-      if (document.getElementById('violations-modal')?.classList.contains('active')) {
-        this.renderAllViolationsTable();
-      }
+      this.renderAllViolationsTable();
       if (this.currentViewingIssueId) {
         this.renderIssueDetail(this.currentViewingIssueId);
       }
@@ -1976,7 +2043,7 @@
     // --- Issues Hub Implementation ---
     openIssuesHubModal() {
       this.renderIssuesHub();
-      openModal('issues-modal');
+      this.showView('issues');
     }
 
     openIssuesHubWithFilter(filter) {
@@ -2253,7 +2320,7 @@
       if (filter.classSection) this.violationsClassFilter = filter.classSection;
       this.violationsPage = 1;
       this.renderAllViolationsTable();
-      openModal('violations-modal');
+      this.showView('violations');
     }
 
     renderAllViolationsTable() {
@@ -2354,7 +2421,7 @@
         return `
           <tr>
             <td>
-              <div style="font-weight: 700; color: var(--text-primary); cursor: pointer;" onclick="closeModal('violations-modal'); window.appController.openStudentProfile('${v.studentId}')" title="Click to view dossier">
+              <div style="font-weight: 700; color: var(--text-primary); cursor: pointer;" onclick="window.appController.openStudentProfile('${v.studentId}')" title="Click to view dossier">
                 ${escapeHtml(studentName)}
               </div>
               ${subMeta ? `<div style="font-size: 0.77rem; color: var(--text-muted); margin-top: 1px;">${escapeHtml(subMeta)}</div>` : ''}
@@ -2386,7 +2453,7 @@
               </div>
             </td>
             <td style="text-align: right; white-space: nowrap;">
-              <button type="button" class="btn btn-secondary btn-xs" onclick="closeModal('violations-modal'); window.appController.openStudentProfile('${v.studentId}')" title="View Dossier" style="padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; margin-right: 4px; cursor: pointer;">
+              <button type="button" class="btn btn-secondary btn-xs" onclick="window.appController.openStudentProfile('${v.studentId}')" title="View Dossier" style="padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; margin-right: 4px; cursor: pointer;">
                 Dossier
               </button>
               ${canDelete ? `
@@ -2423,7 +2490,7 @@
     openRecordsModal() {
       this.recordsPage = 1;
       this.renderMasterTable();
-      openModal('records-modal');
+      this.showView('records');
     }
 
     renderMasterTable() {
