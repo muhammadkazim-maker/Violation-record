@@ -2567,6 +2567,7 @@
       const students = store.getStudents();
       const user = window.authManager.getCurrentUser();
 
+      this.triggerGearSurge();
       this.renderViolationsAnalytics(allViolations, students);
 
       // Collect sorted classes from students (natural grade sort)
@@ -2793,6 +2794,22 @@
           </table>
         </div>
       `;
+    }
+
+    triggerGearSurge() {
+      const box4 = document.querySelector('.v-box-4');
+      const vHeader = document.querySelector('.violations-page-header');
+      [box4, vHeader].forEach(el => {
+        if (!el) return;
+        el.classList.remove('is-surging');
+        void el.offsetWidth; // restart CSS animations cleanly
+        el.classList.add('is-surging');
+      });
+      clearTimeout(this._gearSurgeTimer);
+      this._gearSurgeTimer = setTimeout(() => {
+        if (box4) box4.classList.remove('is-surging');
+        if (vHeader) vHeader.classList.remove('is-surging');
+      }, 1300);
     }
 
     buildDonutSvg(segments, centerValue, centerLabel) {

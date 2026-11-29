@@ -5485,7 +5485,61 @@ img, svg {
   inset: 0;
   color: rgba(153, 246, 228, 0.48);
   pointer-events: none;
+  transition: color 0.2s ease, filter 0.2s ease;
 }
+
+.v-box4-lightning {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.v-bolt {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  filter: drop-shadow(0 0 6px #38BDF8) drop-shadow(0 0 12px #FFFFFF);
+}
+
+@keyframes vLightningFlash {
+  0%, 100% { opacity: 0; }
+  10%, 28% { opacity: 1; }
+  18% { opacity: 0.25; }
+  45% { opacity: 0.9; }
+  62% { opacity: 0.15; }
+  75% { opacity: 0.85; }
+}
+
+@keyframes vBoltStrike {
+  0% { stroke-dashoffset: 140; }
+  25%, 70% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -140; }
+}
+
+.v-box-4.is-surging {
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.55), 0 10px 24px rgba(15, 23, 42, 0.22);
+}
+
+.v-box-4.is-surging .v-box4-gears {
+  color: rgba(186, 230, 253, 0.95);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+}
+
+.v-box-4.is-surging .gear-rotor,
+.violations-page-header.is-surging .gear-rotor {
+  animation-duration: 0.9s !important;
+}
+
+.v-box-4.is-surging .v-box4-lightning {
+  animation: vLightningFlash 1.2s ease-out both;
+}
+
+.v-box-4.is-surging .v-bolt-1 { animation: vBoltStrike 0.55s ease-out 0s 2; }
+.v-box-4.is-surging .v-bolt-2 { animation: vBoltStrike 0.5s ease-out 0.12s 2; }
+.v-box-4.is-surging .v-bolt-3 { animation: vBoltStrike 0.6s ease-out 0.06s 2; }
 
 .v-box4-label {
   position: relative;
