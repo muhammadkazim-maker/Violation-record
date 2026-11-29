@@ -11,10 +11,10 @@
   'use strict';
 
   // --- Constants & Storage Keys (v4 Engine) ---
-  const STORAGE_KEY = 'hes_discipline_tracker_v6_schooliee';
-  const DB_NAME = 'HES_Discipline_DB_v6_schooliee';
+  const STORAGE_KEY = 'hes_discipline_tracker_v7_schooliee';
+  const DB_NAME = 'HES_Discipline_DB_v7_schooliee';
   const DB_VERSION = 1;
-  const SYNC_CHANNEL_NAME = 'hes_discipline_live_sync_v6';
+  const SYNC_CHANNEL_NAME = 'hes_discipline_live_sync_v7';
 
   // Multi-tab & multi-window instant synchronization
   const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
@@ -167,21 +167,60 @@
       {"id": "std-134", "name": "Tasveer Abbas Shah", "fatherName": "Zakir Hussain Shah", "classSection": "12th A", "rollNo": "131", "guardianPhone": "03445628405", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"}
     ],
     violations: [
+      // 6th A (Ultra, Extreme, High, Medium, Low)
       { id: 'v-t1', studentId: 'std-1', studentName: 'Abid Abdullah', classSection: '6th A', details: 'Fighting in playground during break.', severity: 'High', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T10:15:00.000Z' },
       { id: 'v-t2', studentId: 'std-2', studentName: 'Adnan Haider', classSection: '6th A', details: 'Arrived 20 minutes late without parent note.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-27T08:25:00.000Z' },
+      { id: 'v-t16', studentId: 'std-3', studentName: 'Ali Hasnain Hamdani', classSection: '6th A', details: 'Severe misconduct and physical altercation in corridor.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-29T04:10:00.000Z' },
+      { id: 'v-t17', studentId: 'std-4', studentName: 'Aon Abbas', classSection: '6th A', details: 'Repeated disruption during science lecture.', severity: 'Extreme', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-26T11:20:00.000Z' },
+      { id: 'v-t18', studentId: 'std-5', studentName: 'Muhammad Hashim Raza', classSection: '6th A', details: 'Incomplete uniform and missing tie.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-24T08:30:00.000Z' },
+
+      // 7th A (Ultra, Extreme, High, Medium, Low)
       { id: 'v-t3', studentId: 'std-11', studentName: 'Asad Abbas', classSection: '7th A', details: 'Repeated classroom disruption and arguing with teacher.', severity: 'Extreme', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-28T09:40:00.000Z' },
       { id: 'v-t4', studentId: 'std-12', studentName: 'Ayan Haider', classSection: '7th A', details: 'Incomplete homework for 3 consecutive days.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-24T11:00:00.000Z' },
+      { id: 'v-t19', studentId: 'std-13', studentName: 'Essa Raza', classSection: '7th A', details: 'Damaging classroom window latch.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-29T03:45:00.000Z' },
+      { id: 'v-t20', studentId: 'std-14', studentName: 'Haider Ali', classSection: '7th A', details: 'Using unauthorized mobile device in class.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-25T10:15:00.000Z' },
+      { id: 'v-t21', studentId: 'std-15', studentName: 'Kamran Ashfaq', classSection: '7th A', details: 'Late to morning assembly.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-21T08:05:00.000Z' },
+
+      // 8th A (Ultra, Extreme, High, Medium, Low)
       { id: 'v-t5', studentId: 'std-30', studentName: 'Ali Basil', classSection: '8th A', details: 'Damaging school furniture and physical altercation.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-29T05:30:00.000Z' },
       { id: 'v-t6', studentId: 'std-31', studentName: 'Ali Hassan', classSection: '8th A', details: 'Leaving classroom without hall pass.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-22T10:10:00.000Z' },
+      { id: 'v-t22', studentId: 'std-32', studentName: 'Imran Ali', classSection: '8th A', details: 'Cheating attempt during monthly quiz.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T11:45:00.000Z' },
+      { id: 'v-t23', studentId: 'std-33', studentName: 'Kumail haider', classSection: '8th A', details: 'Disrespectful behavior toward monitor.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-26T09:30:00.000Z' },
+      { id: 'v-t24', studentId: 'std-34', studentName: 'Malik Rohan Abbas', classSection: '8th A', details: 'Eating inside computer room.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-19T12:15:00.000Z' },
+
+      // 9th Computer B
       { id: 'v-t7', studentId: 'std-55', studentName: 'Tawasal Ali Raza', classSection: '9th Computer B', details: 'Using smartphone inside computer lab despite explicit ban.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-27T11:30:00.000Z' },
+
+      // 9th Bio A (Ultra, High, Medium, Low)
       { id: 'v-t8', studentId: 'std-56', studentName: 'Ali Abbas', classSection: '9th Bio A', details: 'Disrespectful language directed at lab assistant.', severity: 'High', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-26T09:00:00.000Z' },
       { id: 'v-t9', studentId: 'std-57', studentName: 'Ali Haider', classSection: '9th Bio A', details: 'Inappropriate uniform during morning assembly.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-18T08:15:00.000Z' },
+      { id: 'v-t25', studentId: 'std-58', studentName: 'Hassan Abbas', classSection: '9th Bio A', details: 'Breaking biology lab glassware intentionally.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T13:15:00.000Z' },
+      { id: 'v-t26', studentId: 'std-59', studentName: 'Muhammad Abbas', classSection: '9th Bio A', details: 'Forgot practical notebook.', severity: 'Low', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-23T10:40:00.000Z' },
+
+      // 9th Bio B (Ultra, Extreme, Medium, Low)
       { id: 'v-t10', studentId: 'std-70', studentName: 'Dabeer Abbas Haider', classSection: '9th Bio B', details: 'Severe misconduct and bullying junior student.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T12:00:00.000Z' },
+      { id: 'v-t27', studentId: 'std-71', studentName: 'Ezan Ali Haider', classSection: '9th Bio B', details: 'Leaving campus early without gate pass.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T12:30:00.000Z' },
+      { id: 'v-t28', studentId: 'std-72', studentName: 'Farhan Haider', classSection: '9th Bio B', details: 'Talking loudly in library.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-20T11:10:00.000Z' },
+
+      // 9th Computer A
       { id: 'v-t11', studentId: 'std-87', studentName: 'Rameez UL Hassan', classSection: '9th Computer A', details: 'Tampering with lab workstation settings.', severity: 'Medium', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-25T10:45:00.000Z' },
+
+      // 10th A (Ultra, Extreme, High, Medium, Low)
       { id: 'v-t12', studentId: 'std-88', studentName: 'Abuzar Ali', classSection: '10th A', details: 'Skipping afternoon lecture without permission.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T13:10:00.000Z' },
       { id: 'v-t13', studentId: 'std-89', studentName: 'Adan Raza', classSection: '10th A', details: 'Talking loudly during exam prep.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-10T09:20:00.000Z' },
+      { id: 'v-t29', studentId: 'std-90', studentName: 'Ali Abbas', classSection: '10th A', details: 'Possession of prohibited item on campus.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-29T06:00:00.000Z' },
+      { id: 'v-t30', studentId: 'std-91', studentName: 'Ali Haider', classSection: '10th A', details: 'Repeatedly disturbing chemistry class.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-26T10:05:00.000Z' },
+      { id: 'v-t31', studentId: 'std-92', studentName: 'Ali Haider(bhatti)', classSection: '10th A', details: 'Late submission of assignment.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-22T09:50:00.000Z' },
+
+      // 11TH A (Extreme, High, Medium, Low)
       { id: 'v-t14', studentId: 'std-115', studentName: 'Ali Hasnain', classSection: '11TH A', details: 'Refusal to follow discipline instructions.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-26T11:50:00.000Z' },
-      { id: 'v-t15', studentId: 'std-124', studentName: 'Farrukh Raza', classSection: '12th A', details: 'Defacing notice board in senior wing.', severity: 'Medium', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-23T10:05:00.000Z' }
+      { id: 'v-t32', studentId: 'std-116', studentName: 'Muhammad Arsalan Abbas', classSection: '11TH A', details: 'Verbal altercation with senior prefect.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T11:15:00.000Z' },
+      { id: 'v-t33', studentId: 'std-117', studentName: 'Muhammad Massoom', classSection: '11TH A', details: 'Missing lab coat during practical.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-24T09:10:00.000Z' },
+
+      // 12th A (Ultra, High, Medium, Low)
+      { id: 'v-t15', studentId: 'std-124', studentName: 'Farrukh Raza', classSection: '12th A', details: 'Defacing notice board in senior wing.', severity: 'Medium', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-23T10:05:00.000Z' },
+      { id: 'v-t34', studentId: 'std-125', studentName: 'Hussain Kamil', classSection: '12th A', details: 'Organized walkout from test session.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T14:00:00.000Z' },
+      { id: 'v-t35', studentId: 'std-126', studentName: 'Muhammad Ali Mushtaq', classSection: '12th A', details: 'Using phone during physics lecture.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-26T12:40:00.000Z' }
     ],
     issues: [
       {
@@ -438,6 +477,7 @@
       try {
         localStorage.removeItem('hes_discipline_tracker_v4');
         localStorage.removeItem('hes_discipline_tracker_v5_schooliee');
+        localStorage.removeItem('hes_discipline_tracker_v6_schooliee');
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
@@ -3011,7 +3051,7 @@
       openModal('create-report-modal');
     }
 
-    generatePDFReport() {
+    generatePDFReport(mode = 'pdf') {
       const scope = document.getElementById('report-scope-select')?.value || 'all';
       const clsVal = document.getElementById('report-class-select')?.value || '';
       const stdId = document.getElementById('report-student-select')?.value || '';
@@ -3022,9 +3062,12 @@
       const allStudents = store.getStudents();
       const dateViolations = this.filterViolationsByDate(store.getViolations(), range, fromStr, toStr);
       let targetStudents = allStudents;
-      let scopeLabel = 'All Students';
+      let scopeLabel = 'All Students (With Violations)';
 
-      if (scope === 'class') {
+      if (scope === 'all') {
+        const violatorIds = new Set(dateViolations.map(v => v.studentId));
+        targetStudents = allStudents.filter(s => violatorIds.has(s.id));
+      } else if (scope === 'class') {
         targetStudents = allStudents.filter(s => (s.classSection || '').trim() === clsVal);
         scopeLabel = `Class ${clsVal}`;
       } else if (scope === 'student') {
@@ -3032,41 +3075,77 @@
         scopeLabel = targetStudents[0] ? `${targetStudents[0].name} (Class ${targetStudents[0].classSection})` : 'Student';
       }
 
-      const rangeLabels = { total: 'Total (All Time)', '3d': 'Last 3 Days', '1w': 'Last 1 Week', '1m': 'Last 1 Month', custom: `${fromStr || '...'} to ${toStr || '...'}` };
-      const printEl = document.getElementById('printable-student-report');
-      if (printEl) {
-        const rowsHtml = targetStudents.map(s => {
-          const sv = dateViolations.filter(v => v.studentId === s.id);
-          let pts = 0;
-          sv.forEach(v => { pts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points; });
-          const pct = Math.min(100, Math.round(pts));
-          const lvl = this.getLevelFromScore(pct);
-          return `
-            <div style="margin-bottom: 16px; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px;">
-              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px;">
-                <strong>${escapeHtml(s.name)} (Class ${escapeHtml(s.classSection || '-')} · Roll ${escapeHtml(s.rollNo || 'N/A')})</strong>
-                <span style="font-weight: 700; color: ${lvl.color};">${lvl.status} (${pct}% · ${sv.length} violations)</span>
-              </div>
-              ${sv.length === 0 ? '<p style="font-size: 0.85rem; color: #64748B;">No violations in selected period.</p>' : sv.map(v => `
-                <div style="font-size: 0.85rem; margin-bottom: 6px;">
-                  <strong>[${escapeHtml(v.severity)}]</strong> ${formatDateTime(v.timestamp)} — ${escapeHtml(v.details)} <em>(Logged by ${escapeHtml(v.memberName || 'Staff')})</em>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        }).join('');
+      // Sort most violent first
+      const computed = targetStudents.map(s => {
+        const sv = dateViolations.filter(v => v.studentId === s.id);
+        let pts = 0;
+        sv.forEach(v => { pts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points; });
+        const pct = Math.min(100, Math.round(pts));
+        const lvl = this.getLevelFromScore(pct);
+        return { s, sv, pct, lvl };
+      }).sort((a, b) => b.pct - a.pct || b.sv.length - a.sv.length);
 
-        printEl.innerHTML = `
-          <div class="print-header">
-            <h2>HADI EDUCATION SYSTEM (HES)</h2>
-            <p>Disciplinary Violations PDF Report · Scope: ${escapeHtml(scopeLabel)} · Period: ${escapeHtml(rangeLabels[range] || 'Total')}</p>
-            <p style="font-size: 0.82rem; color: #555;">Generated on ${new Date().toLocaleString('en-US')}</p>
+      const rangeLabels = { total: 'Total (All Time)', '3d': 'Last 3 Days', '1w': 'Last 1 Week', '1m': 'Last 1 Month', custom: `${fromStr || '...'} to ${toStr || '...'}` };
+      const rowsHtml = computed.map(({ s, sv, pct, lvl }) => `
+        <div style="margin-bottom: 14px; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px; page-break-inside: avoid;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px;">
+            <strong>${escapeHtml(s.name)} (Class ${escapeHtml(s.classSection || '-')} · Roll ${escapeHtml(s.rollNo || 'N/A')})</strong>
+            <span style="font-weight: 700; color: ${lvl.color};">${lvl.status} (${pct}% · ${sv.length} violation${sv.length !== 1 ? 's' : ''})</span>
           </div>
-          ${rowsHtml || '<p>No matching students found.</p>'}
-        `;
-      }
+          ${sv.length === 0 ? '<p style="font-size: 0.85rem; color: #64748B; margin: 0;">No violations in selected period.</p>' : sv.map(v => `
+            <div style="font-size: 0.85rem; margin-bottom: 6px; line-height: 1.45;">
+              <strong style="color: ${(SEVERITY_CONFIG[v.severity] || {}).color || '#0F172A'};">[${escapeHtml(v.severity)}]</strong> ${formatDateTime(v.timestamp)} — ${escapeHtml(v.details)} <em style="color: #64748B;">(Logged by ${escapeHtml(v.memberName || 'Staff')})</em>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      const reportHtml = `
+        <div class="print-header" style="text-align: center; border-bottom: 2px solid #0F172A; padding-bottom: 12px; margin-bottom: 16px;">
+          <h2 style="margin: 0 0 4px 0; font-size: 1.35rem;">HADI EDUCATION SYSTEM (HES)</h2>
+          <p style="margin: 0 0 4px 0; font-size: 0.92rem; font-weight: 600;">Disciplinary Violations Report · Scope: ${escapeHtml(scopeLabel)} · Period: ${escapeHtml(rangeLabels[range] || 'Total')}</p>
+          <p style="margin: 0; font-size: 0.8rem; color: #555;">Generated on ${new Date().toLocaleString('en-US')}</p>
+        </div>
+        ${rowsHtml || '<p style="text-align: center; color: #64748B; padding: 1.5rem 0;">No matching violation records found for the selected scope and period.</p>'}
+      `;
+
+      const printEl = document.getElementById('printable-student-report');
+      if (printEl) printEl.innerHTML = reportHtml;
+
+      const previewBody = document.getElementById('report-preview-body');
+      if (previewBody) previewBody.innerHTML = reportHtml;
+
+      const safeScope = scopeLabel.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+      this.lastReportFilename = `HES_Disciplinary_Report_${safeScope || 'Report'}.pdf`;
+
       closeModal('create-report-modal');
-      window.print();
+      openModal('report-preview-modal');
+
+      if (mode === 'pdf') {
+        this.downloadCurrentReportPDF();
+      }
+    }
+
+    downloadCurrentReportPDF() {
+      const previewEl = document.getElementById('report-preview-body');
+      const filename = this.lastReportFilename || 'HES_Disciplinary_Report.pdf';
+      if (typeof window.html2pdf === 'function' && previewEl) {
+        showToast('Generating PDF file...', 'info');
+        const opt = {
+          margin: [10, 10, 10, 10],
+          filename,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        window.html2pdf().set(opt).from(previewEl).save().then(() => {
+          showToast(`Saved ${filename}`, 'success');
+        }).catch(() => {
+          window.print();
+        });
+      } else {
+        window.print();
+      }
     }
 
     handleDeleteViolation(violationId) {

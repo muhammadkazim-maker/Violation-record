@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v61crystal">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v62report">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v41-crystal') caches.delete(k);
+          if (k !== 'discipline-tracker-v42-report') caches.delete(k);
         });
       });
     }
@@ -1320,8 +1320,6 @@
 
         <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; color: #DC2626;">Recorded Violations History</h4>
         <div id="profile-violations-history"></div>
-
-        <div id="printable-student-report" class="printable-report" style="display: none;"></div>
       </div>
 
       <div class="modal-footer">
@@ -1603,9 +1601,10 @@
           <input type="date" id="report-date-to" class="violations-date-input">
         </div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="flex-wrap: wrap; gap: 8px;">
         <button type="button" class="btn btn-secondary" onclick="closeModal('create-report-modal')">Cancel</button>
-        <button type="button" id="generate-pdf-report-btn" class="btn btn-primary" onclick="window.appController.generatePDFReport()">Generate PDF Report</button>
+        <button type="button" id="preview-report-btn" class="btn btn-secondary" onclick="window.appController.generatePDFReport('preview')">Preview &amp; Print</button>
+        <button type="button" id="generate-pdf-report-btn" class="btn btn-primary" onclick="window.appController.generatePDFReport('pdf')">Save as PDF</button>
       </div>
     </div>
   </div>
@@ -1626,13 +1625,35 @@
     </div>
   </div>
 
+  <!-- ==========================================================================
+       MODAL 12: REPORT PREVIEW & SAVE AS PDF
+       ========================================================================== -->
+  <div id="report-preview-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 820px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Disciplinary Report Preview</h3>
+        <button class="modal-close-btn" onclick="closeModal('report-preview-modal')" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="report-preview-body" style="max-height: 68vh; overflow-y: auto; background: #FFFFFF; color: #0F172A; padding: 1.5rem; border-radius: 8px;"></div>
+      <div class="modal-footer" style="gap: 8px;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('report-preview-modal')">Close</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+        <button type="button" class="btn btn-primary" onclick="window.appController.downloadCurrentReportPDF()">Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-level Printable Report Container (outside modals so @media print never hides it) -->
+  <div id="printable-student-report" class="printable-report"></div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Scripts: Firebase Config, Auth System & Collaborative Application -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v61crystal"></script>
+  <script src="assets/js/discipline-app.js?v=v62report"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
