@@ -1213,23 +1213,6 @@
       // Mobile FAB
       document.getElementById('mobile-fab-add-issue')?.addEventListener('click', () => this.openAddIssueModal());
 
-      // 4. Global Search (300ms debounce)
-      const globalInput = document.getElementById('global-search-input');
-      const clearBtn = document.getElementById('search-clear-btn');
-      if (globalInput) {
-        globalInput.addEventListener('input', debounce((e) => {
-          this.handleGlobalSearch(e.target.value);
-        }, 300));
-
-        if (clearBtn) {
-          clearBtn.addEventListener('click', () => {
-            globalInput.value = '';
-            clearBtn.style.display = 'none';
-            document.getElementById('search-results-dropdown')?.classList.remove('active');
-          });
-        }
-      }
-
       // 5. 5-Severity Button Selector for Add Violation
       document.querySelectorAll('.severity-selector .sev-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -1485,11 +1468,6 @@
       window.addEventListener('click', (e) => {
         if (e.target.classList && e.target.classList.contains('modal-overlay')) {
           closeModal(e.target.id);
-        }
-        const searchBox = document.querySelector('.search-box-wrapper');
-        const dropdown = document.getElementById('search-results-dropdown');
-        if (dropdown && dropdown.classList.contains('active') && searchBox && !searchBox.contains(e.target)) {
-          dropdown.classList.remove('active');
         }
       });
     }

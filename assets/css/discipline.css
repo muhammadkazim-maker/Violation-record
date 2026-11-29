@@ -11,8 +11,8 @@
    1. Design Tokens & CSS Custom Properties
    -------------------------------------------------------------------------- */
 :root {
-  /* Page & Surfaces - Light Mode (Soft Warm Porcelain Canvas) */
-  --bg-page: #F8FAFD;
+  /* Page & Surfaces - Light Mode (Pale Ice Blue Canvas matching Reference) */
+  --bg-page: #DFE9FD;
   --bg-surface: #FFFFFF;
   --bg-surface-alt: #F1F5F9;
   --bg-hover: #E2E8F0;
@@ -284,15 +284,16 @@ img, svg {
    3. Live Sync Status Top Bar
    -------------------------------------------------------------------------- */
 .sync-status-bar {
-  background: #090E1A;
-  color: #94A3B8;
-  font-size: 0.74rem;
-  padding: 0.35rem 1.25rem;
+  background: #10243D;
+  color: #CBD5E1;
+  font-size: 0.78rem;
+  min-height: 46px;
+  padding: 0.45rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: max(0.35rem, env(safe-area-inset-top));
+  padding-top: max(0.45rem, env(safe-area-inset-top));
 }
 
 .sync-status-indicator {
@@ -328,11 +329,14 @@ img, svg {
    4. Luminous Glass Masthead with Gradient Accents
    -------------------------------------------------------------------------- */
 .app-header {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--text-primary);
   position: sticky;
   top: 0;
   z-index: 40;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
@@ -346,7 +350,8 @@ img, svg {
 }
 
 .header-container {
-  max-width: 1280px;
+  max-width: 1388px;
+  width: 100%;
   margin: 0 auto;
   padding: 0.75rem 1.25rem;
   display: flex;
@@ -609,10 +614,10 @@ img, svg {
    5. Centered Grid Layout Container (1200–1280px Desktop)
    -------------------------------------------------------------------------- */
 .main-wrapper {
-  max-width: 1368px;
-  width: 100%;
+  max-width: 1387px;
+  width: calc(100% - 40px);
   margin: 0 auto;
-  padding: 1.15rem 1.25rem 1.5rem 1.25rem;
+  padding: 40px 0 36px 0;
   box-sizing: border-box;
   flex: 1;
   overflow-x: hidden;
@@ -620,7 +625,8 @@ img, svg {
 
 @media (max-width: 640px) {
   .main-wrapper {
-    padding: 1rem 0.75rem;
+    width: calc(100% - 24px);
+    padding: 16px 0 88px 0;
   }
 }
 
@@ -768,217 +774,273 @@ img, svg {
 }
 
 /* --------------------------------------------------------------------------
-   7. School Management System Banner + 3-Column Bento Grid
+   7. Teal School Management System Banner (5 Animated Gears) + 3-Card Grid
    -------------------------------------------------------------------------- */
 .command-bento-section,
 .action-cards-grid {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 20px;
   margin-bottom: 1.75rem;
 }
 
-/* Deep Navy-to-Indigo School Management System Heading Banner */
-.sms-hero-banner {
-  background: linear-gradient(135deg, #0B1437 0%, #172554 45%, #1E3A8A 78%, #312E81 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-hero);
-  padding: 1.3rem 1.65rem;
-  min-height: 98px;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28), 0 0 24px rgba(49, 46, 129, 0.22);
+/* Teal School Management System Banner (1387 x 146 Reference) */
+.school-banner {
+  background: linear-gradient(90deg, #013F4A 0%, #025F68 25%, #02747A 50%, #018085 75%, #028889 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 0 36px;
+  height: 146px;
+  box-shadow: 0 10px 28px rgba(1, 63, 74, 0.2), 0 2px 8px rgba(15, 23, 42, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
   position: relative;
   overflow: hidden;
-  color: #FFFFFF;
+  color: #F7FAFA;
 }
 
-.sms-banner-left {
+.school-banner-left {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
   min-width: 0;
   position: relative;
   z-index: 2;
 }
 
-.sms-banner-icon-tile {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1.5px solid rgba(255, 255, 255, 0.34);
-  color: #FFFFFF;
+.school-banner-crest {
+  width: 96px;
+  height: 92px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  flex-shrink: 0;
 }
 
-.sms-banner-text {
-  min-width: 0;
-}
-
-.sms-banner-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.2rem 0;
-  line-height: 1.18;
-}
-
-.sms-banner-subtitle {
-  font-size: 0.86rem;
-  color: rgba(226, 232, 240, 0.9);
-  margin: 0;
-  line-height: 1.38;
-}
-
-.sms-banner-arch-outline {
-  position: absolute;
-  right: 2.2%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 156px;
-  height: 102px;
-  color: #FFFFFF;
-  opacity: 0.13;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.sms-banner-arch-outline svg {
+.school-banner-crest svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.school-banner-divider {
+  width: 1.5px;
+  height: 88px;
+  background: rgba(247, 215, 110, 0.65);
+  margin: 0 28px 0 24px;
+  flex-shrink: 0;
+}
+
+.school-banner-title {
+  font-size: clamp(1.35rem, 2.85vw, 47px);
+  font-weight: 700;
+  color: #F7FAFA;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Right-Hand Aspect-Locked Architectural School + 5 Animated Gears Scene */
+.school-banner-scene {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 556 / 146;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+.school-arch-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gear-slot {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@keyframes hadi-gear-turn {
+  from { transform: rotate(0turn); }
+  to   { transform: rotate(1turn); }
+}
+
+.school-banner .gear-rotor {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .school-banner .gear-rotor {
+    animation: hadi-gear-turn var(--gear-period) linear infinite;
+    animation-direction: var(--gear-direction, normal);
+  }
 }
 
 /* 3-Column Equal Bento Grid (>= 1024px), 2-Column Tablet, 1-Column Phone */
 .bento-triple-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem;
+  gap: 15px;
   align-items: stretch;
+}
+
+@media (max-width: 1200px) {
+  .school-banner {
+    padding: 0 24px;
+  }
+  .school-banner-crest {
+    width: 78px;
+    height: 75px;
+  }
+  .school-banner-divider {
+    height: 72px;
+    margin: 0 20px 0 18px;
+  }
+  .school-banner-title {
+    font-size: clamp(1.3rem, 2.7vw, 38px);
+  }
 }
 
 @media (max-width: 1023px) {
   .bento-triple-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 14px;
+  }
+  .school-banner {
+    height: 128px;
+    padding: 0 20px;
+  }
+  .school-banner-crest {
+    width: 64px;
+    height: 62px;
+  }
+  .school-banner-divider {
+    height: 58px;
+    margin: 0 16px 0 14px;
+  }
+  .school-banner-title {
+    font-size: clamp(1.25rem, 3.1vw, 30px);
   }
 }
 
 @media (max-width: 640px) {
-  .sms-hero-banner {
-    padding: 1.1rem 1rem;
-    min-height: 82px;
+  .school-banner {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 14px 8px 14px;
+    gap: 8px;
   }
-  .sms-banner-icon-tile {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+  .school-banner-crest {
+    width: 48px;
+    height: 46px;
   }
-  .sms-banner-title {
-    font-size: 1.15rem;
+  .school-banner-divider {
+    height: 40px;
+    margin: 0 12px;
   }
-  .sms-banner-subtitle {
-    font-size: 0.78rem;
+  .school-banner-title {
+    font-size: 1.2rem;
+    white-space: normal;
+    line-height: 1.2;
   }
-  .sms-banner-arch-outline {
-    width: 110px;
-    height: 76px;
-    opacity: 0.1;
+  .school-banner-scene {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 556 / 146;
   }
   .bento-triple-grid {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 14px;
   }
 }
 
-/* Card 1: Violation Record (Restrained Crimson Red) */
+/* Shared Bento Card Typography & Outline Icon */
+.bento-outline-icon {
+  color: #FFFFFF;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+/* Card 1: Violation Record (Ruby-to-Burgundy with Curved Bands & Clipboard Watermark) */
 .bento-card-violation {
-  background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 52%, #B91C1C 100%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: var(--radius-hero);
-  padding: 1.25rem;
-  box-shadow: 0 8px 22px rgba(153, 27, 27, 0.28);
+  background:
+    radial-gradient(120% 85% at 15% 15%, rgba(190, 24, 52, 0.42) 0%, transparent 60%),
+    radial-gradient(95% 90% at 92% 95%, rgba(175, 20, 43, 0.35) 0%, transparent 55%),
+    linear-gradient(150deg, #AF142B 0%, #8E0C22 48%, #71041A 82%, #590213 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 20px 28px 24px 28px;
+  box-shadow: 0 10px 24px rgba(113, 4, 26, 0.24), 0 2px 6px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 218px;
+  min-height: 235px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
   color: #FFFFFF;
 }
 
-.bento-card-violation::before {
+.bento-card-violation::after {
   content: '';
   position: absolute;
-  right: 14px;
-  top: 14px;
-  width: 86px;
-  height: 86px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.18;
+  inset: 0;
+  background:
+    radial-gradient(140% 60% at 85% 105%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.07) 48%, transparent 48.5%),
+    radial-gradient(110% 55% at 10% 110%, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.14) 50%, transparent 50.5%);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 0;
+}
+
+.card-watermark-violation {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  width: 78px;
+  height: 94px;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .bento-card-violation:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(153, 27, 27, 0.38);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(113, 4, 26, 0.34);
 }
 
-.bento-card-violation:hover::before {
-  opacity: 0.28;
-  transform: scale(1.08) rotate(4deg);
-}
-
-.bento-card-violation .bento-icon-tile {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1.5px solid rgba(255, 255, 255, 0.42);
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.bento-card-violation:hover .card-watermark-violation {
+  transform: scale(1.04) rotate(2deg);
 }
 
 .bento-card-violation .bento-card-title {
   color: #FFFFFF;
-  font-size: 1.18rem;
-  font-weight: 800;
-  margin-bottom: 0.35rem;
+  font-size: clamp(1.32rem, 1.65vw, 27.5px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
 }
 
 .bento-card-violation .bento-card-desc {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.84rem;
-  line-height: 1.45;
-}
-
-.bento-card-violation .bento-white-btn {
-  color: #991B1B;
-}
-
-.bento-card-violation:hover .bento-white-btn {
-  background: #FFF1F2;
-  color: #7F1D1D;
-  transform: translateX(3px) scale(1.02);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.94rem, 1vw, 16.5px);
+  line-height: 1.42;
 }
 
 /* Legacy Hero Action Card (kept for backwards compatibility) */
@@ -1162,206 +1224,191 @@ img, svg {
   gap: 1.25rem;
 }
 
-/* Darker & Vibrant Bento Card: Campus Issues Hub */
+/* Card 2: Campus Issues Hub (Deep Cobalt & Royal Blue with Lower-Right School Watermark) */
 .bento-card-issues,
 #card-issues {
-  background: var(--bento-bg-issues);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius-hero);
-  padding: 1.25rem;
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+  background:
+    radial-gradient(120% 80% at 15% 15%, rgba(28, 100, 242, 0.35) 0%, transparent 58%),
+    linear-gradient(145deg, #0047C6 0%, #0037B3 45%, #002FA1 75%, #002793 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 20px 28px 24px 28px;
+  box-shadow: 0 10px 24px rgba(0, 39, 147, 0.26), 0 2px 6px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 218px;
+  min-height: 235px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
   color: #FFFFFF;
 }
 
-/* Vector Silhouette Watermark for Campus Issues Hub (Building Logo) */
 .bento-card-issues::before,
 #card-issues::before {
+  display: none !important;
+}
+
+.bento-card-issues::after,
+#card-issues::after {
   content: '';
   position: absolute;
-  right: 14px;
-  top: 14px;
-  width: 90px;
-  height: 90px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Cpath d='M9 22v-4h6v4'/%3E%3Cpath d='M8 6h.01'/%3E%3Cpath d='M16 6h.01'/%3E%3Cpath d='M12 6h.01'/%3E%3Cpath d='M12 10h.01'/%3E%3Cpath d='M12 14h.01'/%3E%3Cpath d='M16 10h.01'/%3E%3Cpath d='M16 14h.01'/%3E%3Cpath d='M8 10h.01'/%3E%3Cpath d='M8 14h.01'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.22;
+  inset: 0;
+  background:
+    radial-gradient(130% 60% at 88% 105%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.07) 48%, transparent 48.5%),
+    radial-gradient(110% 55% at 12% 110%, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.14) 50%, transparent 50.5%);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 0;
 }
 
-[data-theme="dark"] .bento-card-issues::before,
-[data-theme="dark"] #card-issues::before {
-  opacity: 0.26;
-}
-
-.bento-card-issues:hover::before,
-#card-issues:hover::before {
-  opacity: 0.32;
-  transform: scale(1.08) rotate(-4deg);
+.card-watermark-issues {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  width: 152px;
+  height: 104px;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.25s ease;
 }
 
 .bento-card-issues:hover,
 #card-issues:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(2, 132, 199, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 39, 147, 0.36);
 }
 
-.bento-card-issues .bento-icon-tile,
-#card-issues .action-icon-tile {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.22);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.bento-card-issues:hover .card-watermark-issues {
+  transform: scale(1.03);
 }
 
 .bento-card-issues .bento-card-title {
   color: #FFFFFF;
-  font-size: 1.2rem;
-  font-weight: 800;
-  margin-bottom: 0.35rem;
+  font-size: clamp(1.32rem, 1.65vw, 27.5px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
 }
 
 .bento-card-issues .bento-card-desc {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.94rem, 1vw, 16.5px);
+  line-height: 1.42;
 }
 
-/* Richer & Vibrant Bento Card: Master Records Registry */
+/* Card 3: Disciplinary Records (Emerald & Deep Green with Jade Sweep & Stacked Sheets) */
 .bento-card-records,
 #card-records {
-  background: var(--bento-bg-records);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius-hero);
-  padding: 1.25rem;
-  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+  background:
+    radial-gradient(110% 80% at 92% 95%, rgba(16, 185, 129, 0.38) 0%, rgba(16, 185, 129, 0.15) 45%, transparent 70%),
+    linear-gradient(145deg, #01673E 0%, #015D38 52%, #014F2D 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 20px 28px 24px 28px;
+  box-shadow: 0 10px 24px rgba(1, 79, 45, 0.26), 0 2px 6px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 218px;
+  min-height: 235px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
   color: #FFFFFF;
 }
 
-/* Vector Silhouette Watermark for Disciplinary Records (Master Book Logo) */
 .bento-card-records::before,
 #card-records::before {
+  display: none !important;
+}
+
+.bento-card-records::after,
+#card-records::after {
   content: '';
   position: absolute;
-  right: 14px;
-  top: 14px;
-  width: 90px;
-  height: 90px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z'/%3E%3Cpath d='M6 6h10'/%3E%3Cpath d='M6 10h10'/%3E%3Cpath d='m9 16 2 2 4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.22;
+  inset: 0;
+  background:
+    radial-gradient(125% 65% at 88% 106%, rgba(52, 211, 153, 0.16) 0%, rgba(52, 211, 153, 0.16) 46%, transparent 46.5%),
+    radial-gradient(110% 55% at 10% 110%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.12) 50%, transparent 50.5%);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 0;
 }
 
-[data-theme="dark"] .bento-card-records::before,
-[data-theme="dark"] #card-records::before {
-  opacity: 0.26;
-}
-
-.bento-card-records:hover::before,
-#card-records:hover::before {
-  opacity: 0.32;
-  transform: scale(1.08) rotate(4deg);
+.card-watermark-records {
+  position: absolute;
+  right: 12px;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 98px;
+  height: 104px;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.25s ease;
 }
 
 .bento-card-records:hover,
 #card-records:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(5, 150, 105, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(1, 79, 45, 0.36);
 }
 
-.bento-card-records .bento-icon-tile,
-#card-records .action-icon-tile {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.22);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.bento-card-records:hover .card-watermark-records {
+  transform: translateY(-50%) scale(1.04) rotate(2deg);
 }
 
 .bento-card-records .bento-card-title {
   color: #FFFFFF;
-  font-size: 1.2rem;
-  font-weight: 800;
-  margin-bottom: 0.35rem;
+  font-size: clamp(1.32rem, 1.65vw, 27.5px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
 }
 
 .bento-card-records .bento-card-desc {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.94rem, 1vw, 16.5px);
+  line-height: 1.42;
 }
 
-/* White Action Buttons for Bento Tiles (Same as Box 1) */
+/* Shared White Card Action Buttons */
 .bento-white-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.35rem;
+  justify-content: center;
+  gap: 8px;
+  height: 45px;
+  padding: 0 22px;
   background: #FFFFFF;
-  border-radius: var(--radius-control);
-  font-size: 0.9rem;
-  font-weight: 800;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  color: #0F172A !important;
+  border-radius: 11px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.bento-card-issues .bento-white-btn {
-  color: #0284C7;
+.bento-white-btn:hover {
+  background: #F8FAFC;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }
 
-.bento-card-issues:hover .bento-white-btn {
-  background: #F0F9FF;
-  color: #0369A1;
-  transform: translateX(3px) scale(1.02);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+.bento-white-btn:active {
+  transform: translateY(1px) scale(0.985);
 }
 
-.bento-card-records .bento-white-btn {
-  color: #059669;
-}
-
-.bento-card-records:hover .bento-white-btn {
-  background: #F0FDF4;
-  color: #047857;
-  transform: translateX(3px) scale(1.02);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+.bento-white-btn:focus-visible,
+.bento-card:focus-visible,
+.issue-filter-pill:focus-visible {
+  outline: 3px solid #FDE047;
+  outline-offset: 2px;
 }
 
 .bento-card-footer {
-  margin-top: 1.1rem;
+  margin-top: 18px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1375,20 +1422,20 @@ img, svg {
   z-index: 2;
 }
 
-@media (max-width: 768px) {
-  .bento-white-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 0.75rem 1rem;
-    min-height: 44px;
+@media (max-width: 640px) {
+  .bento-card-violation,
+  .bento-card-issues,
+  .bento-card-records {
+    min-height: 200px;
+    padding: 18px 20px 20px 20px;
   }
 }
 
-/* Separate Red (Unsolved) and Green (Solved) Filter Buttons in Box 2 */
+/* Separate Red (Unsolved) and Green (Solved) Filter Chips in Card 2 */
 .bento-status-buttons-row {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -1396,41 +1443,40 @@ img, svg {
 .issue-filter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 3px 9px;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: all 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
   touch-action: manipulation;
-  min-height: 26px;
+  min-height: 28px;
 }
 
 .issue-filter-pill.pill-unsolved {
-  background: #DC2626;
+  background: #E12D39;
   color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+  box-shadow: 0 2px 8px rgba(225, 45, 57, 0.4);
 }
 
 .issue-filter-pill.pill-unsolved:hover {
-  background: #B91C1C;
-  transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.6);
+  background: #C81E2B;
+  transform: translateY(-1px);
 }
 
 .issue-filter-pill.pill-solved {
-  background: #10B981;
+  background: #16A34A;
   color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.4);
 }
 
 .issue-filter-pill.pill-solved:hover {
-  background: #059669;
-  transform: translateY(-1px) scale(1.03);
+  background: #15803D;
+  transform: translateY(-1px);
+}
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.6);
 }
 
