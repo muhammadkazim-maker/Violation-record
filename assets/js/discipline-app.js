@@ -2625,7 +2625,7 @@
           return;
         }
         box.innerHTML = matches.map(s => `
-          <div class="v-suggest-item" role="option" onclick="window.appController.selectPrimaryStudentSuggestion('${s.id}')">
+          <div class="v-suggest-item" role="option" onmousedown="event.preventDefault(); window.appController.selectPrimaryStudentSuggestion('${s.id}')" onclick="window.appController.selectPrimaryStudentSuggestion('${s.id}')">
             <span class="v-suggest-name">${escapeHtml(s.name)}</span>
             <span class="v-suggest-meta">${escapeHtml(s.classSection || '-')} · #${escapeHtml(s.rollNo || 'N/A')}</span>
           </div>
@@ -2683,7 +2683,7 @@
           return;
         }
         box.innerHTML = matches.map(s => `
-          <div class="v-suggest-item" role="option" onclick="window.appController.addInvolvedStudent('${s.id}')">
+          <div class="v-suggest-item" role="option" onmousedown="event.preventDefault(); window.appController.addInvolvedStudent('${s.id}')" onclick="window.appController.addInvolvedStudent('${s.id}')">
             <span class="v-suggest-name">${escapeHtml(s.name)}</span>
             <span class="v-suggest-meta">${escapeHtml(s.classSection || '-')} · #${escapeHtml(s.rollNo || 'N/A')}</span>
           </div>
