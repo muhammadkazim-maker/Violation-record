@@ -1419,6 +1419,7 @@
 
       this.initCustomDropdowns();
       this.initInvolvedStudentPicker();
+      this.initPrimaryStudentSuggestions();
 
       // 3. Mobile Bottom Navigation
       document.getElementById('nav-home')?.addEventListener('click', () => {
@@ -2594,6 +2595,67 @@
         status = 'Safe'; levelClass = 'level-clean'; color = '#16A34A';
       }
       return { status, levelClass, color };
+    }
+
+    initPrimaryStudentSuggestions() {
+      const input = document.getElementById('v-student-name');
+      const box = document.getElementById('vf-primary-student-suggestions');
+      if (!input || !box || input.dataset.suggestBound) return;
+      input.dataset.suggestBound = '1';
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          box.classList.remove('active');
+          box.innerHTML = '';
+          return;
+        }
+        const students = store.getStudents();
+        const starts = [];
+        const contains = [];
+        for (const s of students) {
+          const n = s.name.toLowerCase();
+          if (n.startsWith(q)) starts.push(s);
+          else if (n.includes(q) || (s.classSection || '').toLowerCase().includes(q) || (s.rollNo || '').toLowerCase().includes(q)) contains.push(s);
+        }
+        const matches = [...starts, ...contains].slice(0, 8);
+        if (matches.length === 0) {
+          box.classList.remove('active');
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = matches.map(s => `
+          <div class="v-suggest-item" role="option" onclick="window.appController.selectPrimaryStudentSuggestion('${s.id}')">
+            <span class="v-suggest-name">${escapeHtml(s.name)}</span>
+            <span class="v-suggest-meta">${escapeHtml(s.classSection || '-')} · #${escapeHtml(s.rollNo || 'N/A')}</span>
+          </div>
+        `).join('');
+        box.classList.add('active');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !box.contains(e.target)) {
+          box.classList.remove('active');
+        }
+      });
+    }
+
+    selectPrimaryStudentSuggestion(studentId) {
+      const s = store.getStudent(studentId);
+      const box = document.getElementById('vf-primary-student-suggestions');
+      if (box) box.classList.remove('active');
+      if (!s) return;
+      const nameEl = document.getElementById('v-student-name');
+      const fatherEl = document.getElementById('v-father-name');
+      const phoneEl = document.getElementById('v-parent-phone');
+      const idEl = document.getElementById('v-student-id');
+      const selEl = document.getElementById('v-student-select');
+      if (nameEl) nameEl.value = s.name;
+      if (fatherEl) fatherEl.value = s.fatherName || '';
+      if (phoneEl) phoneEl.value = s.guardianPhone || '';
+      if (idEl) idEl.value = s.id;
+      if (selEl) selEl.value = s.id;
+      this.setClassValue(s.classSection || '');
     }
 
     initInvolvedStudentPicker() {

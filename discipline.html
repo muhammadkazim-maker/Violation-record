@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v88class9">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v89formsort">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v68-class9') caches.delete(k);
+          if (k !== 'discipline-tracker-v69-formsort') caches.delete(k);
         });
       });
     }
@@ -636,6 +636,8 @@
               <option value="least-violent">Least Violent First</option>
               <option value="most-incidents">Most Incidents</option>
               <option value="name-asc">Name (A–Z)</option>
+              <option value="newest">Latest to Old</option>
+              <option value="oldest">Old to Latest</option>
             </select>
             <select id="violations-rank-filter" class="violations-rect-select" aria-label="Filter by Rank">
               <option value="all">All Ranks</option>
@@ -1154,9 +1156,9 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <label for="v-student-name" class="vf-field-label">Student Name *</label>
               </div>
-              <div class="vf-input-wrap">
-                <input type="text" id="v-student-name" list="students-datalist" class="form-control vf-input-bar" placeholder="Search or type student name..." autocomplete="off" required>
-                <datalist id="students-datalist"></datalist>
+              <div class="vf-input-wrap" style="position: relative;">
+                <input type="text" id="v-student-name" class="form-control vf-input-bar" placeholder="Search or type student name..." autocomplete="off" required>
+                <div id="vf-primary-student-suggestions" class="v-search-suggestions" role="listbox" aria-label="Student suggestions"></div>
               </div>
             </div>
 
@@ -1814,7 +1816,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v88class9"></script>
+  <script src="assets/js/discipline-app.js?v=v89formsort"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
