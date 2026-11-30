@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v85classes">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v86nowatermark">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v65-classes') caches.delete(k);
+          if (k !== 'discipline-tracker-v66-nowatermark') caches.delete(k);
         });
       });
     }
@@ -597,16 +597,6 @@
               </g>
             </svg>
           </div>
-        </div>
-        <div class="app-page-watermark app-page-watermark-violation" aria-hidden="true">
-          <svg viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="26" y="6" width="28" height="10" rx="3" stroke="rgba(255, 205, 212, 0.34)" stroke-width="2.2"/>
-            <rect x="10" y="12" width="60" height="76" rx="8" stroke="rgba(255, 205, 212, 0.28)" stroke-width="2.2"/>
-            <path d="M40 28 L23 58 C22.2 59.5 23.3 61.5 25 61.5 H55 C56.7 61.5 57.8 59.5 57 58 L40 28 Z" stroke="rgba(255, 205, 212, 0.34)" stroke-width="2.2" stroke-linejoin="round"/>
-            <line x1="40" y1="39" x2="40" y2="50" stroke="rgba(255, 205, 212, 0.36)" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="40" cy="55.5" r="1.8" fill="rgba(255, 205, 212, 0.36)"/>
-            <line x1="22" y1="70" x2="58" y2="70" stroke="rgba(255, 205, 212, 0.26)" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
         </div>
         <div class="app-page-header-left">
           <button type="button" class="app-back-btn" onclick="window.appController.showDashboardView()" aria-label="Back to Dashboard">
@@ -1811,7 +1801,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v85classes"></script>
+  <script src="assets/js/discipline-app.js?v=v86nowatermark"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
