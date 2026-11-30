@@ -5368,10 +5368,10 @@ img, svg {
    ========================================================================== */
 @media (min-width: 1280px) {
   .main-wrapper:has(#violations-page-view.active) {
-    max-width: 1720px;
-    width: calc(100% - 20px);
-    padding-top: 20px;
-    padding-bottom: 16px;
+    max-width: 100%;
+    width: calc(100% - 16px);
+    padding-top: 14px;
+    padding-bottom: 12px;
   }
   .v-side-col {
     position: sticky;
@@ -5432,8 +5432,8 @@ img, svg {
 
 .violations-command-layout {
   display: grid;
-  grid-template-columns: 288px minmax(0, 1fr) 294px;
-  gap: 16px;
+  grid-template-columns: 256px minmax(0, 1fr) 262px;
+  gap: 14px;
   align-items: start;
 }
 
@@ -5698,10 +5698,14 @@ img, svg {
 }
 
 @media (min-width: 769px) {
+  .violations-list-backdrop .data-table {
+    width: 100%;
+  }
   .violations-list-backdrop .data-table th,
   .violations-list-backdrop .data-table td {
-    padding: 10px 8px;
-    font-size: 0.8rem;
+    padding: 8px 6px;
+    font-size: 0.77rem;
+    white-space: normal;
   }
 }
 
