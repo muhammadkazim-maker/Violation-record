@@ -11,10 +11,10 @@
   'use strict';
 
   // --- Constants & Storage Keys (v4 Engine) ---
-  const STORAGE_KEY = 'hes_discipline_tracker_v8_schooliee';
-  const DB_NAME = 'HES_Discipline_DB_v8_schooliee';
+  const STORAGE_KEY = 'hes_discipline_tracker_v9_schooliee';
+  const DB_NAME = 'HES_Discipline_DB_v9_schooliee';
   const DB_VERSION = 1;
-  const SYNC_CHANNEL_NAME = 'hes_discipline_live_sync_v8';
+  const SYNC_CHANNEL_NAME = 'hes_discipline_live_sync_v9';
 
   // Multi-tab & multi-window instant synchronization
   const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
@@ -85,39 +85,39 @@
       {"id": "std-52", "name": "Wajahat Ali", "fatherName": "Ghulam raza", "classSection": "8th", "rollNo": "220", "guardianPhone": "03163430512", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
       {"id": "std-53", "name": "Wasi haider", "fatherName": "Muhammad taqi jaffari", "classSection": "8th", "rollNo": "306", "guardianPhone": "03327587765", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
       {"id": "std-54", "name": "Zabib Raza", "fatherName": "Muhammad Ramdan", "classSection": "8th", "rollNo": "203", "guardianPhone": "03006053174", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-55", "name": "Tawasal Ali Raza", "fatherName": "Abrar Hussain", "classSection": "9th Computer B", "rollNo": "167", "guardianPhone": "03335775616", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-56", "name": "Ali Abbas", "fatherName": "Shehbaz Hussain", "classSection": "9th Bio A", "rollNo": "180", "guardianPhone": "03070662645", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-57", "name": "Ali Haider", "fatherName": "Hasnain Haider", "classSection": "9th Bio A", "rollNo": "187", "guardianPhone": "03445266714", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-58", "name": "Hassan Abbas", "fatherName": "Nadeem Hussain", "classSection": "9th Bio A", "rollNo": "191", "guardianPhone": "03005047426", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-59", "name": "Muhammad Abbas", "fatherName": "Shehbaz Hussain", "classSection": "9th Bio A", "rollNo": "192", "guardianPhone": "03070662645", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-60", "name": "Muhammad Abuzar Mehdi", "fatherName": "Asif Ali", "classSection": "9th Bio A", "rollNo": "181", "guardianPhone": "03145074572", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-61", "name": "Muhammad Ali", "fatherName": "Muhammad Tariq", "classSection": "9th Bio A", "rollNo": "298", "guardianPhone": "03007267765", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-62", "name": "Muhammad Aoun Niaz", "fatherName": "Irfan Niaz", "classSection": "9th Bio A", "rollNo": "193", "guardianPhone": "03310444514", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-63", "name": "Muhammad Hussain Awan", "fatherName": "Muhammad Waseem Awan", "classSection": "9th Bio A", "rollNo": "185", "guardianPhone": "03429550398", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-64", "name": "Muhammad Miqdad Mehdi", "fatherName": "Zulfiqar ali khan", "classSection": "9th Bio A", "rollNo": "182", "guardianPhone": "03401368972", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-65", "name": "Syed Kumail Mehdi", "fatherName": "Syed Nazar Abbas", "classSection": "9th Bio A", "rollNo": "188", "guardianPhone": "03075056556", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-66", "name": "Syed Muhammad Ali Naqvi", "fatherName": "Syed Fida Hussain Naqvi", "classSection": "9th Bio A", "rollNo": "184", "guardianPhone": "+447367493756", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-67", "name": "Syed Muhammad Ammar Nasir Shah", "fatherName": "Nasir Raza Shah", "classSection": "9th Bio A", "rollNo": "183", "guardianPhone": "03025318039", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-68", "name": "Syed Muhammad Dayan Haider", "fatherName": "Syed Muhammad Abbas Shah", "classSection": "9th Bio A", "rollNo": "189", "guardianPhone": "03325937231", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-69", "name": "Syed Muhammad Muntazir Mahdi", "fatherName": "Basharat Hussain Shah", "classSection": "9th Bio A", "rollNo": "186", "guardianPhone": "03435153119", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-70", "name": "Dabeer Abbas Haider", "fatherName": "Muhammad Nasar", "classSection": "9th Bio B", "rollNo": "165", "guardianPhone": "03341849786", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-71", "name": "Ezan Ali Haider", "fatherName": "Mukhtar Haider", "classSection": "9th Bio B", "rollNo": "171", "guardianPhone": "03150692428", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-72", "name": "Farhan Haider", "fatherName": "Irfan Abbas", "classSection": "9th Bio B", "rollNo": "162", "guardianPhone": "03027979327", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-73", "name": "Hussain Abbas", "fatherName": "Fataah Muhammad", "classSection": "9th Bio B", "rollNo": "160", "guardianPhone": "03407869514", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-74", "name": "Joun Ali Raza", "fatherName": "Mushtaq Haider Saqi", "classSection": "9th Bio B", "rollNo": "176", "guardianPhone": "03235936372", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-75", "name": "Muhammad Abbas Raza", "fatherName": "Muhammad Kamran", "classSection": "9th Bio B", "rollNo": "168", "guardianPhone": "03115736372", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-76", "name": "Muhammad Ghayour Abbas", "fatherName": "Kashif Raza", "classSection": "9th Bio B", "rollNo": "173", "guardianPhone": "03700347514", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-77", "name": "Muhammad Hadi", "fatherName": "Imran Ali Haider", "classSection": "9th Bio B", "rollNo": "161", "guardianPhone": "03455314935", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-78", "name": "Muhammad Ibrahim", "fatherName": "Javaid Hassan", "classSection": "9th Bio B", "rollNo": "174", "guardianPhone": "03331503412", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-79", "name": "Muhammad Mashad Raza", "fatherName": "Naeem Abbas", "classSection": "9th Bio B", "rollNo": "166", "guardianPhone": "03700913454", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-80", "name": "Muntazir Mahdi", "fatherName": "Muhammad Javaid", "classSection": "9th Bio B", "rollNo": "170", "guardianPhone": "03040605372", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-81", "name": "Najeeb Ali", "fatherName": "Imam Bakhsh", "classSection": "9th Bio B", "rollNo": "177", "guardianPhone": "03417866424", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-82", "name": "Syed Daniyal Haider", "fatherName": "Nasir Abbas Shah", "classSection": "9th Bio B", "rollNo": "178", "guardianPhone": "03445756328", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-83", "name": "Syed Malik Ashter", "fatherName": "Syed Adnan Anwar", "classSection": "9th Bio B", "rollNo": "309", "guardianPhone": "03212990283", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-84", "name": "Syed Muhammad Ali Naqi Naqvi", "fatherName": "Syed Mudassar Hussain Shah", "classSection": "9th Bio B", "rollNo": "297", "guardianPhone": "+9647862411677", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-85", "name": "Syed Muhammad Nad-e-Ali", "fatherName": "Kanwal Abbas", "classSection": "9th Bio B", "rollNo": "172", "guardianPhone": "03017171171", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-86", "name": "Syed Muhammad Raza Bukhari", "fatherName": "Syed Bilal Ahmed Bukhari", "classSection": "9th Bio B", "rollNo": "175", "guardianPhone": "03001412120", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
-      {"id": "std-87", "name": "Rameez UL Hassan", "fatherName": "Amil Khan", "classSection": "9th Computer A", "rollNo": "190", "guardianPhone": "03096512143", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-55", "name": "Tawasal Ali Raza", "fatherName": "Abrar Hussain", "classSection": "9th B", "rollNo": "167", "guardianPhone": "03335775616", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-56", "name": "Ali Abbas", "fatherName": "Shehbaz Hussain", "classSection": "9th A", "rollNo": "180", "guardianPhone": "03070662645", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-57", "name": "Ali Haider", "fatherName": "Hasnain Haider", "classSection": "9th A", "rollNo": "187", "guardianPhone": "03445266714", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-58", "name": "Hassan Abbas", "fatherName": "Nadeem Hussain", "classSection": "9th A", "rollNo": "191", "guardianPhone": "03005047426", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-59", "name": "Muhammad Abbas", "fatherName": "Shehbaz Hussain", "classSection": "9th A", "rollNo": "192", "guardianPhone": "03070662645", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-60", "name": "Muhammad Abuzar Mehdi", "fatherName": "Asif Ali", "classSection": "9th A", "rollNo": "181", "guardianPhone": "03145074572", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-61", "name": "Muhammad Ali", "fatherName": "Muhammad Tariq", "classSection": "9th A", "rollNo": "298", "guardianPhone": "03007267765", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-62", "name": "Muhammad Aoun Niaz", "fatherName": "Irfan Niaz", "classSection": "9th A", "rollNo": "193", "guardianPhone": "03310444514", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-63", "name": "Muhammad Hussain Awan", "fatherName": "Muhammad Waseem Awan", "classSection": "9th A", "rollNo": "185", "guardianPhone": "03429550398", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-64", "name": "Muhammad Miqdad Mehdi", "fatherName": "Zulfiqar ali khan", "classSection": "9th A", "rollNo": "182", "guardianPhone": "03401368972", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-65", "name": "Syed Kumail Mehdi", "fatherName": "Syed Nazar Abbas", "classSection": "9th A", "rollNo": "188", "guardianPhone": "03075056556", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-66", "name": "Syed Muhammad Ali Naqvi", "fatherName": "Syed Fida Hussain Naqvi", "classSection": "9th A", "rollNo": "184", "guardianPhone": "+447367493756", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-67", "name": "Syed Muhammad Ammar Nasir Shah", "fatherName": "Nasir Raza Shah", "classSection": "9th A", "rollNo": "183", "guardianPhone": "03025318039", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-68", "name": "Syed Muhammad Dayan Haider", "fatherName": "Syed Muhammad Abbas Shah", "classSection": "9th A", "rollNo": "189", "guardianPhone": "03325937231", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-69", "name": "Syed Muhammad Muntazir Mahdi", "fatherName": "Basharat Hussain Shah", "classSection": "9th A", "rollNo": "186", "guardianPhone": "03435153119", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-70", "name": "Dabeer Abbas Haider", "fatherName": "Muhammad Nasar", "classSection": "9th B", "rollNo": "165", "guardianPhone": "03341849786", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-71", "name": "Ezan Ali Haider", "fatherName": "Mukhtar Haider", "classSection": "9th B", "rollNo": "171", "guardianPhone": "03150692428", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-72", "name": "Farhan Haider", "fatherName": "Irfan Abbas", "classSection": "9th B", "rollNo": "162", "guardianPhone": "03027979327", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-73", "name": "Hussain Abbas", "fatherName": "Fataah Muhammad", "classSection": "9th B", "rollNo": "160", "guardianPhone": "03407869514", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-74", "name": "Joun Ali Raza", "fatherName": "Mushtaq Haider Saqi", "classSection": "9th B", "rollNo": "176", "guardianPhone": "03235936372", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-75", "name": "Muhammad Abbas Raza", "fatherName": "Muhammad Kamran", "classSection": "9th B", "rollNo": "168", "guardianPhone": "03115736372", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-76", "name": "Muhammad Ghayour Abbas", "fatherName": "Kashif Raza", "classSection": "9th B", "rollNo": "173", "guardianPhone": "03700347514", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-77", "name": "Muhammad Hadi", "fatherName": "Imran Ali Haider", "classSection": "9th B", "rollNo": "161", "guardianPhone": "03455314935", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-78", "name": "Muhammad Ibrahim", "fatherName": "Javaid Hassan", "classSection": "9th B", "rollNo": "174", "guardianPhone": "03331503412", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-79", "name": "Muhammad Mashad Raza", "fatherName": "Naeem Abbas", "classSection": "9th B", "rollNo": "166", "guardianPhone": "03700913454", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-80", "name": "Muntazir Mahdi", "fatherName": "Muhammad Javaid", "classSection": "9th B", "rollNo": "170", "guardianPhone": "03040605372", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-81", "name": "Najeeb Ali", "fatherName": "Imam Bakhsh", "classSection": "9th B", "rollNo": "177", "guardianPhone": "03417866424", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-82", "name": "Syed Daniyal Haider", "fatherName": "Nasir Abbas Shah", "classSection": "9th B", "rollNo": "178", "guardianPhone": "03445756328", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-83", "name": "Syed Malik Ashter", "fatherName": "Syed Adnan Anwar", "classSection": "9th B", "rollNo": "309", "guardianPhone": "03212990283", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-84", "name": "Syed Muhammad Ali Naqi Naqvi", "fatherName": "Syed Mudassar Hussain Shah", "classSection": "9th B", "rollNo": "297", "guardianPhone": "+9647862411677", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-85", "name": "Syed Muhammad Nad-e-Ali", "fatherName": "Kanwal Abbas", "classSection": "9th B", "rollNo": "172", "guardianPhone": "03017171171", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-86", "name": "Syed Muhammad Raza Bukhari", "fatherName": "Syed Bilal Ahmed Bukhari", "classSection": "9th B", "rollNo": "175", "guardianPhone": "03001412120", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
+      {"id": "std-87", "name": "Rameez UL Hassan", "fatherName": "Amil Khan", "classSection": "9th A", "rollNo": "190", "guardianPhone": "03096512143", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
       {"id": "std-88", "name": "Abuzar Ali", "fatherName": "Ghulam Jabir", "classSection": "10th A", "rollNo": "284", "guardianPhone": "03455575705", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
       {"id": "std-89", "name": "Adan Raza", "fatherName": "Muhammad Tufail", "classSection": "10th A", "rollNo": "290", "guardianPhone": "03016422066", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
       {"id": "std-90", "name": "Ali Abbas", "fatherName": "Khuda Bakhsh", "classSection": "10th A", "rollNo": "136", "guardianPhone": "03004801939", "notes": "", "createdAt": "2026-11-09T13:27:00.000Z"},
@@ -189,21 +189,21 @@
       { id: 'v-t24', studentId: 'std-34', studentName: 'Malik Rohan Abbas', classSection: '8th', details: 'Eating inside computer room.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-19T12:15:00.000Z' },
 
       // 9th Computer B
-      { id: 'v-t7', studentId: 'std-55', studentName: 'Tawasal Ali Raza', classSection: '9th Computer B', details: 'Using smartphone inside computer lab despite explicit ban.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-27T11:30:00.000Z' },
+      { id: 'v-t7', studentId: 'std-55', studentName: 'Tawasal Ali Raza', classSection: '9th B', details: 'Using smartphone inside computer lab despite explicit ban.', severity: 'High', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-27T11:30:00.000Z' },
 
       // 9th Bio A (Ultra, High, Medium, Low)
-      { id: 'v-t8', studentId: 'std-56', studentName: 'Ali Abbas', classSection: '9th Bio A', details: 'Disrespectful language directed at lab assistant.', severity: 'High', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-26T09:00:00.000Z' },
-      { id: 'v-t9', studentId: 'std-57', studentName: 'Ali Haider', classSection: '9th Bio A', details: 'Inappropriate uniform during morning assembly.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-18T08:15:00.000Z' },
-      { id: 'v-t25', studentId: 'std-58', studentName: 'Hassan Abbas', classSection: '9th Bio A', details: 'Breaking biology lab glassware intentionally.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T13:15:00.000Z' },
-      { id: 'v-t26', studentId: 'std-59', studentName: 'Muhammad Abbas', classSection: '9th Bio A', details: 'Forgot practical notebook.', severity: 'Low', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-23T10:40:00.000Z' },
+      { id: 'v-t8', studentId: 'std-56', studentName: 'Ali Abbas', classSection: '9th A', details: 'Disrespectful language directed at lab assistant.', severity: 'High', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-26T09:00:00.000Z' },
+      { id: 'v-t9', studentId: 'std-57', studentName: 'Ali Haider', classSection: '9th A', details: 'Inappropriate uniform during morning assembly.', severity: 'Medium', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-18T08:15:00.000Z' },
+      { id: 'v-t25', studentId: 'std-58', studentName: 'Hassan Abbas', classSection: '9th A', details: 'Breaking biology lab glassware intentionally.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T13:15:00.000Z' },
+      { id: 'v-t26', studentId: 'std-59', studentName: 'Muhammad Abbas', classSection: '9th A', details: 'Forgot practical notebook.', severity: 'Low', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-23T10:40:00.000Z' },
 
       // 9th Bio B (Ultra, Extreme, Medium, Low)
-      { id: 'v-t10', studentId: 'std-70', studentName: 'Dabeer Abbas Haider', classSection: '9th Bio B', details: 'Severe misconduct and bullying junior student.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T12:00:00.000Z' },
-      { id: 'v-t27', studentId: 'std-71', studentName: 'Ezan Ali Haider', classSection: '9th Bio B', details: 'Leaving campus early without gate pass.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T12:30:00.000Z' },
-      { id: 'v-t28', studentId: 'std-72', studentName: 'Farhan Haider', classSection: '9th Bio B', details: 'Talking loudly in library.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-20T11:10:00.000Z' },
+      { id: 'v-t10', studentId: 'std-70', studentName: 'Dabeer Abbas Haider', classSection: '9th B', details: 'Severe misconduct and bullying junior student.', severity: 'Ultra', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-28T12:00:00.000Z' },
+      { id: 'v-t27', studentId: 'std-71', studentName: 'Ezan Ali Haider', classSection: '9th B', details: 'Leaving campus early without gate pass.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T12:30:00.000Z' },
+      { id: 'v-t28', studentId: 'std-72', studentName: 'Farhan Haider', classSection: '9th B', details: 'Talking loudly in library.', severity: 'Low', memberId: 'usr-member-1', memberName: 'Sir Tariq Mehmood', memberRole: 'Member', timestamp: '2026-11-20T11:10:00.000Z' },
 
       // 9th Computer A
-      { id: 'v-t11', studentId: 'std-87', studentName: 'Rameez UL Hassan', classSection: '9th Computer A', details: 'Tampering with lab workstation settings.', severity: 'Medium', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-25T10:45:00.000Z' },
+      { id: 'v-t11', studentId: 'std-87', studentName: 'Rameez UL Hassan', classSection: '9th A', details: 'Tampering with lab workstation settings.', severity: 'Medium', memberId: 'usr-member-2', memberName: 'Madam Sadia Parveen', memberRole: 'Member', timestamp: '2026-11-25T10:45:00.000Z' },
 
       // 10th A (Ultra, Extreme, High, Medium, Low)
       { id: 'v-t12', studentId: 'std-88', studentName: 'Abuzar Ali', classSection: '10th A', details: 'Skipping afternoon lecture without permission.', severity: 'Extreme', memberId: 'usr-admin-1', memberName: 'Principal Muhammad Ali Hamdani', memberRole: 'Admin', timestamp: '2026-11-27T13:10:00.000Z' },
@@ -479,6 +479,7 @@
         localStorage.removeItem('hes_discipline_tracker_v5_schooliee');
         localStorage.removeItem('hes_discipline_tracker_v6_schooliee');
         localStorage.removeItem('hes_discipline_tracker_v7_schooliee');
+        localStorage.removeItem('hes_discipline_tracker_v8_schooliee');
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
