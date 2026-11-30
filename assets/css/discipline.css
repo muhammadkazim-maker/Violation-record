@@ -5370,7 +5370,31 @@ img, svg {
   }
   .v-side-col {
     position: sticky;
-    top: 14px;
+    top: 12px;
+    gap: 10px;
+  }
+  .v-side-col .v-widget-banner {
+    min-height: 76px;
+    padding: 12px 16px;
+  }
+  .v-side-col .v-widget-card {
+    padding: 12px 14px;
+  }
+  .v-side-col .v-widget-head {
+    margin-bottom: 8px;
+  }
+  .v-side-col .v-ring-svg-box {
+    width: 112px;
+    height: 112px;
+  }
+  .v-side-col .v-legend-list {
+    gap: 4px;
+  }
+  .v-side-col .v-recent-list {
+    gap: 6px;
+  }
+  .v-side-col .v-recent-item {
+    padding: 5px 8px;
   }
   .v-center-col {
     display: flex;
