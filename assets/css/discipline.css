@@ -5504,7 +5504,7 @@ img, svg {
     position: sticky;
     top: 0;
     gap: 10px;
-    height: calc(100vh - 36px);
+    height: calc(100vh - 48px);
     min-height: 0;
     overflow: hidden;
   }
@@ -5542,7 +5542,7 @@ img, svg {
   .v-center-col {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 36px);
+    height: calc(100vh - 48px);
     min-height: 0;
   }
   .v-center-col .app-page-card {
