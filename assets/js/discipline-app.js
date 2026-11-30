@@ -1417,6 +1417,7 @@
       });
 
       this.initCustomDropdowns();
+      this.initInvolvedStudentPicker();
 
       // 3. Mobile Bottom Navigation
       document.getElementById('nav-home')?.addEventListener('click', () => {
@@ -2144,6 +2145,12 @@
     openAddViolationModal(preselectStudentId) {
       this.updateAutoDateTime();
       this.populateStudentSelectDropdowns();
+      this.involvedStudentIds = new Set();
+      this.renderInvolvedChips();
+      const invInput = document.getElementById('vf-involved-search');
+      if (invInput) invInput.value = '';
+      const invBox = document.getElementById('vf-involved-suggestions');
+      if (invBox) invBox.classList.remove('active');
 
       const studentNameInput = document.getElementById('v-student-name');
       const fatherNameInput = document.getElementById('v-father-name');
@@ -2231,14 +2238,36 @@
           studentId = student.id;
         }
 
+        const involvedList = Array.from(this.involvedStudentIds || [])
+          .filter(id => id !== studentId)
+          .map(id => store.getStudent(id))
+          .filter(Boolean);
+        const involvedNote = involvedList.length > 0
+          ? ` (Involved: ${involvedList.map(s => `${s.name} [${s.classSection || '-'}]`).join(', ')})`
+          : '';
+        const finalDetails = details + involvedNote;
+        const sev = this.selectedSeverity || 'Medium';
+
         const v = store.addViolation({
           studentId,
           classSection: classSection || (student && student.classSection) || 'General',
-          severity: this.selectedSeverity || 'Medium',
-          details
+          severity: sev,
+          details: finalDetails
         });
 
-        showToast(`Violation logged for ${v.studentName}`, 'success');
+        // Also log the violation in the record of each co-involved student
+        involvedList.forEach(coStudent => {
+          store.addViolation({
+            studentId: coStudent.id,
+            classSection: coStudent.classSection || 'General',
+            severity: sev,
+            details: `${details} (Co-involved with ${student.name} [${classSection || (student && student.classSection) || '-'}])`
+          });
+        });
+
+        showToast(involvedList.length > 0 ? `Violation logged for ${v.studentName} + ${involvedList.length} involved student(s)` : `Violation logged for ${v.studentName}`, 'success');
+        this.involvedStudentIds = new Set();
+        this.renderInvolvedChips();
         document.getElementById('add-violation-form').reset();
         this.addViolationDraft = null;
         closeModal('add-violation-modal');
@@ -2564,6 +2593,77 @@
         status = 'Safe'; levelClass = 'level-clean'; color = '#16A34A';
       }
       return { status, levelClass, color };
+    }
+
+    initInvolvedStudentPicker() {
+      this.involvedStudentIds = this.involvedStudentIds || new Set();
+      const input = document.getElementById('vf-involved-search');
+      const box = document.getElementById('vf-involved-suggestions');
+      if (!input || !box || input.dataset.bound) return;
+      input.dataset.bound = '1';
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          box.classList.remove('active');
+          box.innerHTML = '';
+          return;
+        }
+        const primaryId = document.getElementById('v-student-id')?.value || '';
+        const matches = store.getStudents()
+          .filter(s => s.id !== primaryId && !this.involvedStudentIds.has(s.id))
+          .filter(s => s.name.toLowerCase().includes(q) || (s.classSection || '').toLowerCase().includes(q) || (s.rollNo || '').toLowerCase().includes(q))
+          .slice(0, 8);
+        if (matches.length === 0) {
+          box.classList.remove('active');
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = matches.map(s => `
+          <div class="v-suggest-item" role="option" onclick="window.appController.addInvolvedStudent('${s.id}')">
+            <span class="v-suggest-name">${escapeHtml(s.name)}</span>
+            <span class="v-suggest-meta">${escapeHtml(s.classSection || '-')} · #${escapeHtml(s.rollNo || 'N/A')}</span>
+          </div>
+        `).join('');
+        box.classList.add('active');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !box.contains(e.target)) {
+          box.classList.remove('active');
+        }
+      });
+    }
+
+    addInvolvedStudent(studentId) {
+      this.involvedStudentIds = this.involvedStudentIds || new Set();
+      this.involvedStudentIds.add(studentId);
+      const input = document.getElementById('vf-involved-search');
+      const box = document.getElementById('vf-involved-suggestions');
+      if (input) input.value = '';
+      if (box) box.classList.remove('active');
+      this.renderInvolvedChips();
+    }
+
+    removeInvolvedStudent(studentId) {
+      if (this.involvedStudentIds) this.involvedStudentIds.delete(studentId);
+      this.renderInvolvedChips();
+    }
+
+    renderInvolvedChips() {
+      const wrap = document.getElementById('vf-involved-chips');
+      if (!wrap) return;
+      const ids = Array.from(this.involvedStudentIds || []);
+      wrap.innerHTML = ids.map(id => {
+        const s = store.getStudent(id);
+        if (!s) return '';
+        return `
+          <span class="vf-involved-chip">
+            <span>${escapeHtml(s.name)} (${escapeHtml(s.classSection || '-')})</span>
+            <button type="button" onclick="window.appController.removeInvolvedStudent('${s.id}')" aria-label="Remove ${escapeHtml(s.name)}">&times;</button>
+          </span>
+        `;
+      }).join('');
     }
 
     initCustomDropdowns() {

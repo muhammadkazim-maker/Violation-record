@@ -6013,6 +6013,36 @@ img, svg {
   flex-shrink: 0;
 }
 
+.vf-involved-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vf-involved-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.vf-involved-chip button {
+  background: none;
+  border: none;
+  color: #DC2626;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
 /* Tablet & Mobile Responsive Stacking for 3-Column Command Layout */
 @media (max-width: 1279px) {
   .violations-command-layout {

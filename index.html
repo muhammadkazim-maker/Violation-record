@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v86nowatermark">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v87involved">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v66-nowatermark') caches.delete(k);
+          if (k !== 'discipline-tracker-v67-involved') caches.delete(k);
         });
       });
     }
@@ -1293,6 +1293,19 @@
               </button>
             </div>
           </div>
+
+          <!-- Row 6: Also Involved in Violation (Optional) -->
+          <div class="form-group vf-field-group" style="margin-top: 14px;">
+            <div class="vf-field-bar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <label for="vf-involved-search" class="vf-field-label">Also Involved in Violation <span class="vf-optional-label">(Optional)</span></label>
+            </div>
+            <div class="vf-input-wrap" style="position: relative;">
+              <input type="text" id="vf-involved-search" class="form-control vf-input-bar" placeholder="Type student name or class to add..." autocomplete="off">
+              <div id="vf-involved-suggestions" class="v-search-suggestions" role="listbox" aria-label="Involved student suggestions"></div>
+            </div>
+            <div id="vf-involved-chips" class="vf-involved-chips"></div>
+          </div>
         </div>
 
         <div class="modal-footer vf-modal-footer">
@@ -1801,7 +1814,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v86nowatermark"></script>
+  <script src="assets/js/discipline-app.js?v=v87involved"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
