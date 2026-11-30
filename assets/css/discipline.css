@@ -5862,6 +5862,56 @@ img, svg {
   font-weight: 600;
 }
 
+/* Search Autocomplete Suggestions Dropdown */
+.v-search-suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 240px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  z-index: 80;
+  padding: 4px;
+}
+
+.v-search-suggestions.active {
+  display: block;
+}
+
+.v-suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.v-suggest-item:hover {
+  background: var(--bg-surface-alt);
+}
+
+.v-suggest-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.v-suggest-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
 /* Tablet & Mobile Responsive Stacking for 3-Column Command Layout */
 @media (max-width: 1279px) {
   .violations-command-layout {

@@ -1331,12 +1331,27 @@
 
       // Violations Log Modal Listeners
       const vSearch = document.getElementById('violations-search-input');
+      const vSuggestBox = document.getElementById('violations-search-suggestions');
       if (vSearch) {
+        vSearch.addEventListener('input', (e) => {
+          this.renderViolationsSearchSuggestions(e.target.value);
+        });
         vSearch.addEventListener('input', debounce((e) => {
           this.violationsSearchTerm = e.target.value.toLowerCase().trim();
           this.violationsPage = 1;
           this.renderAllViolationsTable();
-        }, 250));
+        }, 200));
+        vSearch.addEventListener('focus', (e) => {
+          if (e.target.value.trim()) this.renderViolationsSearchSuggestions(e.target.value);
+        });
+        vSearch.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && vSuggestBox) vSuggestBox.classList.remove('active');
+        });
+        document.addEventListener('click', (e) => {
+          if (vSuggestBox && !vSearch.contains(e.target) && !vSuggestBox.contains(e.target)) {
+            vSuggestBox.classList.remove('active');
+          }
+        });
       }
 
       document.getElementById('violations-class-filter')?.addEventListener('change', (e) => {
@@ -2546,6 +2561,59 @@
         status = 'Safe'; levelClass = 'level-clean'; color = '#16A34A';
       }
       return { status, levelClass, color };
+    }
+
+    renderViolationsSearchSuggestions(query) {
+      const box = document.getElementById('violations-search-suggestions');
+      if (!box) return;
+      const q = (query || '').trim().toLowerCase();
+      if (!q) {
+        box.classList.remove('active');
+        box.innerHTML = '';
+        return;
+      }
+
+      const students = store.getStudents();
+      const clsFilter = (this.violationsClassFilter || 'all').toLowerCase();
+      const startsWith = [];
+      const contains = [];
+
+      for (const s of students) {
+        const sClass = (s.classSection || '').toLowerCase();
+        if (clsFilter !== 'all' && sClass !== clsFilter) continue;
+        const nameLower = s.name.toLowerCase();
+        const rollLower = (s.rollNo || '').toLowerCase();
+        if (nameLower.startsWith(q)) {
+          startsWith.push(s);
+        } else if (nameLower.includes(q) || rollLower.includes(q) || sClass.includes(q)) {
+          contains.push(s);
+        }
+      }
+
+      const matches = [...startsWith, ...contains].slice(0, 8);
+      if (matches.length === 0) {
+        box.classList.remove('active');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = matches.map(s => `
+        <div class="v-suggest-item" role="option" onclick="window.appController.selectSearchSuggestion('${escapeHtml(s.name).replace(/'/g, "\\'")}')">
+          <span class="v-suggest-name">${escapeHtml(s.name)}</span>
+          <span class="v-suggest-meta">${escapeHtml(s.classSection || '-')} · #${escapeHtml(s.rollNo || 'N/A')}</span>
+        </div>
+      `).join('');
+      box.classList.add('active');
+    }
+
+    selectSearchSuggestion(name) {
+      const input = document.getElementById('violations-search-input');
+      const box = document.getElementById('violations-search-suggestions');
+      if (input) input.value = name;
+      if (box) box.classList.remove('active');
+      this.violationsSearchTerm = (name || '').toLowerCase().trim();
+      this.violationsPage = 1;
+      this.renderAllViolationsTable();
     }
 
     // --- All Violations Log / Records View ---
