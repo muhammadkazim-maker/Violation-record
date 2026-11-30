@@ -5387,22 +5387,30 @@ img, svg {
    21. Violations Command 3-Column Layout & 6 Analytics Widgets
    ========================================================================== */
 @media (min-width: 1280px) {
+  body:has(#violations-page-view.active) {
+    height: 100vh;
+    overflow: hidden;
+  }
   .main-wrapper:has(#violations-page-view.active) {
     max-width: 100%;
     width: calc(100% - 16px);
-    padding-top: 14px;
+    height: 100vh;
+    padding-top: 12px;
     padding-bottom: 12px;
+    overflow: hidden;
   }
   .v-side-col {
     position: sticky;
-    top: 12px;
+    top: 0;
     gap: 10px;
-    height: calc(100vh - 36px);
-    min-height: 540px;
+    height: calc(100vh - 24px);
+    min-height: 0;
+    overflow: hidden;
   }
   .v-box-8,
   .v-box-7 {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -5433,8 +5441,8 @@ img, svg {
   .v-center-col {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 36px);
-    min-height: 540px;
+    height: calc(100vh - 24px);
+    min-height: 0;
   }
   .v-center-col .app-page-card {
     flex: 1;
