@@ -5325,12 +5325,15 @@ img, svg {
   }
   .violations-rect-select {
     flex: 1 1 calc(50% - 4px);
-    max-width: none;
+    max-width: calc(50% - 4px);
     min-width: 0;
-    height: auto;
+    height: 38px;
     min-height: 38px;
-    padding: 7px 10px;
-    font-size: 0.78rem;
+    padding: 0 8px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .issue-filter-buttons {
     flex-wrap: wrap;
