@@ -1415,6 +1415,8 @@
         });
       });
 
+      this.initCustomDropdowns();
+
       // 3. Mobile Bottom Navigation
       document.getElementById('nav-home')?.addEventListener('click', () => {
         this.showDashboardView();
@@ -2563,6 +2565,76 @@
       return { status, levelClass, color };
     }
 
+    initCustomDropdowns() {
+      const configs = [
+        { id: 'violations-class-filter', cls: 'dd-blue' },
+        { id: 'violations-sort-by', cls: 'dd-crimson' },
+        { id: 'violations-rank-filter', cls: 'dd-purple' },
+        { id: 'violations-date-filter', cls: 'dd-teal' }
+      ];
+      configs.forEach(({ id, cls }) => {
+        const sel = document.getElementById(id);
+        if (!sel || sel.dataset.customized) return;
+        sel.dataset.customized = '1';
+        sel.style.display = 'none';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'v-custom-dropdown';
+        wrap.dataset.for = id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `v-custom-btn ${cls}`;
+        btn.innerHTML = `<span class="v-dd-label"></span><svg class="v-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+        const menu = document.createElement('div');
+        menu.className = 'v-custom-menu';
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = wrap.classList.contains('open');
+          document.querySelectorAll('.v-custom-dropdown.open').forEach(d => d.classList.remove('open'));
+          if (!wasOpen) wrap.classList.add('open');
+        });
+
+        wrap.appendChild(btn);
+        wrap.appendChild(menu);
+        sel.parentNode.insertBefore(wrap, sel.nextSibling);
+        this.syncCustomDropdown(id);
+      });
+
+      if (!this._customDdOutsideBound) {
+        this._customDdOutsideBound = true;
+        document.addEventListener('click', () => {
+          document.querySelectorAll('.v-custom-dropdown.open').forEach(d => d.classList.remove('open'));
+        });
+      }
+    }
+
+    syncCustomDropdown(id) {
+      const sel = document.getElementById(id);
+      const wrap = document.querySelector(`.v-custom-dropdown[data-for="${id}"]`);
+      if (!sel || !wrap) return;
+      const labelEl = wrap.querySelector('.v-dd-label');
+      const menu = wrap.querySelector('.v-custom-menu');
+      const selectedOpt = sel.options[sel.selectedIndex] || sel.options[0];
+      if (labelEl && selectedOpt) labelEl.textContent = selectedOpt.textContent;
+      if (menu) {
+        menu.innerHTML = Array.from(sel.options).map(opt => `
+          <button type="button" class="v-custom-option ${opt.value === sel.value ? 'selected' : ''}" data-val="${escapeHtml(opt.value)}">${escapeHtml(opt.textContent)}</button>
+        `).join('');
+        menu.querySelectorAll('.v-custom-option').forEach(optBtn => {
+          optBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sel.value = optBtn.getAttribute('data-val');
+            wrap.classList.remove('open');
+            sel.dispatchEvent(new Event('change'));
+            this.syncCustomDropdown(id);
+          });
+        });
+      }
+    }
+
     renderViolationsSearchSuggestions(query) {
       const box = document.getElementById('violations-search-suggestions');
       if (!box) return;
@@ -2655,6 +2727,7 @@
         classSelect.innerHTML = '<option value="all">All Classes</option>' +
           sortedClasses.map(c => `<option value="${escapeHtml(c)}" ${currentVal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
         classSelect.value = currentVal;
+        this.syncCustomDropdown('violations-class-filter');
       }
 
       // Activate specific-class student boxes if a class is chosen in dropdown OR typed in search bar
