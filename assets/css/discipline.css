@@ -5753,6 +5753,45 @@ img, svg {
   letter-spacing: 0.03em;
 }
 
+.v-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v-recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.v-recent-item:hover {
+  transform: translateY(-1px);
+  border-color: #DC2626;
+}
+
+.v-recent-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v-recent-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 /* Tablet & Mobile Responsive Stacking for 3-Column Command Layout */
 @media (max-width: 1279px) {
   .violations-command-layout {

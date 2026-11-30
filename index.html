@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v75insights">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v76recent">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v55-insights') caches.delete(k);
+          if (k !== 'discipline-tracker-v56-recent') caches.delete(k);
         });
       });
     }
@@ -546,6 +546,15 @@
               <span class="v-widget-tag v-tag-purple">Distribution</span>
             </div>
             <div id="v-widget-rank-ring" class="v-widget-body"></div>
+          </div>
+
+          <!-- Box 8: Recent Violations Activity -->
+          <div class="v-widget-card v-box-8">
+            <div class="v-widget-head">
+              <span class="v-widget-title">Recent Activity</span>
+              <span class="v-widget-tag v-tag-crimson">Latest</span>
+            </div>
+            <div id="v-widget-recent" class="v-widget-body"></div>
           </div>
         </aside>
 
@@ -1801,7 +1810,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v75insights"></script>
+  <script src="assets/js/discipline-app.js?v=v76recent"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>

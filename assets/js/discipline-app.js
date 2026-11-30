@@ -3138,6 +3138,33 @@
           </div>
         `;
       }
+
+      // --- BOX 8: Recent Activity (Latest 3 Violations) ---
+      const recentEl = document.getElementById('v-widget-recent');
+      if (recentEl) {
+        const latest = [...dateViolations]
+          .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+          .slice(0, 3);
+        if (latest.length === 0) {
+          recentEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-muted);padding:0.75rem 0;">No recent activity</div>`;
+        } else {
+          recentEl.innerHTML = `<div class="v-recent-list">${latest.map(v => {
+            const s = store.getStudent(v.studentId);
+            const name = v.studentName || s?.name || 'Student';
+            const cls = v.classSection || s?.classSection || '-';
+            const sevLower = (v.severity || 'medium').toLowerCase();
+            return `
+              <div class="v-recent-item" onclick="window.appController.openViolationDetail('${v.id}')" title="Click to view details">
+                <div style="min-width:0;flex:1;">
+                  <div class="v-recent-name">${escapeHtml(name)}</div>
+                  <div class="v-recent-meta">${escapeHtml(cls)} · ${getRelativeDate(v.timestamp)}</div>
+                </div>
+                <span class="meter-status-pill sev-${sevLower}-badge" style="font-size:0.65rem;padding:2px 6px;flex-shrink:0;">${escapeHtml(v.severity)}</span>
+              </div>
+            `;
+          }).join('')}</div>`;
+        }
+      }
     }
 
     goToViolationsPage(page) {
