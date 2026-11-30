@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v74mobile">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v75insights">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v54-mobile') caches.delete(k);
+          if (k !== 'discipline-tracker-v55-insights') caches.delete(k);
         });
       });
     }
@@ -771,6 +771,15 @@
               <span class="v-widget-tag v-tag-purple">Most Violent</span>
             </div>
             <div id="v-widget-top-student-ring" class="v-widget-body"></div>
+          </div>
+
+          <!-- Box 7: Quick Discipline Insights (fills right rail space) -->
+          <div class="v-widget-card v-box-7">
+            <div class="v-widget-head">
+              <span class="v-widget-title">Quick Insights</span>
+              <span class="v-widget-tag v-tag-teal">Summary</span>
+            </div>
+            <div id="v-widget-insights" class="v-widget-body"></div>
           </div>
         </aside>
       </div>
@@ -1792,7 +1801,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v74mobile"></script>
+  <script src="assets/js/discipline-app.js?v=v75insights"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>

@@ -3099,6 +3099,45 @@
           `;
         }
       }
+
+      // --- BOX 7: Quick Insights (2x2 Live KPI Summary) ---
+      const insightsEl = document.getElementById('v-widget-insights');
+      if (insightsEl) {
+        const totalCount = dateViolations.length;
+        const criticalCount = dateViolations.filter(v => v.severity === 'Ultra' || v.severity === 'Extreme').length;
+        const uniqueStudents = new Set(dateViolations.map(v => v.studentId)).size;
+        const tagCounts = new Map();
+        for (const v of dateViolations) {
+          const tags = (v.details || '').match(/\[([^\]]+)\]/g);
+          if (tags && tags.length > 0) {
+            for (const t of tags) {
+              const clean = t.replace(/[\[\]]/g, '').trim();
+              tagCounts.set(clean, (tagCounts.get(clean) || 0) + 1);
+            }
+          }
+        }
+        const topTag = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || (totalCount > 0 ? 'General' : 'None');
+        insightsEl.innerHTML = `
+          <div class="v-insights-grid">
+            <div class="v-insight-tile">
+              <div class="v-insight-val">${totalCount}</div>
+              <div class="v-insight-lbl">Violations</div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-val" style="color:#581C87;">${criticalCount}</div>
+              <div class="v-insight-lbl">Ultra / Extreme</div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-val" style="color:#2563EB;">${uniqueStudents}</div>
+              <div class="v-insight-lbl">Flagged</div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-val" style="font-size:0.82rem;color:#0F766E;" title="${escapeHtml(topTag)}">${escapeHtml(topTag)}</div>
+              <div class="v-insight-lbl">Top Issue</div>
+            </div>
+          </div>
+        `;
+      }
     }
 
     goToViolationsPage(page) {
