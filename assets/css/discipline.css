@@ -5496,15 +5496,15 @@ img, svg {
     max-width: 100%;
     width: calc(100% - 16px);
     height: 100vh;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 10px;
+    padding-bottom: 16px;
     overflow: hidden;
   }
   .v-side-col {
     position: sticky;
     top: 0;
     gap: 10px;
-    height: calc(100vh - 24px);
+    height: calc(100vh - 34px);
     min-height: 0;
     overflow: hidden;
   }
@@ -5542,7 +5542,7 @@ img, svg {
   .v-center-col {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 24px);
+    height: calc(100vh - 34px);
     min-height: 0;
   }
   .v-center-col .app-page-card {
