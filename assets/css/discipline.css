@@ -5383,9 +5383,9 @@ img, svg {
 }
 
 .violations-search-wrap {
-  min-width: 150px;
-  flex: 1 1 170px;
-  max-width: 205px;
+  min-width: 170px;
+  flex: 1 1 220px;
+  max-width: 265px;
 }
 
 @media (max-width: 768px) {
