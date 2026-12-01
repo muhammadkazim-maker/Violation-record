@@ -1089,9 +1089,8 @@
       this.violationsSortBy = 'most-violent';
       this.violationsViewMode = 'table';
       this.violationsTrendDays = 7;
-      this.activeInsightsTab = 'watchlist';
+      this.activeInsightsTab = 'summary';
       this._isSubmittingViolation = false;
-      this._lastKpiAnimSig = null;
       this.violationsPage = 1;
       this.violationsPageSize = 10;
 
@@ -1104,7 +1103,7 @@
 
       // Draft preservation when adding a student inline
       this.addViolationDraft = null;
-      this.currentView = null;
+      this.currentView = 'dashboard';
 
       this.init();
     }
@@ -1155,8 +1154,8 @@
       const applyHash = () => {
         const hash = (window.location.hash || '').replace('#', '').toLowerCase();
         if (hash === 'violations') {
-          this.showView('violations', false);
           this.renderAllViolationsTable();
+          this.showView('violations', false);
         } else if (hash === 'issues') {
           this.renderIssuesHub();
           this.showView('issues', false);
@@ -1170,7 +1169,9 @@
 
       window.addEventListener('popstate', applyHash);
       window.addEventListener('hashchange', applyHash);
-      applyHash();
+      if (window.location.hash && window.location.hash !== '#dashboard') {
+        applyHash();
+      }
     }
 
     showDashboardView() {
@@ -1184,13 +1185,8 @@
         issues: 'issues-page-view',
         records: 'records-page-view'
       };
-      const prevView = this.currentView;
       const targetId = viewMap[viewName] || 'dashboard-view';
       this.currentView = viewMap[viewName] ? viewName : 'dashboard';
-
-      if (this.currentView === 'violations' && prevView !== 'violations') {
-        this._lastKpiAnimSig = null;
-      }
 
       // Close any open overlays when switching primary pages
       document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
@@ -1365,17 +1361,15 @@
         }
       }
 
-      // Sidebar live counts, quick command issues count & status pill
+      // Sidebar live counts & status pill
       const vNavCount = document.getElementById('v-nav-violations-count');
       const iNavCount = document.getElementById('v-nav-issues-count');
-      const cmdIssuesCount = document.getElementById('v-cmd-issues-count');
       const statusSub = document.getElementById('v-sync-status-sub');
       if (vNavCount) vNavCount.textContent = String(violations.length);
       if (iNavCount) {
         iNavCount.textContent = String(unsolved.length);
         iNavCount.style.display = unsolved.length > 0 ? 'inline-flex' : 'none';
       }
-      if (cmdIssuesCount) cmdIssuesCount.textContent = String(unsolved.length);
       if (statusSub) {
         const mode = typeof window.isFirebaseConfigured === 'function' && window.isFirebaseConfigured() ? 'Cloud Sync Active' : 'Local Multi-Tab Sync';
         statusSub.textContent = `${violations.length} records · ${mode}`;
@@ -1383,10 +1377,10 @@
     }
 
     toggleViolationSidebar(forceState) {
-      const mainWrap = document.querySelector('.main-wrapper');
-      if (!mainWrap) return;
-      if (typeof forceState === 'boolean') mainWrap.classList.toggle('sidebar-open', forceState);
-      else mainWrap.classList.toggle('sidebar-open');
+      const shell = document.querySelector('#violations-page-view .v-shell');
+      if (!shell) return;
+      if (typeof forceState === 'boolean') shell.classList.toggle('sidebar-open', forceState);
+      else shell.classList.toggle('sidebar-open');
     }
 
     closeHeaderMenus() {
@@ -2990,6 +2984,12 @@
     }
 
     initCustomDropdowns() {
+      const iconSvgs = {
+        'violations-class-filter': '<svg class="v-dd-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+        'violations-sort-by': '<svg class="v-dd-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        'violations-rank-filter': '<svg class="v-dd-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        'violations-date-filter': '<svg class="v-dd-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+      };
       const configs = [
         { id: 'violations-class-filter', cls: 'dd-blue', def: 'all' },
         { id: 'violations-sort-by', cls: 'dd-crimson', def: 'most-violent' },
@@ -3010,7 +3010,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `v-custom-btn ${cls}`;
-        btn.innerHTML = `<span class="v-dd-label"></span><svg class="v-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+        btn.innerHTML = `${iconSvgs[id] || ''}<span class="v-dd-label"></span><svg class="v-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
         const menu = document.createElement('div');
         menu.className = 'v-custom-menu';
@@ -3102,17 +3102,16 @@
     }
 
     setInsightsTab(tab) {
-      const valid = ['watchlist', 'severity', 'latest'];
-      this.activeInsightsTab = valid.includes(tab) ? tab : 'watchlist';
+      this.activeInsightsTab = tab || 'summary';
       document.querySelectorAll('.v-insight-tab[data-tab]').forEach(btn => {
         const isMatch = btn.getAttribute('data-tab') === this.activeInsightsTab;
         btn.classList.toggle('active', isMatch);
         btn.setAttribute('aria-selected', String(isMatch));
       });
       const panels = {
-        watchlist: document.getElementById('v-panel-watchlist'),
-        severity: document.getElementById('v-panel-severity'),
-        latest: document.getElementById('v-panel-latest')
+        summary: document.getElementById('v-widget-insights'),
+        classes: document.getElementById('v-widget-class-ring'),
+        ranks: document.getElementById('v-widget-rank-ring')
       };
       Object.entries(panels).forEach(([key, el]) => {
         if (!el) return;
@@ -3120,28 +3119,6 @@
         el.style.display = show ? 'block' : 'none';
         el.classList.toggle('active', show);
       });
-    }
-
-    quickFilterViolationsBy(type, value) {
-      if (type === 'class') {
-        const next = this.violationsClassFilter === value ? 'all' : value;
-        this.violationsClassFilter = next;
-        const sel = document.getElementById('violations-class-filter');
-        if (sel) { sel.value = next; this.syncCustomDropdown('violations-class-filter'); }
-      } else if (type === 'rank') {
-        const next = this.violationsRankFilter === value ? 'all' : value;
-        this.violationsRankFilter = next;
-        const sel = document.getElementById('violations-rank-filter');
-        if (sel) { sel.value = next; this.syncCustomDropdown('violations-rank-filter'); }
-      } else if (type === 'date') {
-        const next = this.violationsDateFilter === value ? 'total' : value;
-        this.violationsDateFilter = next;
-        const sel = document.getElementById('violations-date-filter');
-        if (sel) { sel.value = next; this.syncCustomDropdown('violations-date-filter'); }
-        const customBox = document.getElementById('violations-custom-dates');
-        if (customBox) customBox.classList.toggle('active', next === 'custom');
-      }
-      this.renderAllViolationsTable();
     }
 
     exportFilteredViolationsCSV() {
@@ -3218,98 +3195,40 @@
       this.renderAllViolationsTable();
     }
 
-    animateCountUp(el, targetVal, animate = true) {
-      if (!el) return;
-      if (el._countRaf) cancelAnimationFrame(el._countRaf);
-      const target = Math.max(0, Math.round(Number(targetVal) || 0));
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!animate || reducedMotion || target === 0) {
-        el.textContent = String(target);
-        return;
-      }
-      el.textContent = '0';
-      const start = performance.now();
-      const duration = 850;
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (t < 1) {
-          el._countRaf = requestAnimationFrame(tick);
-        } else {
-          el.textContent = String(target);
-          el._countRaf = null;
-        }
-      };
-      el._countRaf = requestAnimationFrame(tick);
-    }
-
-    renderAnimatedPartialRing(containerEl, targetPct, strokeColor, trackColor, animate = true) {
-      if (!containerEl) return;
-      if (containerEl._ringRaf) cancelAnimationFrame(containerEl._ringRaf);
-      const pct = Math.max(0, Math.min(100, Math.round(Number(targetPct) || 0)));
-      const r = 30;
-      const C = 2 * Math.PI * r;
-      const targetOffset = C * (1 - pct / 100);
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const shouldAnimate = animate && !reducedMotion && pct > 0;
-
-      containerEl.innerHTML = `
-        <div class="v-kpi-partial-ring">
-          <svg viewBox="0 0 76 76" width="72" height="72" aria-hidden="true">
-            <circle cx="38" cy="38" r="${r}" fill="none" stroke="${trackColor}" stroke-width="7"></circle>
-            <circle class="v-kpi-arc-fg" cx="38" cy="38" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${shouldAnimate ? C.toFixed(2) : targetOffset.toFixed(2)}" stroke-opacity="${pct === 0 ? '0' : '1'}" transform="rotate(-90 38 38)"></circle>
-          </svg>
-          <span class="v-kpi-ring-center">${shouldAnimate ? '0%' : `${pct}%`}</span>
-        </div>
-      `;
-
-      if (!shouldAnimate) return;
-      const arcEl = containerEl.querySelector('.v-kpi-arc-fg');
-      const valEl = containerEl.querySelector('.v-kpi-ring-center');
-      const start = performance.now();
-      const duration = 900;
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const currentPct = pct * eased;
-        const offset = C * (1 - currentPct / 100);
-        if (arcEl) arcEl.style.strokeDashoffset = offset.toFixed(2);
-        if (valEl) valEl.textContent = `${Math.round(currentPct)}%`;
-        if (t < 1) {
-          containerEl._ringRaf = requestAnimationFrame(tick);
-        } else {
-          if (arcEl) arcEl.style.strokeDashoffset = targetOffset.toFixed(2);
-          if (valEl) valEl.textContent = `${pct}%`;
-          containerEl._ringRaf = null;
-        }
-      };
-      containerEl._ringRaf = requestAnimationFrame(tick);
-    }
-
     renderViolationsKPIs(allViolations, students) {
+      // Card 1: Total Violations (live dataset count + comparison of last 7d vs prior 7d)
+      const totalValEl = document.getElementById('v-kpi-total-val');
+      const totalDeltaEl = document.getElementById('v-kpi-total-delta');
       const now = new Date();
-      const todayList = this.filterViolationsByDate(allViolations, 'today');
-      const todayCount = todayList.length;
-
-      // Class totals for Card 2 (Most Violent Class)
-      const clsMap = new Map();
-      let totalPtsAll = 0;
+      const dayMs = 24 * 60 * 60 * 1000;
+      const tNow = now.getTime();
+      let last7d = 0;
+      let prev7d = 0;
       for (const v of allViolations) {
-        const s = store.getStudent(v.studentId);
-        const cls = (v.classSection || s?.classSection || 'Other').trim();
-        const pts = (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
-        totalPtsAll += pts;
-        if (!clsMap.has(cls)) clsMap.set(cls, { cls, pts: 0, count: 0 });
-        const entry = clsMap.get(cls);
-        entry.pts += pts;
-        entry.count += 1;
+        const ts = new Date(v.timestamp).getTime();
+        if (isNaN(ts)) continue;
+        const age = tNow - ts;
+        if (age >= 0 && age <= 7 * dayMs) last7d++;
+        else if (age > 7 * dayMs && age <= 14 * dayMs) prev7d++;
       }
-      const clsSorted = Array.from(clsMap.values()).sort((a, b) => b.pts - a.pts || b.count - a.count || a.cls.localeCompare(b.cls));
-      const topCls = clsSorted[0] || null;
-      const topClassPct = topCls && totalPtsAll > 0 ? Math.min(100, Math.round((topCls.pts / totalPtsAll) * 100)) : 0;
+      if (totalValEl) totalValEl.textContent = String(allViolations.length);
+      if (totalDeltaEl) {
+        if (prev7d > 0) {
+          const diff = last7d - prev7d;
+          totalDeltaEl.textContent = diff >= 0 ? `+${diff} vs prior 7d` : `${diff} vs prior 7d`;
+          totalDeltaEl.style.display = 'inline-block';
+        } else if (last7d > 0) {
+          totalDeltaEl.textContent = `${last7d} last 7d`;
+          totalDeltaEl.style.display = 'inline-block';
+        } else {
+          totalDeltaEl.style.display = 'none';
+        }
+      }
 
-      // Student totals for Card 3 (Most Violent Student)
+      // Card 2: Most Violent Student (highest weighted severity score, tie-break by count -> name)
+      const topCard = document.getElementById('v-kpi-top-student');
+      const topValEl = document.getElementById('v-kpi-top-val');
+      const topSubEl = document.getElementById('v-kpi-top-sub');
       const stdTotals = new Map();
       for (const v of allViolations) {
         const s = store.getStudent(v.studentId);
@@ -3327,76 +3246,18 @@
         entry.count += 1;
       }
       const topStudent = Array.from(stdTotals.values())
-        .sort((a, b) => b.pts - a.pts || b.count - a.count || a.name.localeCompare(b.name))[0] || null;
-      const topStudentPct = topStudent ? Math.min(100, Math.round(topStudent.pts)) : 0;
+        .sort((a, b) => b.pts - a.pts || b.count - a.count || a.name.localeCompare(b.name))[0];
 
-      // Most Recorded Violation Rank for Card 4
-      const rankPriority = ['High', 'Ultra', 'Extreme', 'Medium', 'Low'];
-      const rankCounts = { High: 0, Ultra: 0, Extreme: 0, Medium: 0, Low: 0 };
-      for (const v of allViolations) {
-        if (rankCounts[v.severity] !== undefined) rankCounts[v.severity]++;
-      }
-      const rankSorted = rankPriority
-        .map(key => ({ key, count: rankCounts[key] }))
-        .sort((a, b) => b.count - a.count);
-      const topRank = rankSorted[0] && allViolations.length > 0 ? rankSorted[0] : null;
-      const topRankPct = topRank && allViolations.length > 0 ? Math.min(100, Math.round((topRank.count / allViolations.length) * 100)) : 0;
-
-      const animSig = `${allViolations.length}|${todayCount}|${topCls?.cls || ''}:${topClassPct}|${topStudent?.id || ''}:${topStudentPct}|${topRank?.key || ''}:${topRankPct}`;
-      const shouldAnimate = animSig !== this._lastKpiAnimSig;
-      if (!shouldAnimate) return;
-      this._lastKpiAnimSig = animSig;
-
-      // Populate Card 1: Total Violations in the Day (Animated 0 -> todayCount)
-      const todayCard = document.getElementById('v-kpi-today');
-      const todayValEl = document.getElementById('v-kpi-today-val');
-      const todayDeltaEl = document.getElementById('v-kpi-today-delta');
-      const todaySubEl = document.getElementById('v-kpi-today-sub');
-      this.animateCountUp(todayValEl, todayCount, shouldAnimate);
-      const todayLabel = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      if (todayDeltaEl) todayDeltaEl.textContent = `${allViolations.length} All-Time`;
-      if (todaySubEl) todaySubEl.textContent = `${todayLabel} · Total in log: ${allViolations.length}`;
-      if (todayCard) {
-        todayCard.onclick = () => this.quickFilterViolationsBy('date', 'today');
-      }
-
-      // Populate Card 2: Most Violent Class (Partial Animated Ring + Class Name)
-      const classCard = document.getElementById('v-kpi-class-card');
-      const classRingEl = document.getElementById('v-kpi-class-ring');
-      const classNameEl = document.getElementById('v-kpi-class-name');
-      const classSubEl = document.getElementById('v-kpi-class-sub');
-      this.renderAnimatedPartialRing(classRingEl, topClassPct, '#EA580C', 'rgba(234, 88, 12, 0.14)', shouldAnimate);
-      if (topCls) {
-        if (classNameEl) classNameEl.textContent = `Class ${topCls.cls}`;
-        if (classSubEl) classSubEl.textContent = `${topCls.count} violation${topCls.count !== 1 ? 's' : ''} · ${topCls.pts} pts`;
-        if (classCard) {
-          classCard.disabled = false;
-          classCard.onclick = () => this.quickFilterViolationsBy('class', topCls.cls);
-        }
-      } else {
-        if (classNameEl) classNameEl.textContent = 'No Class Data';
-        if (classSubEl) classSubEl.textContent = 'All classes clean';
-        if (classCard) {
-          classCard.disabled = true;
-          classCard.onclick = null;
-        }
-      }
-
-      // Populate Card 3: Most Violent Student (Partial Animated Ring + Student Name)
-      const topCard = document.getElementById('v-kpi-top-student');
-      const studentRingEl = document.getElementById('v-kpi-student-ring');
-      const studentNameEl = document.getElementById('v-kpi-student-name');
-      const topSubEl = document.getElementById('v-kpi-top-sub');
-      this.renderAnimatedPartialRing(studentRingEl, topStudentPct, '#7C3AED', 'rgba(124, 58, 237, 0.14)', shouldAnimate);
       if (topStudent) {
-        if (studentNameEl) studentNameEl.textContent = topStudent.name;
-        if (topSubEl) topSubEl.textContent = `Class ${topStudent.cls} · ${topStudent.count} violation${topStudent.count !== 1 ? 's' : ''}`;
+        const idxPct = Math.min(100, Math.round(topStudent.pts));
+        if (topValEl) topValEl.textContent = `${idxPct}%`;
+        if (topSubEl) topSubEl.textContent = `${topStudent.name} · ${topStudent.cls} (${topStudent.count})`;
         if (topCard) {
           topCard.disabled = false;
           topCard.onclick = () => this.openStudentProfile(topStudent.id, false);
         }
       } else {
-        if (studentNameEl) studentNameEl.textContent = 'All Clear';
+        if (topValEl) topValEl.textContent = '0%';
         if (topSubEl) topSubEl.textContent = 'No student infractions recorded';
         if (topCard) {
           topCard.disabled = true;
@@ -3404,34 +3265,70 @@
         }
       }
 
-      // Populate Card 4: Most Violation Recorded (Partial Animated Ring + Rank/Type)
-      const recCard = document.getElementById('v-kpi-recorded-card');
-      const recRingEl = document.getElementById('v-kpi-recorded-ring');
-      const recNameEl = document.getElementById('v-kpi-recorded-name');
-      const recSubEl = document.getElementById('v-kpi-recorded-sub');
-      const rankColor = topRank ? ((SEVERITY_CONFIG[topRank.key] || {}).color || '#D71935') : '#D71935';
-      this.renderAnimatedPartialRing(recRingEl, topRankPct, rankColor, 'rgba(215, 25, 53, 0.14)', shouldAnimate);
-      if (topRank && topRank.count > 0) {
-        if (recNameEl) recNameEl.textContent = `${topRank.key} Severity`;
-        if (recSubEl) recSubEl.textContent = `${topRank.count} of ${allViolations.length} records`;
-        if (recCard) {
-          recCard.disabled = false;
-          recCard.onclick = () => this.quickFilterViolationsBy('rank', topRank.key);
+      // Card 3: Overall Conduct Score (real arithmetic mean of (100 - demeritScore%) across enrolled students)
+      const conductValEl = document.getElementById('v-kpi-conduct-val');
+      const conductSubEl = document.getElementById('v-kpi-conduct-sub');
+      if (students.length > 0) {
+        let sumConduct = 0;
+        let cleanCount = 0;
+        for (const s of students) {
+          const m = store.getStudentMetrics(s.id);
+          const pct = Math.max(0, Math.min(100, m ? m.scorePercentage : 0));
+          sumConduct += (100 - pct);
+          if (!m || m.totalViolations === 0) cleanCount++;
         }
+        const meanConduct = Math.round(sumConduct / students.length);
+        if (conductValEl) conductValEl.textContent = `${meanConduct}%`;
+        if (conductSubEl) conductSubEl.textContent = `${cleanCount}/${students.length} Clean`;
       } else {
-        if (recNameEl) recNameEl.textContent = 'No Violations';
-        if (recSubEl) recSubEl.textContent = '0 recorded infractions';
-        if (recCard) {
-          recCard.disabled = true;
-          recCard.onclick = null;
+        if (conductValEl) conductValEl.textContent = 'N/A';
+        if (conductSubEl) conductSubEl.textContent = 'No roster';
+      }
+
+      // Card 4: This Month (violations in current calendar year & month + real 7-day spark bars)
+      const monthValEl = document.getElementById('v-kpi-month-val');
+      const monthSubEl = document.getElementById('v-kpi-month-sub');
+      const monthSparkEl = document.getElementById('v-kpi-month-spark');
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth();
+      const thisMonthViolations = allViolations.filter(v => {
+        const d = new Date(v.timestamp);
+        return !isNaN(d.getTime()) && d.getFullYear() === curYear && d.getMonth() === curMonth;
+      });
+      if (monthValEl) monthValEl.textContent = String(thisMonthViolations.length);
+      const monthLabel = now.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      const last30Count = this.filterViolationsByDate(allViolations, '1m').length;
+      if (monthSubEl) monthSubEl.textContent = `${monthLabel} · Last 30d: ${last30Count}`;
+
+      if (monthSparkEl) {
+        // Compute 7 latest distinct active days (or last 7 days if empty)
+        const dayCounts = new Map();
+        for (const v of allViolations) {
+          const d = new Date(v.timestamp);
+          if (!isNaN(d.getTime())) {
+            const k = d.toISOString().slice(0, 10);
+            dayCounts.set(k, (dayCounts.get(k) || 0) + 1);
+          }
         }
+        const keys = Array.from(dayCounts.keys()).sort().slice(-7);
+        const vals = keys.length > 0 ? keys.map(k => dayCounts.get(k)) : [0, 0, 0, 0, 0, 0, 0];
+        const maxBar = Math.max(...vals, 1);
+        monthSparkEl.innerHTML = vals.map(v => {
+          const hPct = Math.max(18, Math.round((v / maxBar) * 100));
+          return `<span class="v-kpi-bar" style="height:${hPct}%;opacity:${v === 0 ? 0.28 : 0.9};"></span>`;
+        }).join('');
       }
     }
 
     renderAllViolationsTable() {
       const container = document.getElementById('violations-student-boxes-grid');
       const countHeader = document.getElementById('violations-header-count-text');
+      const footerCount = document.getElementById('violations-footer-count');
+      const pageButtonsEl = document.getElementById('violations-page-buttons');
+      const paginationBar = document.getElementById('violations-pagination-bar');
       const clearBtn = document.getElementById('v-clear-filters-btn');
+      const filterBadge = document.getElementById('v-active-filter-badge');
+      const modeBtn = document.getElementById('v-class-mode-btn');
       if (!container) return;
 
       const allViolations = store.getViolations();
@@ -3440,7 +3337,6 @@
 
       this.renderViolationsKPIs(allViolations, students);
       this.renderViolationsAnalytics(allViolations, students);
-      this.updateViolationsShellChrome();
 
       // Collect sorted classes from students (natural grade sort)
       const classes = new Set();
@@ -3462,17 +3358,21 @@
         this.syncCustomDropdown('violations-class-filter');
       }
 
+      // Active filter count badge & clear button
       let activeCount = 0;
       if (this.violationsSearchTerm) activeCount++;
       if (this.violationsClassFilter && this.violationsClassFilter !== 'all') activeCount++;
       if (this.violationsRankFilter && this.violationsRankFilter !== 'all') activeCount++;
       if (this.violationsDateFilter && this.violationsDateFilter !== 'total') activeCount++;
       if (this.violationsSortBy && this.violationsSortBy !== 'most-violent') activeCount++;
+      if (filterBadge) {
+        filterBadge.textContent = String(activeCount);
+        filterBadge.style.display = activeCount > 0 ? 'inline-flex' : 'none';
+      }
       if (clearBtn) {
         clearBtn.style.display = activeCount > 0 ? 'inline-flex' : 'none';
       }
 
-      // Activate specific-class student boxes if a class is chosen in dropdown OR typed in search bar
       const qTerm = (this.violationsSearchTerm || '').trim().toLowerCase();
       const matchedSearchedClass = (!this.violationsClassFilter || this.violationsClassFilter === 'all') && qTerm
         ? sortedClasses.find(c => c.toLowerCase() === qTerm)
@@ -3480,11 +3380,17 @@
       const activeClassFilter = (this.violationsClassFilter && this.violationsClassFilter !== 'all')
         ? this.violationsClassFilter
         : matchedSearchedClass;
-      const isSpecificClass = Boolean(activeClassFilter);
 
-      // MODE 1 (Exact Pre-Revamp): Specific Class selected/searched -> Colored Student Boxes Grid
-      if (isSpecificClass) {
-        container.className = 'student-boxes-backdrop';
+      if (modeBtn) {
+        modeBtn.style.display = activeClassFilter ? 'inline-flex' : 'none';
+        modeBtn.classList.toggle('active', this.violationsViewMode === 'boxes');
+        modeBtn.querySelector('span').textContent = this.violationsViewMode === 'boxes' ? 'Table View' : 'Class Boxes';
+      }
+
+      // MODE 1 (Optional Toggle when a specific class is selected): Colored Student Boxes Grid
+      if (activeClassFilter && this.violationsViewMode === 'boxes') {
+        container.className = 'v-table-container student-boxes-backdrop';
+        if (paginationBar) paginationBar.style.display = 'none';
         const studentMap = new Map();
         for (const s of students) {
           const sClass = (s.classSection || '').toLowerCase();
@@ -3502,12 +3408,7 @@
           const lvl = this.getLevelFromScore(scorePct);
           if (this.violationsRankFilter !== 'all' && lvl.status !== this.violationsRankFilter) continue;
 
-          studentMap.set(s.id, {
-            student: s,
-            scorePct,
-            lvl,
-            totalIncidents: dateFiltered.length
-          });
+          studentMap.set(s.id, { student: s, scorePct, lvl, totalIncidents: dateFiltered.length });
         }
 
         let entries = Array.from(studentMap.values());
@@ -3521,38 +3422,23 @@
           entries.sort((a, b) => a.student.name.localeCompare(b.student.name));
         }
 
-        // Preserve export list for active class
-        this._lastFilteredViolations = allViolations.filter(v => {
-          const s = store.getStudent(v.studentId);
-          return ((v.classSection || s?.classSection || '').trim().toLowerCase() === activeClassFilter.toLowerCase());
-        });
-
-        if (countHeader) {
-          countHeader.textContent = `Class ${activeClassFilter} · ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
-        }
-
+        if (countHeader) countHeader.textContent = `${activeClassFilter} · ${entries.length} student${entries.length !== 1 ? 's' : ''}`;
         if (entries.length === 0) {
-          container.innerHTML = `<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">No students in ${escapeHtml(activeClassFilter)} match the selected filters.</div>`;
+          container.innerHTML = `<div class="v-empty-state"><div class="v-empty-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h4>No Students Match Filters</h4><p>No students in ${escapeHtml(activeClassFilter)} matched the selected criteria.</p><button type="button" class="v-clear-filters-btn" onclick="window.appController.clearAllViolationFilters()">Clear Filters</button></div>`;
           return;
         }
-
-        container.innerHTML = `<div class="student-boxes-grid">${entries.map(entry => {
-          const { student: s, lvl } = entry;
-          return `
-            <div class="student-solid-box ${lvl.levelClass}"
-                 onclick="window.appController.openStudentProfile('${s.id}', true)"
-                 title="Click to view ${escapeHtml(s.name)}'s dossier"
-                 role="button" tabindex="0"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.appController.openStudentProfile('${s.id}', true);}">
-              <div style="font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; overflow-wrap: break-word; word-break: normal;">${escapeHtml(s.name)}</div>
-            </div>
-          `;
-        }).join('')}</div>`;
+        container.innerHTML = `<div class="student-boxes-grid">${entries.map(({ student: s, lvl }) => `
+          <div class="student-solid-box ${lvl.levelClass}" onclick="window.appController.openStudentProfile('${s.id}', true)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.appController.openStudentProfile('${s.id}', true);}">
+            <div style="font-size:0.98rem;font-weight:700;line-height:1.3;">${escapeHtml(s.name)}</div>
+          </div>
+        `).join('')}</div>`;
         return;
       }
 
-      // MODE 2 (Exact Pre-Revamp): All Classes -> Classic Curved Pill-Button Header Table (No Pagination)
-      container.className = 'violations-list-backdrop';
+      // MODE 2 (Default): Professional Disciplinary Violations Table with Full Filtering, Sorting & Pagination
+      container.className = 'v-table-container';
+      if (paginationBar) paginationBar.style.display = 'flex';
+
       const dateFiltered = this.filterViolationsByDate(allViolations, this.violationsDateFilter, this.violationsDateFrom, this.violationsDateTo);
       const sevOrder = { Ultra: 5, Extreme: 4, High: 3, Medium: 2, Low: 1 };
 
@@ -3560,19 +3446,20 @@
       for (let i = 0; i < dateFiltered.length; i++) {
         const v = dateFiltered[i];
         const s = store.getStudent(v.studentId);
+        const vClass = (v.classSection || s?.classSection || '').trim();
+
+        if (activeClassFilter && vClass.toLowerCase() !== activeClassFilter.toLowerCase()) continue;
         if (this.violationsRankFilter !== 'all') {
           if (this.violationsRankFilter === 'Safe') continue;
           if (v.severity !== this.violationsRankFilter) continue;
         }
-        if (this.violationsSearchTerm) {
-          const q = this.violationsSearchTerm.toLowerCase();
+        if (qTerm && !matchedSearchedClass) {
           const studentName = (v.studentName || s?.name || '').toLowerCase();
           const fatherName = (s?.fatherName || '').toLowerCase();
           const rollNo = (s?.rollNo || '').toLowerCase();
-          const vClass = (v.classSection || s?.classSection || '').toLowerCase();
           const details = (v.details || '').toLowerCase();
           const member = (v.memberName || '').toLowerCase();
-          if (!studentName.includes(q) && !fatherName.includes(q) && !rollNo.includes(q) && !vClass.includes(q) && !details.includes(q) && !member.includes(q)) {
+          if (!studentName.includes(qTerm) && !fatherName.includes(qTerm) && !rollNo.includes(qTerm) && !vClass.toLowerCase().includes(qTerm) && !details.includes(qTerm) && !member.includes(qTerm)) {
             continue;
           }
         }
@@ -3600,88 +3487,187 @@
         countHeader.textContent = `${filtered.length} of ${allViolations.length} recorded violation${allViolations.length === 1 ? '' : 's'}`;
       }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 0.92rem;">No violation records match the selected filters.</div>`;
+      // Client-side pagination
+      const totalItems = filtered.length;
+      const pageSize = this.violationsPageSize || 10;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      if (this.violationsPage > totalPages) this.violationsPage = totalPages;
+      if (this.violationsPage < 1) this.violationsPage = 1;
+      const startIndex = (this.violationsPage - 1) * pageSize;
+      const pageSlice = filtered.slice(startIndex, startIndex + pageSize);
+
+      if (footerCount) {
+        if (totalItems === 0) {
+          footerCount.textContent = 'Showing 0 of 0 violations';
+        } else {
+          footerCount.textContent = `Showing ${startIndex + 1}–${Math.min(startIndex + pageSize, totalItems)} of ${totalItems} violation${totalItems !== 1 ? 's' : ''}`;
+        }
+      }
+
+      if (pageButtonsEl) {
+        if (totalItems === 0) {
+          pageButtonsEl.innerHTML = '';
+        } else {
+          const btns = [];
+          btns.push(`<button type="button" class="v-pg-btn" ${this.violationsPage <= 1 ? 'disabled' : ''} onclick="window.appController.goToViolationsPage(${this.violationsPage - 1})" aria-label="Previous page">&larr;</button>`);
+          for (let p = 1; p <= totalPages; p++) {
+            if (totalPages > 7 && Math.abs(p - this.violationsPage) > 1 && p !== 1 && p !== totalPages) {
+              if (p === 2 || p === totalPages - 1) btns.push('<span style="padding:0 3px;color:var(--v-text-muted);font-size:0.74rem;">…</span>');
+              continue;
+            }
+            btns.push(`<button type="button" class="v-pg-btn ${p === this.violationsPage ? 'active' : ''}" onclick="window.appController.goToViolationsPage(${p})">${p}</button>`);
+          }
+          btns.push(`<button type="button" class="v-pg-btn" ${this.violationsPage >= totalPages ? 'disabled' : ''} onclick="window.appController.goToViolationsPage(${this.violationsPage + 1})" aria-label="Next page">&rarr;</button>`);
+          pageButtonsEl.innerHTML = btns.join('');
+        }
+      }
+
+      if (allViolations.length === 0) {
+        container.innerHTML = `
+          <div class="v-empty-state">
+            <div class="v-empty-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h4>No Violations Recorded</h4>
+            <p>All students currently have clean disciplinary records. Click “+ Add Violation” to log an incident.</p>
+            <button type="button" class="v-hdr-cta" style="background:var(--v-crimson);color:#FFFFFF;border-color:var(--v-crimson);" onclick="window.appController.openAddViolationModal()">+ Add Violation</button>
+          </div>
+        `;
         return;
       }
 
-      const rowsHtml = filtered.map(item => {
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="v-empty-state">
+            <div class="v-empty-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <h4>No Matching Violations</h4>
+            <p>No records match your current search or filter combination.</p>
+            <button type="button" class="v-clear-filters-btn" onclick="window.appController.clearAllViolationFilters()">Clear All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const avatarGrads = [
+        'linear-gradient(135deg, #D71935, #9E0B22)',
+        'linear-gradient(135deg, #7C3AED, #5B21B6)',
+        'linear-gradient(135deg, #2563EB, #1D4ED8)',
+        'linear-gradient(135deg, #0D9488, #0F766E)',
+        'linear-gradient(135deg, #D88A18, #B45309)',
+        'linear-gradient(135deg, #E11D48, #BE123C)'
+      ];
+
+      const rowsHtml = pageSlice.map((item, idx) => {
         const { v, s } = item;
+        const rowNum = startIndex + idx + 1;
         const canDelete = user && user.role === 'Admin';
         const studentName = v.studentName || s?.name || 'Unknown Student';
-        const fatherName = s?.fatherName ? `S/O ${s.fatherName}` : '';
-        const rollNo = s?.rollNo ? `Roll: ${s.rollNo}` : '';
-        const subMeta = [fatherName, rollNo].filter(Boolean).join(' · ');
+        const nameParts = studentName.trim().split(/\s+/);
+        const initials = (nameParts.length > 1 ? nameParts[0][0] + nameParts[nameParts.length - 1][0] : nameParts[0].slice(0, 2)).toUpperCase();
+        const avColor = avatarGrads[(studentName.charCodeAt(0) || idx) % avatarGrads.length];
+
+        const fatherPart = s?.fatherName ? `S/O ${s.fatherName}` : '';
+        const rollPart = s?.rollNo ? `Roll: ${s.rollNo}` : '';
+        const subMeta = [fatherPart, rollPart].filter(Boolean).join(' · ');
+
         const classSec = v.classSection || s?.classSection || '-';
+        const clsHash = Array.from(classSec).reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 6;
         const sevLower = (v.severity || 'medium').toLowerCase();
 
         const dObj = new Date(v.timestamp);
-        const datePart = isNaN(dObj.getTime()) ? formatDateTime(v.timestamp) : dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        const timePart = isNaN(dObj.getTime()) ? '' : dObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const dateStr = isNaN(dObj.getTime()) ? formatDateTime(v.timestamp) : dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const timeStr = isNaN(dObj.getTime()) ? '' : dObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
         return `
-          <tr onclick="window.appController.openViolationDetail('${v.id}')" style="cursor: pointer;" title="Click to view full violation details">
+          <tr onclick="window.appController.openViolationDetail('${v.id}')" title="Click to inspect full violation record">
+            <td class="v-row-num">${rowNum}</td>
             <td>
-              <div style="font-weight: 700; color: var(--text-primary); line-height: 1.2;" onclick="event.stopPropagation(); window.appController.openStudentProfile('${v.studentId}', true)" title="Click to view student dossier">
-                ${escapeHtml(studentName)}
-              </div>
-              ${subMeta ? `<div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 1px;">${escapeHtml(subMeta)}</div>` : ''}
-            </td>
-            <td>
-              <span class="role-badge role-badge-member" style="font-size: 0.71rem; padding: 2px 6px;">${escapeHtml(classSec)}</span>
-            </td>
-            <td>
-              <div style="font-size: 0.73rem; color: var(--text-primary); font-weight: 600; line-height: 1.2;">${escapeHtml(datePart)}</div>
-              ${timePart ? `<div style="font-size: 0.69rem; color: var(--text-muted); font-weight: 500;">${escapeHtml(timePart)}</div>` : ''}
-            </td>
-            <td>
-              <div style="font-size: 0.78rem; color: var(--text-primary); line-height: 1.38; word-break: break-word; max-width: 180px;" dir="auto">
-                ${escapeHtml(v.details)}
+              <div class="v-student-cell">
+                <span class="v-student-avatar" style="background:${avColor};" aria-hidden="true">${escapeHtml(initials)}</span>
+                <div class="v-student-info">
+                  <button type="button" class="v-student-name-btn" onclick="event.stopPropagation(); window.appController.openStudentProfile('${v.studentId}', true)" title="Open ${escapeHtml(studentName)}'s Dossier">
+                    ${escapeHtml(studentName)}
+                  </button>
+                  ${subMeta ? `<div class="v-student-meta">${escapeHtml(subMeta)}</div>` : ''}
+                </div>
               </div>
             </td>
             <td>
-              <span class="meter-status-pill sev-${sevLower}-badge" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">
-                ${escapeHtml(v.severity)}
-              </span>
+              <span class="v-class-pill v-cls-${clsHash}">${escapeHtml(classSec)}</span>
+            </td>
+            <td class="v-datetime-cell">
+              <div class="v-datetime-date">${escapeHtml(dateStr)}</div>
+              ${timeStr ? `<div>${escapeHtml(timeStr)}</div>` : ''}
             </td>
             <td>
-              <div style="font-size: 0.72rem; color: var(--text-muted); max-width: 108px; line-height: 1.2;">
-                ${escapeHtml(v.memberName || 'Staff')}
-              </div>
-              <div style="font-size: 0.67rem; color: var(--text-muted); opacity: 0.85;">
-                (${escapeHtml(v.memberRole || 'Member')})
-              </div>
+              <div class="v-details-cell" dir="auto" title="${escapeHtml(v.details)}">${escapeHtml(v.details)}</div>
             </td>
-            <td style="text-align: right; white-space: nowrap;" onclick="event.stopPropagation();">
-              <button type="button" class="btn btn-secondary btn-xs" onclick="window.appController.openStudentProfile('${v.studentId}', true)" title="View Dossier" style="padding: 3px 6px; font-size: 0.7rem; border-radius: 5px; margin-right: 3px; cursor: pointer;">
-                Dossier
-              </button>
-              ${canDelete ? `
-                <button type="button" class="btn btn-outline-danger btn-xs" onclick="window.appController.handleDeleteViolation('${v.id}')" title="Admin delete record" style="padding: 3px 6px; font-size: 0.7rem; border-radius: 5px; border: 1px solid #FCA5A5; color: #DC2626; background: #FEF2F2; cursor: pointer;">
-                  Delete
+            <td>
+              <span class="v-sev-badge v-sev-${sevLower}">${escapeHtml(v.severity)}</span>
+            </td>
+            <td class="v-logged-cell">
+              <div class="v-logged-name">${escapeHtml(v.memberName || 'Staff')}</div>
+              <div class="v-logged-role">(${escapeHtml(v.memberRole || 'Member')})</div>
+            </td>
+            <td style="text-align:right;" onclick="event.stopPropagation();">
+              <div class="v-actions-cell">
+                <button type="button" class="v-row-btn v-btn-view" onclick="window.appController.openViolationDetail('${v.id}')" title="Inspect full details">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>View</span>
                 </button>
-              ` : ''}
+                ${canDelete ? `
+                  <button type="button" class="v-row-btn v-btn-del" onclick="window.appController.handleDeleteViolation('${v.id}')" title="Delete violation record">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    <span>Delete</span>
+                  </button>
+                ` : ''}
+              </div>
             </td>
           </tr>
         `;
       }).join('');
 
       container.innerHTML = `
-        <div class="table-responsive" style="background: var(--bg-surface); border-radius: 12px; border: 1px solid var(--border-color); overflow-x: auto;">
-          <table class="data-table v-log-table">
+        <div class="v-table-scroll">
+          <table class="v-data-table" aria-label="Disciplinary Violations Table">
             <thead>
               <tr>
-                <th><span class="v-th-pill v-th-student">Student</span></th>
-                <th><span class="v-th-pill v-th-class">Class</span></th>
-                <th><span class="v-th-pill v-th-datetime">Date &amp; Time</span></th>
-                <th><span class="v-th-pill v-th-details">Violation Details</span></th>
-                <th><span class="v-th-pill v-th-severity">Severity Level</span></th>
-                <th><span class="v-th-pill v-th-logged">Logged By</span></th>
-                <th style="text-align: right;"><span class="v-th-pill v-th-action">Action</span></th>
+                <th class="v-row-num">#</th>
+                <th><span class="v-th-inner"><svg class="v-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Student</span></th>
+                <th><span class="v-th-inner"><svg class="v-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg> Class</span></th>
+                <th><span class="v-th-inner"><svg class="v-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Date &amp; Time</span></th>
+                <th><span class="v-th-inner"><svg class="v-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/></svg> Violation Details</span></th>
+                <th><span class="v-th-inner"><svg class="v-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg> Severity</span></th>
+                <th><span class="v-th-inner"><svg class="v-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Logged By</span></th>
+                <th style="text-align:right;">Action</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
+        </div>
+      `;
+    }
+
+    buildDonutSvg(segments, centerValue, centerLabel) {
+      const r = 46;
+      const circ = 2 * Math.PI * r;
+      const total = segments.reduce((sum, s) => sum + s.value, 0);
+      let offset = 0;
+      const arcs = total > 0 ? segments.filter(s => s.value > 0).map(s => {
+        const len = (s.value / total) * circ;
+        const arc = `<circle class="v-ring-arc" cx="62" cy="62" r="${r}" fill="none" stroke="${s.color}" stroke-width="14" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 62 62)" stroke-linecap="butt"></circle>`;
+        offset += len;
+        return arc;
+      }).join('') : '';
+
+      return `
+        <div class="v-ring-svg-box">
+          <svg viewBox="0 0 124 124" width="112" height="112" aria-hidden="true">
+            <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--v-border)" stroke-width="14" opacity="0.6"></circle>
+            ${arcs}
+          </svg>
+          <div class="v-ring-center">
+            <div class="v-ring-val">${escapeHtml(String(centerValue))}</div>
+            <div class="v-ring-lbl" title="${escapeHtml(String(centerLabel))}">${escapeHtml(String(centerLabel))}</div>
+          </div>
         </div>
       `;
     }
@@ -3718,10 +3704,9 @@
         return true;
       });
 
-      // --- CARD 1: Violation Trend & Peak Summary ---
+      // --- CARD 1: Violation Trend (Crimson Interactive Line & Area Chart) ---
       const trendEl = document.getElementById('v-widget-trend-chart');
       const trendBadge = document.getElementById('v-trend-badge');
-      const trendStrip = document.getElementById('v-trend-summary-strip');
       if (trendEl) {
         const dayMap = new Map();
         for (const v of dateViolations) {
@@ -3755,10 +3740,9 @@
         }
 
         if (vals.length === 0) {
-          trendEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--v-text-muted);padding:1.4rem 0;">No trend data in selection</div>`;
-          if (trendStrip) trendStrip.innerHTML = `<span>Peak: <strong>--</strong></span><span>Avg: <strong>0/day</strong></span>`;
+          trendEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--v-text-muted);padding:1.5rem 0;">Not enough violation data for trend</div>`;
         } else {
-          const w = 240, h = 110, padX = 16, padY = 18;
+          const w = 240, h = 114, padX = 16, padY = 20;
           const maxV = Math.max(...vals, 1);
           const pts = vals.map((val, idx) => {
             const x = vals.length === 1 ? w / 2 : padX + (idx * (w - padX * 2)) / (vals.length - 1);
@@ -3781,7 +3765,7 @@
           `).join('');
           trendEl.innerHTML = `
             <div id="v-trend-tooltip" class="v-trend-tooltip" role="status"></div>
-            <svg viewBox="0 0 ${w} ${h}" width="100%" height="114" style="overflow: visible;" role="img" aria-label="Violation trend chart across recent dates">
+            <svg viewBox="0 0 ${w} ${h}" width="100%" height="118" style="overflow: visible;" role="img" aria-label="Violation trend chart across recent dates">
               <defs>
                 <linearGradient id="vTrendRedGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.26"/>
@@ -3794,70 +3778,176 @@
               ${dotsSvg}
             </svg>
           `;
+        }
+      }
 
-          if (trendStrip) {
-            const peakIdx = vals.indexOf(Math.max(...vals));
-            const peakDay = days[peakIdx]?.slice(5) || '--';
-            const peakCount = vals[peakIdx] || 0;
-            const avgPerDay = (vals.reduce((s, n) => s + n, 0) / vals.length).toFixed(1);
-            trendStrip.innerHTML = `
-              <span>Peak: <strong>${escapeHtml(peakDay)} (${peakCount})</strong></span>
-              <span>Avg: <strong>${avgPerDay}/day</strong></span>
-            `;
+      // --- CARD 2: Top Violator Profile ---
+      const topStdEl = document.getElementById('v-widget-top-student-ring');
+      if (topStdEl) {
+        const stdStats = new Map();
+        for (const v of dateViolations) {
+          if (!stdStats.has(v.studentId)) {
+            const s = store.getStudent(v.studentId);
+            stdStats.set(v.studentId, {
+              id: v.studentId,
+              name: v.studentName || s?.name || 'Student',
+              cls: v.classSection || s?.classSection || '',
+              pts: 0,
+              list: []
+            });
+          }
+          const st = stdStats.get(v.studentId);
+          st.pts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+          st.list.push(v);
+        }
+        const topStd = Array.from(stdStats.values())
+          .sort((a, b) => b.pts - a.pts || b.list.length - a.list.length || a.name.localeCompare(b.name))[0];
+
+        if (!topStd) {
+          topStdEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--v-text-muted);padding:1.4rem 0;">No student violations in selection</div>`;
+        } else {
+          const typeCounts = new Map();
+          for (const v of topStd.list) {
+            const sev = v.severity || 'Medium';
+            typeCounts.set(sev, (typeCounts.get(sev) || 0) + 1);
+          }
+          const sevColorMap = { Ultra: '#790719', Extreme: '#D71935', High: '#EA580C', Medium: '#D88A18', Low: '#15966A' };
+          const segments = Array.from(typeCounts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .map(([label, value]) => ({ label, value, color: sevColorMap[label] || '#D71935' }));
+          const pct = Math.min(100, Math.round(topStd.pts));
+          const nameParts = topStd.name.trim().split(/\s+/);
+          const initials = (nameParts.length > 1 ? nameParts[0][0] + nameParts[nameParts.length - 1][0] : nameParts[0].slice(0, 2)).toUpperCase();
+          const legendHtml = segments.map(s => `
+            <div class="v-legend-item">
+              <span class="v-legend-left"><span class="v-legend-dot" style="background:${s.color};"></span><span class="v-legend-name">${escapeHtml(s.label)}</span></span>
+              <span class="v-legend-num">${s.value}</span>
+            </div>
+          `).join('');
+          topStdEl.innerHTML = `
+            <div style="cursor:pointer;" onclick="window.appController.openStudentProfile('${topStd.id}', true)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.appController.openStudentProfile('${topStd.id}', true);}" title="Open ${escapeHtml(topStd.name)}'s disciplinary dossier">
+              <div class="v-top-student-hero">
+                <div class="v-top-std-avatar-wrap">
+                  <span>${escapeHtml(initials)}</span>
+                  <span class="v-top-std-star" aria-hidden="true">★</span>
+                </div>
+                ${this.buildDonutSvg(segments, `${pct}%`, 'Score')}
+              </div>
+              <div class="v-top-std-meta">
+                <div class="v-top-std-name">${escapeHtml(topStd.name)}</div>
+                <div class="v-top-std-cls">Class ${escapeHtml(topStd.cls || '-')} · ${topStd.list.length} Violation${topStd.list.length !== 1 ? 's' : ''}</div>
+              </div>
+              <div class="v-legend-list">${legendHtml}</div>
+            </div>
+          `;
+        }
+      }
+
+      // --- CARD 3A: Quick Insights Grid ---
+      const insightsEl = document.getElementById('v-widget-insights');
+      if (insightsEl) {
+        const totalCount = dateViolations.length;
+        const criticalCount = dateViolations.filter(v => v.severity === 'Ultra' || v.severity === 'Extreme').length;
+        const studentCounts = new Map();
+        const classCounts = new Map();
+        for (const v of dateViolations) {
+          if (v.studentId) studentCounts.set(v.studentId, (studentCounts.get(v.studentId) || 0) + 1);
+          const cls = v.classSection || store.getStudent(v.studentId)?.classSection;
+          if (cls) classCounts.set(cls, (classCounts.get(cls) || 0) + 1);
+        }
+        const uniqueStudents = studentCounts.size;
+        const repeatOffenders = Array.from(studentCounts.values()).filter(c => c >= 2).length;
+        const topClass = Array.from(classCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || (totalCount > 0 ? '-' : 'None');
+        const tagCounts = new Map();
+        for (const v of dateViolations) {
+          const tags = (v.details || '').match(/\[([^\]]+)\]/g);
+          if (tags && tags.length > 0) {
+            for (const t of tags) {
+              const clean = t.replace(/[\[\]]/g, '').trim();
+              tagCounts.set(clean, (tagCounts.get(clean) || 0) + 1);
+            }
           }
         }
+        const topTag = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || (totalCount > 0 ? 'General' : 'None');
+        insightsEl.innerHTML = `
+          <div class="v-insights-grid">
+            <div class="v-insight-tile">
+              <div class="v-insight-ico" style="background:#FFE4E8;color:#D71935;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <div style="min-width:0;">
+                <div class="v-insight-val">${criticalCount}</div>
+                <div class="v-insight-lbl">Ultra / Extreme</div>
+              </div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-ico" style="background:#EEF2FF;color:#3478E5;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+              <div style="min-width:0;">
+                <div class="v-insight-val">${uniqueStudents}</div>
+                <div class="v-insight-lbl">Flagged</div>
+              </div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-ico" style="background:#DCFCE7;color:#15966A;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+              <div style="min-width:0;">
+                <div class="v-insight-val">${repeatOffenders}</div>
+                <div class="v-insight-lbl">Repeat</div>
+              </div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-ico" style="background:#FEF3C7;color:#D88A18;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>
+              <div style="min-width:0;">
+                <div class="v-insight-val" title="${escapeHtml(topClass)}">${escapeHtml(topClass)}</div>
+                <div class="v-insight-lbl">Top Class</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:8px;padding:7px 10px;border-radius:10px;background:var(--v-blush-soft);border:1px solid var(--v-border);display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;">
+            <span style="font-weight:700;color:var(--v-text-muted);">Top Category</span>
+            <strong style="color:var(--v-crimson);">${escapeHtml(topTag)}</strong>
+          </div>
+        `;
       }
 
-      // --- CARD 2: Command Radar (Watchlist | Clickable Severity | Latest Feed) ---
-      const watchlistEl = document.getElementById('v-panel-watchlist');
-      const severityEl = document.getElementById('v-panel-severity');
-      const latestEl = document.getElementById('v-panel-latest');
-
-      const stdStats = new Map();
-      for (const v of dateViolations) {
-        if (!v.studentId) continue;
-        if (!stdStats.has(v.studentId)) {
+      // --- CARD 3B: Violation Class Ring ---
+      const classRingEl = document.getElementById('v-widget-class-ring');
+      if (classRingEl) {
+        const clsMap = new Map();
+        for (const v of dateViolations) {
           const s = store.getStudent(v.studentId);
-          stdStats.set(v.studentId, {
-            id: v.studentId,
-            name: v.studentName || s?.name || 'Student',
-            cls: v.classSection || s?.classSection || '-',
-            phone: s?.guardianPhone || '',
-            pts: 0,
-            count: 0
-          });
+          const cls = (v.classSection || s?.classSection || 'Other').trim();
+          const pts = (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
+          if (!clsMap.has(cls)) clsMap.set(cls, { cls, pts: 0, count: 0 });
+          const entry = clsMap.get(cls);
+          entry.pts += pts;
+          entry.count += 1;
         }
-        const st = stdStats.get(v.studentId);
-        st.pts += (SEVERITY_CONFIG[v.severity] || SEVERITY_CONFIG.Medium).points;
-        st.count += 1;
+        const clsSorted = Array.from(clsMap.values()).sort((a, b) => b.pts - a.pts || b.count - a.count);
+        const palette = ['#D71935', '#D88A18', '#790719', '#3478E5', '#15966A'];
+        const topCls = clsSorted[0];
+        const totalPtsAll = clsSorted.reduce((sum, c) => sum + c.pts, 0) || 1;
+        const segments = clsSorted.slice(0, 5).map((c, idx) => ({
+          label: c.cls,
+          value: c.pts,
+          count: c.count,
+          color: palette[idx % palette.length]
+        }));
+        const topPct = topCls ? Math.round((topCls.pts / totalPtsAll) * 100) : 0;
+        const legendHtml = segments.slice(0, 4).map(s => `
+          <div class="v-legend-item">
+            <span class="v-legend-left"><span class="v-legend-dot" style="background:${s.color};"></span><span class="v-legend-name">${escapeHtml(s.label)}</span></span>
+            <span class="v-legend-num">${s.count} (${Math.round((s.value / totalPtsAll) * 100)}%)</span>
+          </div>
+        `).join('');
+        classRingEl.innerHTML = `
+          <div class="v-ring-wrap">
+            ${this.buildDonutSvg(segments, topCls ? `${topPct}%` : '0%', topCls ? topCls.cls : 'Clean')}
+            <div class="v-legend-list">${legendHtml || '<div style="text-align:center;font-size:0.78rem;color:var(--v-text-muted);">No class violations</div>'}</div>
+          </div>
+        `;
       }
 
-      if (watchlistEl) {
-        const topList = Array.from(stdStats.values())
-          .sort((a, b) => b.pts - a.pts || b.count - a.count || a.name.localeCompare(b.name))
-          .slice(0, 4);
-        if (topList.length === 0) {
-          watchlistEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--v-text-muted);padding:1.2rem 0;">No students flagged in selection</div>`;
-        } else {
-          watchlistEl.innerHTML = `<div class="v-watchlist-list">${topList.map(st => {
-            const pct = Math.min(100, Math.round(st.pts));
-            const lvl = this.getLevelFromScore(pct);
-            const metaParts = [`Class ${st.cls}`, `${st.count} log${st.count !== 1 ? 's' : ''}`];
-            if (st.phone) metaParts.push(st.phone);
-            return `
-              <button type="button" class="v-watch-item" onclick="window.appController.openStudentProfile('${st.id}', true)" title="Open ${escapeHtml(st.name)}'s disciplinary dossier">
-                <div class="v-watch-left">
-                  <div class="v-watch-name">${escapeHtml(st.name)}</div>
-                  <div class="v-watch-meta">${escapeHtml(metaParts.join(' · '))}</div>
-                </div>
-                <span class="v-watch-score" style="background:${lvl.color};">${pct}%</span>
-              </button>
-            `;
-          }).join('')}</div>`;
-        }
-      }
-
-      if (severityEl) {
+      // --- CARD 3C: Violation Rank Ring ---
+      const rankRingEl = document.getElementById('v-widget-rank-ring');
+      if (rankRingEl) {
         const rankOrder = [
           { key: 'Ultra', color: '#790719' },
           { key: 'Extreme', color: '#D71935' },
@@ -3869,88 +3959,19 @@
         for (const v of dateViolations) {
           if (counts[v.severity] !== undefined) counts[v.severity]++;
         }
-        const totalV = dateViolations.length || 1;
-        severityEl.innerHTML = `<div class="v-sev-bar-list">${rankOrder.map(r => {
-          const cnt = counts[r.key];
-          const wPct = Math.round((cnt / totalV) * 100);
-          const isActive = this.violationsRankFilter === r.key;
-          return `
-            <button type="button" class="v-sev-bar-btn ${isActive ? 'active' : ''}" onclick="window.appController.quickFilterViolationsBy('rank', '${r.key}')" title="Click to filter log by ${r.key}">
-              <div class="v-sev-bar-top">
-                <span>${r.key}</span>
-                <span>${cnt} (${wPct}%)</span>
-              </div>
-              <div class="v-sev-bar-track">
-                <div class="v-sev-bar-fill" style="width:${wPct}%;background:${r.color};"></div>
-              </div>
-            </button>
-          `;
-        }).join('')}</div>`;
-      }
-
-      if (latestEl) {
-        const latest = [...dateViolations]
-          .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-          .slice(0, 4);
-        if (latest.length === 0) {
-          latestEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--v-text-muted);padding:1.2rem 0;">No recent activity</div>`;
-        } else {
-          latestEl.innerHTML = `<div class="v-latest-list">${latest.map(v => {
-            const s = store.getStudent(v.studentId);
-            const name = v.studentName || s?.name || 'Student';
-            const cls = v.classSection || s?.classSection || '-';
-            const sevLower = (v.severity || 'medium').toLowerCase();
-            return `
-              <button type="button" class="v-latest-item" onclick="window.appController.openViolationDetail('${v.id}')" title="Click to inspect record">
-                <div style="min-width:0;flex:1;">
-                  <div class="v-latest-name">${escapeHtml(name)}</div>
-                  <div class="v-latest-meta">Class ${escapeHtml(cls)} · ${getRelativeDate(v.timestamp)}</div>
-                </div>
-                <span class="meter-status-pill sev-${sevLower}-badge" style="font-size:0.62rem;padding:2px 6px;">${escapeHtml(v.severity)}</span>
-              </button>
-            `;
-          }).join('')}</div>`;
-        }
-      }
-
-      // --- CARD 3: Quick Command Tiles ---
-      const insightsEl = document.getElementById('v-widget-insights');
-      if (insightsEl) {
-        const criticalCount = dateViolations.filter(v => v.severity === 'Ultra' || v.severity === 'Extreme').length;
-        const uniqueStudents = stdStats.size;
-        const repeatOffenders = Array.from(stdStats.values()).filter(st => st.count >= 2).length;
-        const unsolvedIssues = store.getIssues().filter(i => i.status === 'unsolved').length;
-
-        insightsEl.innerHTML = `
-          <div class="v-insights-grid">
-            <div class="v-insight-tile">
-              <div class="v-insight-ico" style="background:#FFE4E8;color:#D71935;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-              <div style="min-width:0;">
-                <div class="v-insight-val">${criticalCount}</div>
-                <div class="v-insight-lbl">Ultra / Extreme</div>
-              </div>
-            </div>
-            <div class="v-insight-tile">
-              <div class="v-insight-ico" style="background:#EEF2FF;color:#3478E5;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
-              <div style="min-width:0;">
-                <div class="v-insight-val">${uniqueStudents}</div>
-                <div class="v-insight-lbl">Flagged</div>
-              </div>
-            </div>
-            <div class="v-insight-tile">
-              <div class="v-insight-ico" style="background:#DCFCE7;color:#15966A;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
-              <div style="min-width:0;">
-                <div class="v-insight-val">${repeatOffenders}</div>
-                <div class="v-insight-lbl">Repeat</div>
-              </div>
-            </div>
-            <div class="v-insight-tile">
-              <div class="v-insight-ico" style="background:#FEF3C7;color:#D88A18;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-              <div style="min-width:0;">
-                <div class="v-insight-val">${unsolvedIssues}</div>
-                <div class="v-insight-lbl">Open Issues</div>
-              </div>
-            </div>
+        const segments = rankOrder.map(r => ({ label: r.key, value: counts[r.key], color: r.color }));
+        const topRank = [...segments].sort((a, b) => b.value - a.value)[0];
+        const totalV = dateViolations.length;
+        const legendHtml = segments.map(s => `
+          <div class="v-legend-item">
+            <span class="v-legend-left"><span class="v-legend-dot" style="background:${s.color};"></span><span class="v-legend-name">${escapeHtml(s.label)}</span></span>
+            <span class="v-legend-num">${s.value}</span>
+          </div>
+        `).join('');
+        rankRingEl.innerHTML = `
+          <div class="v-ring-wrap">
+            ${this.buildDonutSvg(segments, topRank && totalV > 0 ? topRank.value : 0, topRank && totalV > 0 ? `Most: ${topRank.label}` : 'No Data')}
+            <div class="v-legend-list">${legendHtml}</div>
           </div>
         `;
       }
