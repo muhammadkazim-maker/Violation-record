@@ -3083,16 +3083,16 @@
 
       container.innerHTML = `
         <div class="table-responsive" style="background: var(--bg-surface); border-radius: 12px; border: 1px solid var(--border-color); overflow-x: auto;">
-          <table class="data-table">
+          <table class="data-table v-log-table">
             <thead>
               <tr>
-                <th>Student &amp; Father Name</th>
-                <th>Class</th>
-                <th>Incident Date &amp; Time</th>
-                <th>Violation Incident Details</th>
-                <th>Severity Level</th>
-                <th>Logged By</th>
-                <th style="text-align: right;">Action</th>
+                <th><span class="v-th-pill v-th-student">Student</span></th>
+                <th><span class="v-th-pill v-th-class">Class</span></th>
+                <th><span class="v-th-pill v-th-datetime">Date &amp; Time</span></th>
+                <th><span class="v-th-pill v-th-details">Violation Details</span></th>
+                <th><span class="v-th-pill v-th-severity">Severity Level</span></th>
+                <th><span class="v-th-pill v-th-logged">Logged By</span></th>
+                <th style="text-align: right;"><span class="v-th-pill v-th-action">Action</span></th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>

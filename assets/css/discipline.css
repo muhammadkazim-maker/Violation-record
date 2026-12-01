@@ -6077,3 +6077,78 @@ img, svg {
     order: 3;
   }
 }
+
+
+/* ============================================================================
+   STYLISH SEARCH BAR & CURVED PILL-BUTTON TABLE HEADER (VIOLATIONS LOG)
+   ============================================================================ */
+.violations-search-wrap .search-icon {
+  color: #93c5fd !important;
+  z-index: 2;
+}
+
+#violations-search-input.issue-search-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  color: #f8fafc !important;
+  border: 1.5px solid #3b82f6 !important;
+  border-radius: 999px !important;
+  padding-left: 34px !important;
+  padding-right: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transition: all 0.2s ease !important;
+}
+
+#violations-search-input.issue-search-box::placeholder {
+  color: #93c5fd !important;
+  font-weight: 500 !important;
+}
+
+#violations-search-input.issue-search-box:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28), 0 6px 18px rgba(37, 99, 235, 0.3) !important;
+  outline: none !important;
+}
+
+.v-log-table thead th {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+  border-bottom: none !important;
+  padding: 8px 6px !important;
+  vertical-align: middle !important;
+}
+
+.v-log-table thead th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  padding-left: 10px !important;
+}
+
+.v-log-table thead th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  padding-right: 10px !important;
+}
+
+.v-th-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.v-th-student  { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.v-th-class    { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+.v-th-datetime { background: linear-gradient(135deg, #0d9488, #0f766e); }
+.v-th-details  { background: linear-gradient(135deg, #334155, #1e293b); }
+.v-th-severity { background: linear-gradient(135deg, #9f1239, #881337); }
+.v-th-logged   { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+.v-th-action   { background: linear-gradient(135deg, #b45309, #92400e); }
