@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/discipline.css?v=v105red">
+  <link rel="stylesheet" href="assets/css/discipline.css?v=v106red">
 
   <!-- Service Worker Cache Purge for instant code refresh -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'discipline-tracker-v85-red') caches.delete(k);
+          if (k !== 'discipline-tracker-v86-red') caches.delete(k);
         });
       });
     }
@@ -104,86 +104,6 @@
        Main App Views Container (Dashboard + Full-Page In-App Screens)
        ========================================================================== -->
   <main class="main-wrapper">
-    <!-- Mobile / Tablet Sidebar Backdrop -->
-    <div id="v-sidebar-backdrop" class="v-sidebar-backdrop" onclick="window.appController.toggleViolationSidebar(false)" aria-hidden="true"></div>
-
-    <!-- PERSISTENT CURVED LEFT SIDEBAR (Shared across Home & Violations) -->
-    <aside id="v-sidebar" class="v-sidebar" aria-label="School System Navigation">
-      <div class="v-sidebar-brand">
-        <div class="v-brand-emblem">
-          <img src="assets/images/hadi-education-logo.jpg" alt="Hadi Education System Logo" class="v-brand-logo">
-        </div>
-        <div class="v-brand-name">School Management System</div>
-        <div class="v-brand-tagline">Learn · Grow · Excel</div>
-      </div>
-
-      <nav class="v-sidebar-nav" aria-label="Primary Navigation">
-        <button type="button" class="v-nav-item active" data-route="dashboard" onclick="window.appController.showDashboardView()">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </span>
-          <span class="v-nav-label">Dashboard</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="records" onclick="window.appController.openRecordsModal()">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </span>
-          <span class="v-nav-label">Students</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="staff" onclick="openModal('staff-modal')">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </span>
-          <span class="v-nav-label">Staff</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="violations" onclick="window.appController.openAllViolationsModal()">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          </span>
-          <span class="v-nav-label">Violations</span>
-          <span id="v-nav-violations-count" class="v-nav-badge">0</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="issues" onclick="window.appController.openIssuesHubModal()">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/><path d="M16 2v4"/><path d="M8 2v4"/></svg>
-          </span>
-          <span class="v-nav-label">Campus Issues</span>
-          <span id="v-nav-issues-count" class="v-nav-badge v-nav-badge-muted" style="display:none;">0</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="reports" onclick="window.appController.openCreateReportModal()">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </span>
-          <span class="v-nav-label">Reports</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="settings" onclick="openModal('settings-modal')">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </span>
-          <span class="v-nav-label">Settings</span>
-        </button>
-
-        <button type="button" class="v-nav-item" data-route="logout" onclick="window.appController.handleSidebarLogout()">
-          <span class="v-nav-ico" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          </span>
-          <span class="v-nav-label">Logout</span>
-        </button>
-      </nav>
-
-      <div class="v-sidebar-footer">
-        <div class="v-sidebar-copy">
-          <span>HES Discipline v2.0</span>
-          <span>© 2026 Hadi Education System</span>
-        </div>
-      </div>
-    </aside>
 
     <!-- VIEW 0: MAIN DASHBOARD -->
     <div id="dashboard-view" class="app-view active">
@@ -192,9 +112,6 @@
       <!-- 0. SCHOOL MANAGEMENT SYSTEM TEAL BANNER (1387 x 146 Reference) -->
       <div class="school-banner" role="banner" aria-label="School Management System">
         <div class="school-banner-left">
-          <button type="button" id="dash-sidebar-toggle-btn" class="v-header-menu-btn dash-sidebar-toggle" onclick="window.appController.toggleViolationSidebar(true)" aria-label="Open Navigation Menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
           <!-- Gold Academic Shield Crest with Open Book & Laurel Branches (#F7D76E) -->
           <div class="school-banner-crest" aria-hidden="true">
             <svg viewBox="0 0 100 96" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -598,177 +515,342 @@
     </div><!-- /#dashboard-view -->
 
     <!-- ======================================================================
-         VIEW 1: DISCIPLINARY VIOLATIONS LOG
+         VIEW 1: DISCIPLINARY VIOLATIONS LOG (Premium Red SaaS Shell)
          ====================================================================== -->
     <section id="violations-page-view" class="app-view" aria-label="Disciplinary Violations Log">
       <div class="v-shell">
+        <!-- Mobile / Tablet Sidebar Backdrop -->
+        <div id="v-sidebar-backdrop" class="v-sidebar-backdrop" onclick="window.appController.toggleViolationSidebar(false)" aria-hidden="true"></div>
+
+        <!-- PERSISTENT LEFT SIDEBAR (Burgundy to Crimson) -->
+        <aside id="v-sidebar" class="v-sidebar" aria-label="School System Navigation">
+          <div class="v-sidebar-brand">
+            <div class="v-brand-emblem">
+              <img src="assets/images/hadi-education-logo.jpg" alt="Hadi Education System Logo" class="v-brand-logo">
+            </div>
+            <div class="v-brand-name">School Management System</div>
+            <div class="v-brand-tagline">Learn · Grow · Excel</div>
+          </div>
+
+          <nav class="v-sidebar-nav" aria-label="Primary Navigation">
+            <button type="button" class="v-nav-item" data-route="dashboard" onclick="window.appController.showDashboardView()">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <span class="v-nav-label">Dashboard</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="records" onclick="window.appController.openRecordsModal()">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="v-nav-label">Students</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="staff" onclick="openModal('staff-modal')">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <span class="v-nav-label">Staff</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="violations" onclick="window.appController.openAllViolationsModal()">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              <span class="v-nav-label">Violations</span>
+              <span id="v-nav-violations-count" class="v-nav-badge">0</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="issues" onclick="window.appController.openIssuesHubModal()">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/><path d="M16 2v4"/><path d="M8 2v4"/></svg>
+              </span>
+              <span class="v-nav-label">Campus Issues</span>
+              <span id="v-nav-issues-count" class="v-nav-badge v-nav-badge-muted" style="display:none;">0</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="reports" onclick="window.appController.openCreateReportModal()">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <span class="v-nav-label">Reports</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="settings" onclick="openModal('settings-modal')">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+              <span class="v-nav-label">Settings</span>
+            </button>
+
+            <button type="button" class="v-nav-item" data-route="logout" onclick="window.appController.handleSidebarLogout()">
+              <span class="v-nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </span>
+              <span class="v-nav-label">Logout</span>
+            </button>
+          </nav>
+
+          <div class="v-sidebar-footer">
+            <div class="v-sidebar-promo">
+              <div class="v-promo-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" stroke="#FCD34D" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" stroke="#FCD34D" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M4 22h16" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(251, 191, 36, 0.25)" stroke="#FCD34D" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="v-promo-title">Better Discipline</div>
+              <div class="v-promo-sub">Brighter Future</div>
+            </div>
+            <div class="v-sidebar-copy">
+              <span>HES Discipline v2.0</span>
+              <span>© 2026 Hadi Education System</span>
+            </div>
+          </div>
+        </aside>
+
         <!-- MAIN WORKSPACE AREA -->
         <div class="v-main-area">
-          <!-- UP YELLOW BOX: TOP CRIMSON BANNER (No Time/Bell/Admin Boxes + Attractive Campus & Gear Artwork) -->
+          <!-- PHASE 5: TOP BURGUNDY HEADER -->
           <header class="v-top-header">
-            <svg class="v-header-waves" viewBox="0 0 1200 104" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M-20 82 C260 18 620 86 1220 10 L1220 110 L-20 110 Z" fill="rgba(255, 190, 200, 0.08)"/>
-              <path d="M-20 56 C360 30 780 96 1220 40 L1220 110 L-20 110 Z" fill="rgba(40, 0, 10, 0.24)"/>
-              <path d="M-20 88 C420 50 880 100 1220 62 L1220 110 L-20 110 Z" fill="rgba(255, 255, 255, 0.07)"/>
+            <svg class="v-header-waves" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 78 C280 28 620 92 1200 16 L1200 100 L0 100 Z" fill="rgba(255, 255, 255, 0.06)"/>
+              <path d="M0 90 C380 48 820 96 1200 44 L1200 100 L0 100 Z" fill="rgba(77, 7, 21, 0.28)"/>
             </svg>
-
-            <!-- Decorative School Campus Elevation -->
             <svg class="v-header-campus" viewBox="0 0 360 96" fill="none" aria-hidden="true">
-              <line x1="10" y1="88" x2="350" y2="88" stroke="rgba(255,220,226,0.26)" stroke-width="1.2"/>
-              <polygon points="30,52 108,42 108,88 30,88" stroke="rgba(255,220,226,0.22)" stroke-width="1.2" fill="rgba(255,255,255,0.04)"/>
-              <polygon points="108,32 192,32 192,88 108,88" stroke="rgba(255,228,232,0.3)" stroke-width="1.35" fill="rgba(255,255,255,0.06)"/>
-              <polygon points="102,32 150,14 198,32" stroke="rgba(253,224,71,0.35)" stroke-width="1.35" fill="rgba(255,255,255,0.05)"/>
-              <polygon points="192,42 272,52 272,88 192,88" stroke="rgba(255,220,226,0.22)" stroke-width="1.2" fill="rgba(255,255,255,0.04)"/>
-              <rect x="134" y="58" width="32" height="30" stroke="rgba(255,228,232,0.28)" stroke-width="1.2"/>
-              <rect x="120" y="40" width="12" height="12" stroke="rgba(253,224,71,0.26)" stroke-width="1"/>
-              <rect x="144" y="40" width="12" height="12" stroke="rgba(253,224,71,0.26)" stroke-width="1"/>
-              <rect x="168" y="40" width="12" height="12" stroke="rgba(253,224,71,0.26)" stroke-width="1"/>
+              <line x1="10" y1="88" x2="350" y2="88" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+              <polygon points="30,52 108,42 108,88 30,88" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" fill="rgba(255,255,255,0.03)"/>
+              <polygon points="108,32 192,32 192,88 108,88" stroke="rgba(255,255,255,0.24)" stroke-width="1.3" fill="rgba(255,255,255,0.05)"/>
+              <polygon points="102,32 150,14 198,32" stroke="rgba(255,255,255,0.26)" stroke-width="1.3" fill="rgba(255,255,255,0.04)"/>
+              <polygon points="192,42 272,52 272,88 192,88" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" fill="rgba(255,255,255,0.03)"/>
+              <rect x="134" y="58" width="32" height="30" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"/>
+              <rect x="120" y="40" width="12" height="12" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <rect x="144" y="40" width="12" height="12" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <rect x="168" y="40" width="12" height="12" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
             </svg>
-
-            <!-- Decorative Animated Precision Gears -->
-            <div class="v-header-gears" aria-hidden="true">
-              <div class="gear-slot" style="left: 16%; top: 44%; width: 42px; --gear-period: 16s; --gear-direction: normal;">
-                <svg class="gear-rotor" viewBox="-26 -26 52 52" focusable="false">
-                  <g transform="rotate(8.16)">
-                    <path d="M 18.53 -3.17 L 22.88 -2.31 L 22.88 2.31 L 18.53 3.17 L 16.86 8.32 L 19.87 11.58 L 17.16 15.32 L 13.13 13.46 L 8.74 16.64 L 9.27 21.05 L 4.88 22.48 L 2.71 18.60 L -2.71 18.60 L -4.88 22.48 L -9.27 21.05 L -8.74 16.64 L -13.13 13.46 L -17.16 15.32 L -19.87 11.58 L -16.86 8.32 L -18.53 3.17 L -22.88 2.31 L -22.88 -2.31 L -18.53 -3.17 L -16.86 -8.32 L -19.87 -11.58 L -17.16 -15.32 L -13.13 -13.46 L -8.74 -16.64 L -9.27 -21.05 L -4.88 -22.48 L -2.71 -18.60 L 2.71 -18.60 L 4.88 -22.48 L 9.27 -21.05 L 8.74 -16.64 L 13.13 -13.46 L 17.16 -15.32 L 19.87 -11.58 L 16.86 -8.32 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-                    <circle cx="0" cy="0" r="13.54" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
-                    <circle cx="0" cy="0" r="6.39" fill="none" stroke="currentColor" stroke-width="1.15"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="gear-slot" style="left: 44%; top: 66%; width: 52px; --gear-period: 20s; --gear-direction: reverse;">
-                <svg class="gear-rotor" viewBox="-30 -30 60 60" focusable="false">
-                  <g transform="rotate(26.57)">
-                    <path d="M 22.57 -3.21 L 26.91 -2.26 L 26.91 2.26 L 22.57 3.21 L 21.15 8.50 L 24.43 11.50 L 22.17 15.41 L 17.94 14.07 L 14.07 17.94 L 15.41 22.17 L 11.50 24.43 L 8.50 21.15 L 3.21 22.57 L 2.26 26.91 L -2.26 26.91 L -3.21 22.57 L -8.50 21.15 L -11.50 24.43 L -15.41 22.17 L -14.07 17.94 L -17.94 14.07 L -22.17 15.41 L -24.43 11.50 L -21.15 8.50 L -22.57 3.21 L -26.91 2.26 L -26.91 -2.26 L -22.57 -3.21 L -21.15 -8.50 L -24.43 -11.50 L -22.17 -15.41 L -17.94 -14.07 L -14.07 -17.94 L -15.41 -22.17 L -11.50 -24.43 L -8.50 -21.15 L -3.21 -22.57 L -2.26 -26.91 L 2.26 -26.91 L 3.21 -22.57 L 8.50 -21.15 L 11.50 -24.43 L 15.41 -22.17 L 14.07 -17.94 L 17.94 -14.07 L 22.17 -15.41 L 24.43 -11.50 L 21.15 -8.50 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-                    <circle cx="0" cy="0" r="16.42" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.1"/>
-                    <circle cx="0" cy="0" r="7.75" fill="none" stroke="currentColor" stroke-width="1.15"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="gear-slot" style="left: 76%; top: 40%; width: 76px; --gear-period: 32s; --gear-direction: normal;">
-                <svg class="gear-rotor" viewBox="-52 -52 104 104" focusable="false">
-                  <g transform="rotate(0)">
-                    <path d="M 41.45 -3.52 L 47.94 -2.41 L 47.94 2.41 L 41.45 3.52 L 40.51 9.46 L 46.34 12.52 L 44.85 17.11 L 38.33 16.16 L 35.61 21.51 L 40.20 26.23 L 37.37 30.13 L 31.46 27.22 L 27.22 31.46 L 30.13 37.37 L 26.23 40.20 L 21.51 35.61 L 16.16 38.33 L 17.11 44.85 L 12.52 46.34 L 9.46 40.51 L 3.52 41.45 L 2.41 47.94 L -2.41 47.94 L -3.52 41.45 L -9.46 40.51 L -12.52 46.34 L -17.11 44.85 L -16.16 38.33 L -21.51 35.61 L -26.23 40.20 L -30.13 37.37 L -27.22 31.46 L -31.46 27.22 L -37.37 30.13 L -40.20 26.23 L -35.61 21.51 L -38.33 16.16 L -44.85 17.11 L -46.34 12.52 L -40.51 9.46 L -41.45 3.52 L -47.94 2.41 L -47.94 -2.41 L -41.45 -3.52 L -40.51 -9.46 L -46.34 -12.52 L -44.85 -17.11 L -38.33 -16.16 L -35.61 -21.51 L -40.20 -26.23 L -37.37 -30.13 L -31.46 -27.22 L -27.22 -31.46 L -30.13 -37.37 L -26.23 -40.20 L -21.51 -35.61 L -16.16 -38.33 L -17.11 -44.85 L -12.52 -46.34 L -9.46 -40.51 L -3.52 -41.45 L -2.41 -47.94 L 2.41 -47.94 L 3.52 -41.45 L 9.46 -40.51 L 12.52 -46.34 L 17.11 -44.85 L 16.16 -38.33 L 21.51 -35.61 L 26.23 -40.20 L 30.13 -37.37 L 27.22 -31.46 L 31.46 -27.22 L 37.37 -30.13 L 40.20 -26.23 L 35.61 -21.51 L 38.33 -16.16 L 44.85 -17.11 L 46.34 -12.52 L 40.51 -9.46 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-                    <circle cx="0" cy="0" r="29.95" fill="none" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.2"/>
-                    <circle cx="0" cy="0" r="14.14" fill="none" stroke="currentColor" stroke-width="1.25"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
 
             <div class="v-header-left">
               <button type="button" id="v-sidebar-toggle-btn" class="v-header-menu-btn" onclick="window.appController.toggleViolationSidebar(true)" aria-label="Open Navigation Menu">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
               </button>
-              <button type="button" class="v-header-back-btn" onclick="window.appController.showDashboardView()" aria-label="Back to Dashboard">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                <span>Home</span>
-              </button>
               <div class="v-header-shield" aria-hidden="true">
-                <svg width="32" height="36" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M 60 6 L 108 22 C 110 58 102 90 83 111 C 74 121 64 127 60 130 C 56 127 46 121 37 111 C 18 90 10 58 12 22 Z" fill="rgba(255,255,255,0.16)" stroke="#FDE68A" stroke-width="4.5" stroke-linejoin="round"/>
+                <svg width="34" height="38" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 60 6 L 108 22 C 110 58 102 90 83 111 C 74 121 64 127 60 130 C 56 127 46 121 37 111 C 18 90 10 58 12 22 Z" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
                   <path d="M 56 44 C 56 41.5 57.8 39.5 60 39.5 C 62.2 39.5 64 41.5 64 44 L 62.5 72 C 62.4 74 61.3 75.5 60 75.5 C 58.7 75.5 57.6 74 57.5 72 Z" fill="#FFFFFF"/>
                   <circle cx="60" cy="90" r="5" fill="#FFFFFF"/>
                 </svg>
               </div>
               <div class="v-header-titles">
-                <div class="v-header-eyebrow">HADI EDUCATION SYSTEM · DISCIPLINE COMMAND</div>
                 <h1 class="v-header-title">Disciplinary Violations Log</h1>
-                <p id="violations-header-count-text" class="v-header-subtitle">All recorded infractions and misbehavior citations</p>
+                <p class="v-header-subtitle">Track and manage student violations efficiently.</p>
               </div>
             </div>
 
             <div class="v-header-right">
-              <button id="open-create-report-btn" class="v-banner-white-btn" type="button" onclick="window.appController.openCreateReportModal()" title="Generate PDF Report">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
-                <span>Create Report</span>
-              </button>
-              <button id="violations-add-btn" class="v-banner-white-btn v-banner-cta-primary" type="button" onclick="window.appController.openAddViolationModal();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Add Violation</span>
-              </button>
+              <div class="v-header-datetime" aria-label="Current Date and Time">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <div class="v-dt-text">
+                  <span id="v-live-date" class="v-dt-date">--</span>
+                  <span id="v-live-time" class="v-dt-time">--:--</span>
+                </div>
+              </div>
+
+              <!-- Notification Bell Dropdown -->
+              <div id="v-header-notif-wrap" class="v-header-dropdown-wrap">
+                <button type="button" id="v-notif-btn" class="v-header-icon-btn" aria-label="Campus Notifications" aria-expanded="false" aria-controls="v-notif-popover">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span id="v-notif-badge" class="v-notif-badge" style="display:none;">0</span>
+                </button>
+                <div id="v-notif-popover" class="v-header-popover v-notif-popover" role="region" aria-label="Notifications">
+                  <div class="v-popover-head">
+                    <span>Notifications &amp; Open Issues</span>
+                    <button type="button" class="v-popover-link" onclick="window.appController.openIssuesHubModal()">View Hub</button>
+                  </div>
+                  <div id="v-notif-list" class="v-notif-list"></div>
+                </div>
+              </div>
+
+              <!-- Authenticated User Profile Dropdown -->
+              <div id="v-header-profile-wrap" class="v-header-dropdown-wrap">
+                <button type="button" id="v-profile-dropdown-btn" class="v-profile-chip" aria-label="Account Menu" aria-expanded="false" aria-controls="v-profile-menu">
+                  <span id="v-profile-avatar" class="v-profile-avatar">PA</span>
+                  <span class="v-profile-text">
+                    <span id="v-profile-name" class="v-profile-name">Administrator</span>
+                    <span id="v-profile-role" class="v-profile-role">Admin</span>
+                  </span>
+                  <svg class="v-profile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div id="v-profile-menu" class="v-header-popover v-profile-menu" role="menu" aria-label="Account Actions">
+                  <div class="v-profile-menu-head">
+                    <div id="v-menu-full-name" class="v-menu-fullname">Administrator</div>
+                    <div id="v-menu-designation" class="v-menu-desig">Staff Member</div>
+                  </div>
+                  <button type="button" class="v-menu-action" role="menuitem" onclick="window.appController.closeHeaderMenus(); openModal('staff-modal');">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                    <span>Switch Staff / Accounts</span>
+                  </button>
+                  <button type="button" class="v-menu-action" role="menuitem" onclick="window.appController.closeHeaderMenus(); openModal('settings-modal');">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.18V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-2.83.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings &amp; Cloud Sync</span>
+                  </button>
+                  <button type="button" class="v-menu-action" role="menuitem" onclick="window.appController.closeHeaderMenus(); window.appController.toggleTheme();">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>Toggle Light / Dark Theme</span>
+                  </button>
+                  <div class="v-menu-sep"></div>
+                  <button type="button" class="v-menu-action v-menu-danger" role="menuitem" onclick="window.appController.closeHeaderMenus(); window.appController.handleSidebarLogout();">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign Out / Reset Session</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </header>
 
-          <!-- PINK BOX: FOUR ANIMATED KPI & PARTIAL-RING STATISTIC CARDS -->
+          <!-- PHASE 6: FOUR PREMIUM KPI STATISTIC CARDS -->
           <div class="v-kpi-grid" aria-label="Disciplinary Key Metrics">
-            <!-- Card 1: Attractive Violation Icon + Total Violations in the Day (Animated 0 -> N) -->
-            <button type="button" class="v-kpi-card v-kpi-red v-kpi-interactive" id="v-kpi-today" title="Click to filter table to today's violations">
-              <div class="v-kpi-icon-burst" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="vDailyShieldGrad" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FF5B6E"/>
-                      <stop offset="100%" stop-color="#B90E26"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M20 3.5L33.5 8.5V19.2C33.5 27.6 27.6 33.9 20 36.8C12.4 33.9 6.5 27.6 6.5 19.2V8.5L20 3.5Z" fill="url(#vDailyShieldGrad)" stroke="#FFE4E8" stroke-width="1.5"/>
-                  <path d="M20 12.2L26.8 24.4C27.2 25.1 26.7 26 25.9 26H14.1C13.3 26 12.8 25.1 13.2 24.4L20 12.2Z" fill="#FFF1F3" opacity="0.22" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
-                  <line x1="20" y1="16.5" x2="20" y2="21.3" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
-                  <circle cx="20" cy="24" r="1.25" fill="#FFFFFF"/>
-                </svg>
+            <!-- Card 1: Total Violations -->
+            <div class="v-kpi-card v-kpi-red" id="v-kpi-total">
+              <div class="v-kpi-icon-box v-kpi-ico-red" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               </div>
               <div class="v-kpi-body">
                 <div class="v-kpi-top">
-                  <span id="v-kpi-today-val" class="v-kpi-val v-kpi-val-lg">0</span>
-                  <span id="v-kpi-today-delta" class="v-kpi-pill v-pill-red">Today</span>
+                  <span id="v-kpi-total-val" class="v-kpi-val">0</span>
+                  <span id="v-kpi-total-delta" class="v-kpi-pill v-pill-red">Live</span>
                 </div>
-                <div class="v-kpi-lbl">Violations Today</div>
-                <div id="v-kpi-today-sub" class="v-kpi-sub">Total in day · All time: 0</div>
+                <div class="v-kpi-lbl">Total Violations</div>
               </div>
               <svg class="v-kpi-wave" viewBox="0 0 140 50" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 44 C35 28 70 42 105 18 C122 8 134 14 140 10 L140 50 L0 50 Z" fill="rgba(215, 25, 53, 0.08)"/>
                 <path d="M0 44 C35 28 70 42 105 18 C122 8 134 14 140 10" fill="none" stroke="rgba(215, 25, 53, 0.24)" stroke-width="1.6"/>
               </svg>
+            </div>
+
+            <!-- Card 2: Most Violent Student (Interactive) -->
+            <button type="button" class="v-kpi-card v-kpi-purple v-kpi-interactive" id="v-kpi-top-student" title="Click to inspect student disciplinary dossier">
+              <div class="v-kpi-icon-box v-kpi-ico-purple" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="v-kpi-body">
+                <div class="v-kpi-top">
+                  <span id="v-kpi-top-val" class="v-kpi-val">0%</span>
+                  <span class="v-kpi-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </span>
+                </div>
+                <div class="v-kpi-lbl">Most Violent Student</div>
+                <div id="v-kpi-top-sub" class="v-kpi-sub">Loading...</div>
+              </div>
+              <svg class="v-kpi-wave" viewBox="0 0 140 50" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 42 C40 36 80 18 140 12 L140 50 L0 50 Z" fill="rgba(124, 58, 237, 0.07)"/>
+              </svg>
             </button>
 
-            <!-- Card 2: Partial Animated Ring Graph (0 -> classPct%) - Most Violent Class -->
-            <button type="button" class="v-kpi-card v-kpi-ring-card v-kpi-amber v-kpi-interactive" id="v-kpi-class-card" title="Click to view this class in the log">
-              <div id="v-kpi-class-ring" class="v-kpi-ring-slot"></div>
-              <div class="v-kpi-body">
-                <div class="v-kpi-eyebrow">Most Violent Class</div>
-                <div id="v-kpi-class-name" class="v-kpi-entity-name">--</div>
-                <div id="v-kpi-class-sub" class="v-kpi-sub">Loading class data...</div>
+            <!-- Card 3: Overall Conduct Score -->
+            <div class="v-kpi-card v-kpi-green" id="v-kpi-conduct">
+              <div class="v-kpi-icon-box v-kpi-ico-green" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
-            </button>
+              <div class="v-kpi-body">
+                <div class="v-kpi-top">
+                  <span id="v-kpi-conduct-val" class="v-kpi-val">--%</span>
+                  <span id="v-kpi-conduct-sub" class="v-kpi-pill v-pill-green">Clean</span>
+                </div>
+                <div class="v-kpi-lbl">Overall Conduct Score</div>
+              </div>
+              <svg class="v-kpi-wave" viewBox="0 0 140 50" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 44 C35 32 70 40 105 16 C122 8 134 12 140 8 L140 50 L0 50 Z" fill="rgba(21, 150, 106, 0.08)"/>
+                <path d="M0 44 C35 32 70 40 105 16 C122 8 134 12 140 8" fill="none" stroke="rgba(21, 150, 106, 0.25)" stroke-width="1.6"/>
+              </svg>
+            </div>
 
-            <!-- Card 3: Partial Animated Ring Graph (0 -> studentPct%) - Most Violent Student -->
-            <button type="button" class="v-kpi-card v-kpi-ring-card v-kpi-purple v-kpi-interactive" id="v-kpi-top-student" title="Click to inspect student disciplinary dossier">
-              <div id="v-kpi-student-ring" class="v-kpi-ring-slot"></div>
-              <div class="v-kpi-body">
-                <div class="v-kpi-eyebrow">Most Violent Student</div>
-                <div id="v-kpi-student-name" class="v-kpi-entity-name">--</div>
-                <div id="v-kpi-top-sub" class="v-kpi-sub">Loading student data...</div>
+            <!-- Card 4: This Month -->
+            <div class="v-kpi-card v-kpi-rose" id="v-kpi-month">
+              <div class="v-kpi-icon-box v-kpi-ico-rose" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
-            </button>
-
-            <!-- Card 4: Partial Animated Ring Graph (0 -> rankPct%) - Most Violation Recorded -->
-            <button type="button" class="v-kpi-card v-kpi-ring-card v-kpi-crimson v-kpi-interactive" id="v-kpi-recorded-card" title="Click to filter by most recorded violation rank">
-              <div id="v-kpi-recorded-ring" class="v-kpi-ring-slot"></div>
               <div class="v-kpi-body">
-                <div class="v-kpi-eyebrow">Most Violation Recorded</div>
-                <div id="v-kpi-recorded-name" class="v-kpi-entity-name">--</div>
-                <div id="v-kpi-recorded-sub" class="v-kpi-sub">Loading summary...</div>
+                <div class="v-kpi-top">
+                  <span id="v-kpi-month-val" class="v-kpi-val">0</span>
+                  <span id="v-kpi-month-spark" class="v-kpi-bars" aria-hidden="true"></span>
+                </div>
+                <div class="v-kpi-lbl">This Month</div>
+                <div id="v-kpi-month-sub" class="v-kpi-sub">Current calendar month</div>
               </div>
-            </button>
+            </div>
           </div>
 
           <!-- MAIN WORKSPACE + RIGHT ANALYTICS SPLIT -->
           <div class="v-workspace-grid">
-            <!-- ORANGE BOX: EXACT PRE-REVAMP TOOLBAR + COLORED PILLS + DARK CURVED PILL-BUTTON TABLE -->
-            <div class="app-page-card v-classic-card">
-              <div class="violations-toolbar-grid">
-                <div class="violations-controls-row">
-                  <div class="issue-search-wrap violations-search-wrap" style="position: relative;">
-                    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="violations-search-input" class="issue-search-box" placeholder="Search student..." aria-label="Search student" autocomplete="off" style="height: 36px; font-size: 0.8rem;">
+            <!-- PHASE 7-10: CENTRAL VIOLATIONS RECORD WORKSPACE -->
+            <div class="v-record-workspace">
+              <!-- A. Workspace Header (Burgundy / Crimson) -->
+              <div class="v-record-header">
+                <div class="v-record-title-wrap">
+                  <div class="v-record-doc-ico" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  </div>
+                  <div class="v-record-heading-text">
+                    <h2 class="v-record-title">Violations Record</h2>
+                    <p id="violations-header-count-text" class="v-record-subtitle">Complete list of disciplinary violations with details.</p>
+                  </div>
+                </div>
+
+                <div class="v-record-actions">
+                  <!-- Search Input with Autocomplete Suggestions -->
+                  <div class="v-search-box-wrap">
+                    <svg class="v-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="violations-search-input" class="v-search-input" placeholder="Search student, roll, details..." aria-label="Search student or incident" autocomplete="off">
                     <button type="button" id="v-search-clear-btn" class="v-search-clear-btn" aria-label="Clear search" style="display:none;">&times;</button>
                     <div id="violations-search-suggestions" class="v-search-suggestions" role="listbox" aria-label="Student suggestions"></div>
                   </div>
+
+                  <!-- Toggle Filters Toolbar Button -->
+                  <button type="button" id="v-toggle-filters-btn" class="v-hdr-btn" aria-pressed="true" title="Show or focus filters">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    <span>Filter</span>
+                    <span id="v-active-filter-badge" class="v-filter-count-dot" style="display:none;">0</span>
+                  </button>
+
+                  <!-- Export Dropdown (CSV / PDF Report) -->
+                  <div id="v-export-dropdown-wrap" class="v-export-wrap">
+                    <button type="button" id="v-export-btn" class="v-hdr-btn" aria-expanded="false" aria-controls="v-export-menu">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      <span>Export</span>
+                    </button>
+                    <div id="v-export-menu" class="v-export-menu" role="menu">
+                      <button type="button" class="v-export-opt" role="menuitem" onclick="window.appController.closeExportMenu(); window.appController.exportFilteredViolationsCSV();">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span>Export CSV (Current Filter)</span>
+                      </button>
+                      <button type="button" id="open-create-report-btn" class="v-export-opt" role="menuitem" onclick="window.appController.closeExportMenu(); window.appController.openCreateReportModal();">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        <span>Create PDF Report / Print</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Primary Add Violation CTA -->
+                  <button id="violations-add-btn" class="v-hdr-cta" type="button" onclick="window.appController.openAddViolationModal();">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Add Violation</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- B. Filter & Sort Pill Toolbar -->
+              <div id="v-filter-toolbar" class="v-filter-toolbar">
+                <div class="v-filter-pills">
                   <select id="violations-class-filter" class="violations-rect-select" aria-label="Select Class">
                     <option value="all">All Classes</option>
                   </select>
-                  <select id="violations-sort-by" class="violations-rect-select" aria-label="Order Students">
+                  <select id="violations-sort-by" class="violations-rect-select" aria-label="Sort Records">
                     <option value="most-violent">Most Violent First</option>
                     <option value="least-violent">Least Violent First</option>
                     <option value="most-incidents">Most Incidents</option>
@@ -776,7 +858,7 @@
                     <option value="newest">Latest to Old</option>
                     <option value="oldest">Old to Latest</option>
                   </select>
-                  <select id="violations-rank-filter" class="violations-rect-select" aria-label="Filter by Rank">
+                  <select id="violations-rank-filter" class="violations-rect-select" aria-label="Filter by Severity Rank">
                     <option value="all">All Ranks</option>
                     <option value="Ultra">Ultra (+75)</option>
                     <option value="Extreme">Extreme (+45)</option>
@@ -786,36 +868,57 @@
                     <option value="Safe">Clean (0%)</option>
                   </select>
                   <select id="violations-date-filter" class="violations-rect-select" aria-label="Filter by Date Range">
-                    <option value="total">Total (All Time)</option>
+                    <option value="total">All Time</option>
                     <option value="today">Today</option>
                     <option value="3d">Last 3 Days</option>
-                    <option value="1w">Last 1 Week</option>
+                    <option value="1w">This Week (7d)</option>
                     <option value="month">This Month</option>
-                    <option value="1m">Last 1 Month</option>
-                    <option value="custom">Custom Date Range</option>
+                    <option value="1m">Last 30 Days</option>
+                    <option value="custom">Custom Range</option>
                   </select>
+
+                  <button type="button" id="v-class-mode-btn" class="v-clear-filters-btn v-mode-toggle-btn" style="display:none;" title="Switch between Violations Table and Class Student Boxes">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Class Boxes</span>
+                  </button>
+
                   <button type="button" id="v-clear-filters-btn" class="v-clear-filters-btn" style="display:none;" onclick="window.appController.clearAllViolationFilters()">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    <span>Reset</span>
+                    <span>Clear Filters</span>
                   </button>
+                </div>
+
+                <div id="violations-custom-dates" class="violations-custom-dates">
+                  <label for="violations-date-from">From:</label>
+                  <input type="date" id="violations-date-from" class="violations-date-input">
+                  <label for="violations-date-to">To:</label>
+                  <input type="date" id="violations-date-to" class="violations-date-input">
                 </div>
               </div>
 
-              <!-- Custom Date Range Picker Row -->
-              <div id="violations-custom-dates" class="violations-custom-dates">
-                <label for="violations-date-from" style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">From:</label>
-                <input type="date" id="violations-date-from" class="violations-date-input">
-                <label for="violations-date-to" style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">To:</label>
-                <input type="date" id="violations-date-to" class="violations-date-input">
-              </div>
+              <!-- C. Main Violations Data Table / Class Roster Container -->
+              <div id="violations-student-boxes-grid" class="v-table-container"></div>
 
-              <!-- Pre-Revamp Table / Class Student Boxes Grid -->
-              <div id="violations-student-boxes-grid" class="violations-list-backdrop"></div>
+              <!-- D. Pagination Footer -->
+              <div id="violations-pagination-bar" class="v-pagination-bar">
+                <div id="violations-footer-count" class="v-page-summary">Showing 0 violations</div>
+                <div class="v-page-controls-group">
+                  <label class="v-page-size-label" for="violations-page-size">
+                    <span>Rows:</span>
+                    <select id="violations-page-size" class="v-page-size-select" aria-label="Rows per page">
+                      <option value="10" selected>10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                    </select>
+                  </label>
+                  <div id="violations-page-buttons" class="v-page-buttons"></div>
+                </div>
+              </div>
             </div>
 
-            <!-- PURPLE BOX: SUPER-USEFUL RIGHT ANALYTICS & INTERVENTION COMMAND RAIL -->
-            <aside class="v-analytics-rail" aria-label="Discipline Analytics & Command Tools">
-              <!-- Card 1: Violation Trend & Peak Radar -->
+            <!-- PHASE 11: RIGHT-HAND ANALYTICS COLUMN -->
+            <aside class="v-analytics-rail" aria-label="Trend & Top Violator Analytics">
+              <!-- Card 1: Violation Trend Chart -->
               <div class="v-analytics-card">
                 <div class="v-analytics-head">
                   <div class="v-analytics-title-wrap">
@@ -834,59 +937,44 @@
                   </div>
                 </div>
                 <div id="v-widget-trend-chart" class="v-trend-body"></div>
-                <div id="v-trend-summary-strip" class="v-trend-summary-strip"></div>
               </div>
 
-              <!-- Card 2: Intervention Watchlist, Clickable Severity Split & Latest Feed -->
+              <!-- Card 2: Top Violator Profile -->
               <div class="v-analytics-card">
                 <div class="v-analytics-head">
                   <div class="v-analytics-title-wrap">
                     <span class="v-analytics-ico" aria-hidden="true">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D71935" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </span>
-                    <span class="v-analytics-title">Command Radar</span>
+                    <span class="v-analytics-title">Top Violator Profile</span>
                   </div>
                   <button type="button" class="v-view-all-btn" onclick="window.appController.openRecordsModal()">
                     <span>View All</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </button>
                 </div>
-                <div class="v-insight-tabs" role="tablist" aria-label="Command Radar Tabs">
-                  <button type="button" class="v-insight-tab active" data-tab="watchlist" role="tab" aria-selected="true" onclick="window.appController.setInsightsTab('watchlist')">Watchlist</button>
-                  <button type="button" class="v-insight-tab" data-tab="severity" role="tab" aria-selected="false" onclick="window.appController.setInsightsTab('severity')">Severity</button>
-                  <button type="button" class="v-insight-tab" data-tab="latest" role="tab" aria-selected="false" onclick="window.appController.setInsightsTab('latest')">Latest</button>
-                </div>
-                <div id="v-panel-watchlist" class="v-insights-panel active" role="tabpanel"></div>
-                <div id="v-panel-severity" class="v-insights-panel" role="tabpanel" style="display:none;"></div>
-                <div id="v-panel-latest" class="v-insights-panel" role="tabpanel" style="display:none;"></div>
+                <div id="v-widget-top-student-ring" class="v-top-student-body"></div>
               </div>
 
-              <!-- Card 3: Quick Metrics & Admin Command Launchpad -->
+              <!-- Card 3: Quick Insights (with Summary / Class / Rank switcher) -->
               <div class="v-analytics-card">
                 <div class="v-analytics-head">
                   <div class="v-analytics-title-wrap">
                     <span class="v-analytics-ico" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D71935" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D71935" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     </span>
-                    <span class="v-analytics-title">Quick Command</span>
+                    <span class="v-analytics-title">Quick Insights</span>
                   </div>
                   <span class="v-analytics-tag">Live</span>
                 </div>
-                <div id="v-widget-insights"></div>
-                <div class="v-quick-actions-row">
-                  <button type="button" class="v-quick-cmd-btn" onclick="window.appController.exportFilteredViolationsCSV()" title="Download filtered violations CSV">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>CSV</span>
-                  </button>
-                  <button type="button" class="v-quick-cmd-btn" onclick="window.appController.openCreateReportModal()" title="Generate PDF report">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                    <span>PDF</span>
-                  </button>
-                  <button type="button" class="v-quick-cmd-btn v-quick-cmd-issues" onclick="window.appController.openIssuesHubModal()" title="View Campus Issues Hub">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    <span>Issues <b id="v-cmd-issues-count">0</b></span>
-                  </button>
+                <div class="v-insight-tabs" role="tablist" aria-label="Insights View">
+                  <button type="button" class="v-insight-tab active" data-tab="summary" role="tab" aria-selected="true" onclick="window.appController.setInsightsTab('summary')">Summary</button>
+                  <button type="button" class="v-insight-tab" data-tab="classes" role="tab" aria-selected="false" onclick="window.appController.setInsightsTab('classes')">Classes</button>
+                  <button type="button" class="v-insight-tab" data-tab="ranks" role="tab" aria-selected="false" onclick="window.appController.setInsightsTab('ranks')">Ranks</button>
                 </div>
+                <div id="v-widget-insights" class="v-insights-panel active" role="tabpanel"></div>
+                <div id="v-widget-class-ring" class="v-insights-panel" role="tabpanel" style="display:none;"></div>
+                <div id="v-widget-rank-ring" class="v-insights-panel" role="tabpanel" style="display:none;"></div>
               </div>
 
               <!-- System Status Banner -->
@@ -1944,7 +2032,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <script src="assets/js/firebase-config.js?v=v33masterform"></script>
   <script src="assets/js/discipline-auth.js?v=v33masterform"></script>
-  <script src="assets/js/discipline-app.js?v=v105red"></script>
+  <script src="assets/js/discipline-app.js?v=v106red"></script>
 
   <!-- Service Worker Registration for Instant Launch & Offline Mode -->
   <script>
