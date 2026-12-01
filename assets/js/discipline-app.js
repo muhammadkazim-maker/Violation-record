@@ -3410,7 +3410,16 @@
       if (insightsEl) {
         const totalCount = dateViolations.length;
         const criticalCount = dateViolations.filter(v => v.severity === 'Ultra' || v.severity === 'Extreme').length;
-        const uniqueStudents = new Set(dateViolations.map(v => v.studentId)).size;
+        const studentCounts = new Map();
+        const classCounts = new Map();
+        for (const v of dateViolations) {
+          if (v.studentId) studentCounts.set(v.studentId, (studentCounts.get(v.studentId) || 0) + 1);
+          const cls = v.classSection || store.getStudent(v.studentId)?.classSection;
+          if (cls) classCounts.set(cls, (classCounts.get(cls) || 0) + 1);
+        }
+        const uniqueStudents = studentCounts.size;
+        const repeatOffenders = Array.from(studentCounts.values()).filter(c => c >= 2).length;
+        const topClass = Array.from(classCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || (totalCount > 0 ? '-' : 'None');
         const tagCounts = new Map();
         for (const v of dateViolations) {
           const tags = (v.details || '').match(/\[([^\]]+)\]/g);
@@ -3437,19 +3446,27 @@
               <div class="v-insight-lbl">Flagged</div>
             </div>
             <div class="v-insight-tile">
+              <div class="v-insight-val" style="color:#DC2626;">${repeatOffenders}</div>
+              <div class="v-insight-lbl">Repeat</div>
+            </div>
+            <div class="v-insight-tile">
               <div class="v-insight-val" style="font-size:0.82rem;color:#0F766E;" title="${escapeHtml(topTag)}">${escapeHtml(topTag)}</div>
               <div class="v-insight-lbl">Top Issue</div>
+            </div>
+            <div class="v-insight-tile">
+              <div class="v-insight-val" style="font-size:0.88rem;color:#B45309;">${escapeHtml(topClass)}</div>
+              <div class="v-insight-lbl">Top Class</div>
             </div>
           </div>
         `;
       }
 
-      // --- BOX 8: Recent Activity (Latest 3 Violations) ---
+      // --- BOX 8: Recent Activity (Latest 6 Violations) ---
       const recentEl = document.getElementById('v-widget-recent');
       if (recentEl) {
         const latest = [...dateViolations]
           .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-          .slice(0, 3);
+          .slice(0, 6);
         if (latest.length === 0) {
           recentEl.innerHTML = `<div style="text-align:center;font-size:0.78rem;color:var(--text-muted);padding:0.75rem 0;">No recent activity</div>`;
         } else {
